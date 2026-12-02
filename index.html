@@ -8,7 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Hafidz Play" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" href="https://placehold.co/192x192/059669/FFFFFF.png?text=HP" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="./icon-192.png" />
   <title>Hafidz Play — Susun Urutan Kata Ayat</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -412,31 +414,53 @@
   </div>
 
   <!-- MODAL PANDUAN INSTAL DI HP -->
-  <div id="installModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 border-2 border-emerald-200 shadow-2xl space-y-4 animate-pop">
+  <div id="installModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 border-2 border-emerald-200 shadow-2xl space-y-4 animate-pop my-auto">
       <div class="flex items-center gap-3">
         <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">
           <i class="fa-solid fa-mobile-screen-button"></i>
         </div>
         <div>
           <h3 class="text-base font-black text-slate-800">Instal Hafidz Play di HP</h3>
-          <p class="text-xs font-semibold text-slate-500">Buka layar penuh seperti aplikasi asli</p>
+          <p id="pwaStatusBadge" class="text-xs font-bold text-amber-600">Memeriksa kelengkapan file PWA...</p>
+        </div>
+      </div>
+
+      <!-- Panel Unduh File PWA untuk GitHub Pages -->
+      <div id="pwaGithubHelper" class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 space-y-2.5">
+        <div class="text-xs font-extrabold text-amber-900 flex items-start gap-2">
+          <i class="fa-solid fa-circle-info text-amber-600 mt-0.5"></i>
+          <span>Agar Chrome Android mengizinkan tombol <strong>"Instal"</strong> di GitHub Pages, unduh 4 file kecil ini lalu upload ke folder GitHub yang sama dengan <strong>index.html</strong>:</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="dlManifestBtn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-download text-emerald-600"></i> 1. manifest.json
+          </button>
+          <button id="dlSwBtn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-download text-emerald-600"></i> 2. sw.js
+          </button>
+          <button id="dlIcon192Btn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-image text-emerald-600"></i> 3. icon-192.png
+          </button>
+          <button id="dlIcon512Btn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-image text-emerald-600"></i> 4. icon-512.png
+          </button>
         </div>
       </div>
 
       <div class="space-y-2.5 text-xs font-semibold text-slate-600 bg-slate-50 rounded-2xl p-3.5 border border-slate-200">
         <div class="flex items-start gap-2">
           <i class="fa-brands fa-android text-emerald-600 text-sm mt-0.5"></i>
-          <span><strong class="text-slate-800">Android (Chrome):</strong> Ketuk ikon titik tiga <strong class="text-slate-800">⋮</strong> di pojok kanan atas browser, lalu pilih <strong class="text-emerald-700">Tambahkan ke layar utama / Instal aplikasi</strong>.</span>
+          <span><strong class="text-slate-800">Android (Chrome):</strong> Setelah 4 file di atas ter-upload di GitHub, muat ulang halaman lalu ketuk tombol <strong class="text-emerald-700">Instal di HP</strong> atau menu <strong class="text-slate-800">⋮ &rarr; Tambahkan ke layar utama &rarr; Instal</strong>.</span>
         </div>
         <div class="flex items-start gap-2 pt-1.5 border-t border-slate-200">
           <i class="fa-brands fa-apple text-slate-800 text-sm mt-0.5"></i>
-          <span><strong class="text-slate-800">iPhone / iPad (Safari):</strong> Ketuk tombol <strong class="text-slate-800">Bagikan (Share)</strong> di bawah layar, lalu pilih <strong class="text-emerald-700">Tambah ke Layar Utama (Add to Home Screen)</strong>.</span>
+          <span><strong class="text-slate-800">iPhone / iPad (Safari):</strong> Ketuk tombol <strong class="text-slate-800">Bagikan (Share)</strong> di bawah layar, lalu pilih <strong class="text-emerald-700">Tambah ke Layar Utama</strong>.</span>
         </div>
       </div>
 
       <button id="closeInstallModalBtn" type="button" class="w-full btn-3d-green text-white py-2.5 rounded-xl text-xs font-extrabold">
-        Mengerti
+        Tutup
       </button>
     </div>
   </div>
@@ -524,7 +548,7 @@
         { no: 2, global: 6232, ar: "مَلِكِ ٱلنَّاسِ" },
         { no: 3, global: 6233, ar: "إِلَٰهِ ٱلنَّاسِ" },
         { no: 4, global: 6234, ar: "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ" },
-        { no: 5, global: 6235, ar: "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ" },
+        { no: 5, global: 6235, ar: "ٱلَّذِى يُوَسِْوسُ فِى صُدُورِ ٱلنَّاسِ" },
         { no: 6, global: 6236, ar: "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ" }
       ]
     };
@@ -534,15 +558,15 @@
     const surahCache = {};
 
     const state = {
-      playMode: 'step', // 'step' = pilih kata berikutnya secara langsung | 'full' = susun mandiri semua kata dalam 1 ayat lalu cek
+      playMode: 'step',
       sound: true,
       activeSurah: null,
       verses: [],
       allSurahWords: [],
       ayahIndex: 0,
-      targetWords: [],      // Array kata yang benar pada ayat aktif
-      pickedWords: [],      // Kata yang sudah disusun pemain
-      choicePool: [],       // Tombol pilihan kata di bagian bawah
+      targetWords: [],
+      pickedWords: [],
+      choicePool: [],
       hearts: 5,
       score: 0,
       completedTextHtml: "",
@@ -625,7 +649,6 @@
       const raw = ayahText.trim().split(/\s+/).filter(Boolean);
       const words = [];
       raw.forEach(token => {
-        // Gabungkan tanda waqaf kecil yang berdiri sendiri ke kata sebelumnya agar tidak jadi tombol kosong
         if (/^[\u06D6-\u06ED]+$/.test(token) && words.length > 0) {
           words[words.length - 1] += " " + token;
         } else {
@@ -771,9 +794,7 @@
             return formatted;
           }
         }
-      } catch (e) {
-        // Gunakan cadangan lokal jika offline
-      }
+      } catch (e) {}
 
       return OFFLINE_SURAH_DATA[surahNo] || OFFLINE_SURAH_DATA[114];
     }
@@ -798,10 +819,8 @@
       switchView('loadingView');
 
       const rawVerses = await fetchSurahData(surahNo);
-      // Untuk surah panjang (>15 ayat), ambil sesi bertahap 12 ayat pertama agar tetap ringan & fokus
       state.verses = rawVerses.slice(0, 15);
 
-      // Kumpulkan seluruh kata di surah tersebut sebagai pengecoh alami untuk mode tebak per kata
       const wordBank = [];
       state.verses.forEach(v => {
         tokenizeArabicWords(v.ar).forEach(w => wordBank.push(w));
@@ -844,7 +863,6 @@
       if (state.playMode === 'step') {
         buildStepWordChoices();
       } else {
-        // Mode 2: Seluruh kata pada ayat tersebut diacak untuk dipilih satu per satu sesuai urutan
         let scrambled = state.targetWords.map((w, idx) => ({ id: idx, text: w, used: false }));
         scrambled = shuffle(scrambled);
         if (scrambled.length > 1 && scrambled.every((item, idx) => item.id === idx)) {
@@ -856,7 +874,6 @@
       renderBoardAndChoices();
     }
 
-    // Membuat 6 pilihan kata untuk menebak kata urutan berikutnya (seperti tampilan ponsel di referensi)
     function buildStepWordChoices() {
       const nextIndex = state.pickedWords.length;
       if (nextIndex >= state.targetWords.length) {
@@ -865,7 +882,6 @@
       }
 
       const correctWord = state.targetWords[nextIndex];
-      // Sertakan sisa kata di ayat yang sama + kata lain dari surah yang sama sebagai pengecoh urutan
       const remainingInAyah = state.targetWords.slice(nextIndex + 1);
       const otherWords = state.allSurahWords.filter(w => w !== correctWord && !remainingInAyah.includes(w));
 
@@ -894,7 +910,6 @@
         ? `Urutan Kata ke-${pickedCount + 1} dari ${totalWords}`
         : `Lengkap ${totalWords} Kata`;
 
-      // Render slot urutan kata pada ayat aktif
       const slotsEl = document.getElementById('activeAyahSlots');
       slotsEl.innerHTML = '';
 
@@ -913,12 +928,10 @@
             span.style.cursor = 'default';
           }
         } else if (i === pickedCount && !isAyahFinished) {
-          // Slot aktif yang sedang dicari urutannya
           span.disabled = true;
           span.className = "px-5 py-2 rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-700 font-extrabold text-xs animate-pulse";
           span.textContent = `Kata ${i + 1}?`;
         } else {
-          // Slot urutan berikutnya yang masih kosong
           span.disabled = true;
           span.className = "px-4 py-2 rounded-2xl border border-slate-200 bg-white/70 text-slate-300 font-bold text-xs";
           span.textContent = `${i + 1}`;
@@ -926,13 +939,11 @@
         slotsEl.appendChild(span);
       }
 
-      // Nomor ayat di ujung kiri (akhir ayat RTL)
       const ayahBadge = document.createElement('span');
       ayahBadge.className = "inline-flex items-center justify-center w-9 h-9 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-arabic text-lg font-bold";
       ayahBadge.textContent = toArabicNumber(state.verses[state.ayahIndex].no);
       slotsEl.appendChild(ayahBadge);
 
-      // Render tombol pilihan kata di bawah
       const choicesEl = document.getElementById('wordChoicesContainer');
       choicesEl.innerHTML = '';
 
@@ -947,7 +958,6 @@
         choicesEl.appendChild(btn);
       });
 
-      // Kontrol tombol Undo & Check untuk Mode 2
       const undoBtn = document.getElementById('undoWordBtn');
       const fullActions = document.getElementById('fullModeActions');
       const checkBtn = document.getElementById('checkFullAyahBtn');
@@ -984,7 +994,6 @@
             renderBoardAndChoices();
           }
         } else {
-          // Salah urutan kata
           playSfx('wrong');
           state.hearts = Math.max(0, state.hearts - 1);
           document.getElementById('mistakesLeft').textContent = state.hearts;
@@ -1002,7 +1011,6 @@
           }
         }
       } else {
-        // Mode 2: Tambahkan ke slot urutan, periksa saat seluruh kata terisi atau tombol Periksa ditekan
         playSfx('pop');
         chosen.used = true;
         state.pickedWords.push({ text: chosen.text, poolIdx: choiceIdx });
@@ -1060,8 +1068,6 @@
           }
         }
       } else {
-        // Di Mode 2, bantu letakkan 1 kata berikutnya yang benar secara otomatis
-        // Hapus kata yang salah di ujung terlebih dahulu apabila ada
         for (let i = 0; i < state.pickedWords.length; i++) {
           if (state.pickedWords[i].text !== state.targetWords[i]) {
             while (state.pickedWords.length > i) {
@@ -1086,7 +1092,6 @@
       playSfx('ayahDone');
       const currentVerse = state.verses[state.ayahIndex];
 
-      // Tambahkan ayat yang sudah tersusun rapi ke bagian mushaf atas
       state.completedTextHtml += `<span class="inline">${currentVerse.ar} <span class="text-emerald-600 font-bold">﴿${toArabicNumber(currentVerse.no)}﴾</span> </span>`;
       const completedBox = document.getElementById('completedVersesBox');
       completedBox.innerHTML = state.completedTextHtml;
@@ -1301,94 +1306,171 @@
       setupPwaSupport();
     };
 
-    // ==================== DUKUNGAN PWA (INSTAL DI HP) ====================
+    // ==================== DUKUNGAN PWA (WEBAPK ANDROID & IOS) ====================
     let deferredInstallPrompt = null;
 
-    function createAppIconBlob(size) {
+    // Membuat file ikon PNG tajam (192x192 / 512x512) untuk diunduh ke repo GitHub
+    function generateIconBlob(size) {
       return new Promise((resolve) => {
-        try {
-          const canvas = document.createElement('canvas');
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
 
-          // Latar gradasi hijau zamrud
-          const grad = ctx.createLinearGradient(0, 0, size, size);
-          grad.addColorStop(0, '#10B981');
-          grad.addColorStop(1, '#047857');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.roundRect(0, 0, size, size, size * 0.22);
-          ctx.fill();
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#10B981');
+        grad.addColorStop(1, '#047857');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
 
-          // Aksen teks ikon
-          ctx.fillStyle = '#FCD34D';
-          ctx.font = `900 ${Math.round(size * 0.34)}px Nunito, sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('HP', size / 2, size * 0.45);
+        // Bingkai dalam lembut agar aman untuk maskable icon Android
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = Math.max(4, Math.round(size * 0.025));
+        const pad = Math.round(size * 0.1);
+        ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
 
-          ctx.fillStyle = '#FFFFFF';
-          ctx.font = `800 ${Math.round(size * 0.12)}px Nunito, sans-serif`;
-          ctx.fillText('HAFIDZ PLAY', size / 2, size * 0.74);
+        ctx.fillStyle = '#FCD34D';
+        ctx.font = `900 ${Math.round(size * 0.34)}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('HP', size / 2, size * 0.44);
 
-          canvas.toBlob((blob) => {
-            resolve(blob ? URL.createObjectURL(blob) : 'https://placehold.co/512x512/059669/FFFFFF.png?text=HP');
-          }, 'image/png');
-        } catch (e) {
-          resolve('https://placehold.co/512x512/059669/FFFFFF.png?text=HP');
-        }
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `800 ${Math.round(size * 0.11)}px sans-serif`;
+        ctx.fillText('HAFIDZ PLAY', size / 2, size * 0.72);
+
+        canvas.toBlob((blob) => resolve(blob), 'image/png');
       });
+    }
+
+    function triggerDownloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
+
+    function getManifestJsonString() {
+      const manifest = {
+        id: "./",
+        name: "Hafidz Play — Susun Urutan Kata Ayat",
+        short_name: "Hafidz Play",
+        description: "Game edukasi melatih hafalan dengan menyusun urutan kata demi kata ayat Al-Qur'an.",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        orientation: "portrait",
+        background_color: "#FFFDF6",
+        theme_color: "#059669",
+        icons: [
+          { src: "./icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "./icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+          { src: "./icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
+        ]
+      };
+      return JSON.stringify(manifest, null, 2);
+    }
+
+    function getServiceWorkerJsString() {
+      return [
+        "const CACHE_NAME = 'hafidz-play-v2';",
+        "const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];",
+        "",
+        "self.addEventListener('install', (event) => {",
+        "  self.skipWaiting();",
+        "  event.waitUntil(",
+        "    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})",
+        "  );",
+        "});",
+        "",
+        "self.addEventListener('activate', (event) => {",
+        "  event.waitUntil(",
+        "    caches.keys().then((keys) => Promise.all(",
+        "      keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))",
+        "    )).then(() => self.clients.claim())",
+        "  );",
+        "});",
+        "",
+        "self.addEventListener('fetch', (event) => {",
+        "  if (event.request.method !== 'GET') return;",
+        "  event.respondWith(",
+        "    fetch(event.request)",
+        "      .then((res) => {",
+        "        const copy = res.clone();",
+        "        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});",
+        "        return res;",
+        "      })",
+        "      .catch(() => caches.match(event.request))",
+        "  );",
+        "});"
+      ].join('\n');
     }
 
     async function setupPwaSupport() {
       const installBtn = document.getElementById('installAppBtn');
       const installModal = document.getElementById('installModal');
       const closeInstallModalBtn = document.getElementById('closeInstallModalBtn');
+      const statusBadge = document.getElementById('pwaStatusBadge');
+      const githubHelper = document.getElementById('pwaGithubHelper');
 
-      // Sembunyikan tombol instal apabila aplikasi sudah berjalan dalam mode standalone (sudah terinstal)
+      // Sembunyikan tombol instal apabila aplikasi sudah berjalan dalam mode standalone
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       if (isStandalone && installBtn) {
         installBtn.classList.add('hidden');
       }
 
-      // Buat Web App Manifest dinamis agar dikenali Chrome/Android/iOS
+      // Daftarkan Service Worker asli apabila file sw.js sudah di-upload ke GitHub Pages
+      let swRegistered = false;
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        try {
+          const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+          if (reg) swRegistered = true;
+        } catch (e) {
+          swRegistered = false;
+        }
+      }
+
+      // Cek apakah manifest.json sudah tersedia di server GitHub Pages
+      let manifestAvailable = false;
       try {
-        const [icon192, icon512] = await Promise.all([createAppIconBlob(192), createAppIconBlob(512)]);
-        const appleIcon = document.getElementById('appleTouchIcon');
-        if (appleIcon) appleIcon.href = icon192;
+        const res = await fetch('./manifest.json', { method: 'HEAD', cache: 'no-store' });
+        manifestAvailable = res.ok;
+      } catch (e) {
+        manifestAvailable = false;
+      }
 
-        const manifestObj = {
-          name: "Hafidz Play — Susun Urutan Kata Ayat",
-          short_name: "Hafidz Play",
-          description: "Game edukasi melatih hafalan dengan menyusun urutan kata demi kata ayat Al-Qur'an.",
-          start_url: window.location.href,
-          display: "standalone",
-          orientation: "portrait",
-          background_color: "#FFFDF6",
-          theme_color: "#059669",
-          icons: [
-            { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
-            { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
-          ]
-        };
-
-        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        const manifestLink = document.createElement('link');
-        manifestLink.rel = 'manifest';
-        manifestLink.href = URL.createObjectURL(manifestBlob);
-        document.head.appendChild(manifestLink);
-      } catch (e) {}
+      if (manifestAvailable && swRegistered) {
+        if (statusBadge) {
+          statusBadge.textContent = "Siap Diinstal! File PWA sudah aktif.";
+          statusBadge.className = "text-xs font-bold text-emerald-600";
+        }
+        if (githubHelper) githubHelper.classList.add('hidden');
+      } else {
+        if (statusBadge) {
+          statusBadge.textContent = "File pelengkap PWA belum ada di folder GitHub";
+          statusBadge.className = "text-xs font-bold text-amber-600";
+        }
+      }
 
       // Tangkap event instalasi otomatis di browser Android/Chrome
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
+        if (statusBadge) {
+          statusBadge.textContent = "Aplikasi siap diinstal langsung!";
+          statusBadge.className = "text-xs font-bold text-emerald-600";
+        }
+        if (githubHelper) githubHelper.classList.add('hidden');
       });
 
       window.addEventListener('appinstalled', () => {
         deferredInstallPrompt = null;
         if (installBtn) installBtn.classList.add('hidden');
+        installModal.classList.add('hidden');
       });
 
       if (installBtn) {
@@ -1409,6 +1491,31 @@
           installModal.classList.add('hidden');
         });
       }
+
+      // Tombol pengunduh 4 file pelengkap PWA
+      document.getElementById('dlManifestBtn')?.addEventListener('click', () => {
+        playSfx('pop');
+        const blob = new Blob([getManifestJsonString()], { type: 'application/manifest+json' });
+        triggerDownloadBlob(blob, 'manifest.json');
+      });
+
+      document.getElementById('dlSwBtn')?.addEventListener('click', () => {
+        playSfx('pop');
+        const blob = new Blob([getServiceWorkerJsString()], { type: 'application/javascript' });
+        triggerDownloadBlob(blob, 'sw.js');
+      });
+
+      document.getElementById('dlIcon192Btn')?.addEventListener('click', async () => {
+        playSfx('pop');
+        const blob = await generateIconBlob(192);
+        if (blob) triggerDownloadBlob(blob, 'icon-192.png');
+      });
+
+      document.getElementById('dlIcon512Btn')?.addEventListener('click', async () => {
+        playSfx('pop');
+        const blob = await generateIconBlob(512);
+        if (blob) triggerDownloadBlob(blob, 'icon-512.png');
+      });
     }
   </script>
 </body>
