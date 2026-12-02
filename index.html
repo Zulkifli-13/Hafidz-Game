@@ -8,9 +8,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Hafidz Play" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <title>Hafidz Play — Susun Urutan Kata Ayat</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -416,50 +417,86 @@
   <!-- MODAL PANDUAN INSTAL DI HP -->
   <div id="installModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 border-2 border-emerald-200 shadow-2xl space-y-4 animate-pop my-auto">
-      <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">
-          <i class="fa-solid fa-mobile-screen-button"></i>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-black text-slate-800">Instal Hafidz Play di HP</h3>
+            <p id="pwaStatusBadge" class="text-xs font-bold text-amber-600">Memeriksa syarat instalasi Chrome...</p>
+          </div>
         </div>
-        <div>
-          <h3 class="text-base font-black text-slate-800">Instal Hafidz Play di HP</h3>
-          <p id="pwaStatusBadge" class="text-xs font-bold text-amber-600">Memeriksa kelengkapan file PWA...</p>
+        <button id="recheckPwaBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-extrabold border border-emerald-200 shrink-0">
+          <i class="fa-solid fa-rotate mr-1"></i>Cek Ulang
+        </button>
+      </div>
+
+      <!-- Tombol Instal Langsung (Muncul bila syarat Chrome sudah terpenuhi) -->
+      <button id="directInstallModalBtn" type="button" class="hidden w-full btn-3d-green text-white py-3 rounded-2xl text-sm font-black flex items-center justify-center gap-2">
+        <i class="fa-solid fa-download"></i> Instal Aplikasi Sekarang
+      </button>
+
+      <!-- Checklist Diagnostik Real-Time -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
+        <div class="text-[11px] font-black uppercase tracking-wider text-slate-500">Status File di GitHub Pages Kamu:</div>
+        <div id="diagManifest" class="text-xs font-bold text-slate-600 flex items-center justify-between">
+          <span>1. File <code>manifest.json</code></span>
+          <span class="text-slate-400">Memeriksa...</span>
+        </div>
+        <div id="diagSw" class="text-xs font-bold text-slate-600 flex items-center justify-between">
+          <span>2. Service Worker <code>sw.js</code></span>
+          <span class="text-slate-400">Memeriksa...</span>
+        </div>
+        <div id="diagIcon192" class="text-xs font-bold text-slate-600 flex items-center justify-between">
+          <span>3. Gambar <code>icon-192.png</code></span>
+          <span class="text-slate-400">Memeriksa...</span>
+        </div>
+        <div id="diagIcon512" class="text-xs font-bold text-slate-600 flex items-center justify-between">
+          <span>4. Gambar <code>icon-512.png</code></span>
+          <span class="text-slate-400">Memeriksa...</span>
         </div>
       </div>
 
-      <!-- Panel Unduh File PWA untuk GitHub Pages -->
+      <!-- Panel Unduh & Salin File PWA untuk GitHub Pages -->
       <div id="pwaGithubHelper" class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 space-y-2.5">
-        <div class="text-xs font-extrabold text-amber-900 flex items-start gap-2">
-          <i class="fa-solid fa-circle-info text-amber-600 mt-0.5"></i>
-          <span>Agar Chrome Android mengizinkan tombol <strong>"Instal"</strong> di GitHub Pages, unduh 4 file kecil ini lalu upload ke folder GitHub yang sama dengan <strong>index.html</strong>:</span>
+        <div class="text-xs font-bold text-amber-900 leading-relaxed">
+          Jika masih ada tanda <strong class="text-rose-600">Belum Ada</strong> di atas, pastikan ke-4 file ini berada di folder GitHub yang sama dengan <strong>index.html</strong> dan namanya <strong>persis</strong> (tanpa angka <code>(1)</code>):
         </div>
         <div class="grid grid-cols-2 gap-2">
           <button id="dlManifestBtn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-download text-emerald-600"></i> 1. manifest.json
+            <i class="fa-solid fa-download text-emerald-600"></i> Unduh manifest.json
+          </button>
+          <button id="copyManifestBtn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-copy text-amber-600"></i> Salin Isi manifest
           </button>
           <button id="dlSwBtn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-download text-emerald-600"></i> 2. sw.js
+            <i class="fa-solid fa-download text-emerald-600"></i> Unduh sw.js
+          </button>
+          <button id="copySwBtn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-copy text-amber-600"></i> Salin Isi sw.js
           </button>
           <button id="dlIcon192Btn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-image text-emerald-600"></i> 3. icon-192.png
+            <i class="fa-solid fa-image text-emerald-600"></i> Unduh icon-192.png
           </button>
           <button id="dlIcon512Btn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-image text-emerald-600"></i> 4. icon-512.png
+            <i class="fa-solid fa-image text-emerald-600"></i> Unduh icon-512.png
           </button>
         </div>
       </div>
 
-      <div class="space-y-2.5 text-xs font-semibold text-slate-600 bg-slate-50 rounded-2xl p-3.5 border border-slate-200">
+      <div class="space-y-2 text-xs font-semibold text-slate-600 bg-slate-50 rounded-2xl p-3 border border-slate-200">
         <div class="flex items-start gap-2">
           <i class="fa-brands fa-android text-emerald-600 text-sm mt-0.5"></i>
-          <span><strong class="text-slate-800">Android (Chrome):</strong> Setelah 4 file di atas ter-upload di GitHub, muat ulang halaman lalu ketuk tombol <strong class="text-emerald-700">Instal di HP</strong> atau menu <strong class="text-slate-800">⋮ &rarr; Tambahkan ke layar utama &rarr; Instal</strong>.</span>
+          <span><strong class="text-slate-800">Android (Chrome):</strong> Bila ke-4 status di atas sudah <strong class="text-emerald-700">OK</strong>, tunggu 1 menit lalu muat ulang halaman dan pilih menu <strong class="text-slate-800">⋮ &rarr; Instal aplikasi</strong>.</span>
         </div>
         <div class="flex items-start gap-2 pt-1.5 border-t border-slate-200">
           <i class="fa-brands fa-apple text-slate-800 text-sm mt-0.5"></i>
-          <span><strong class="text-slate-800">iPhone / iPad (Safari):</strong> Ketuk tombol <strong class="text-slate-800">Bagikan (Share)</strong> di bawah layar, lalu pilih <strong class="text-emerald-700">Tambah ke Layar Utama</strong>.</span>
+          <span><strong class="text-slate-800">iPhone (Safari):</strong> Ketuk <strong class="text-slate-800">Bagikan (Share)</strong> &rarr; <strong class="text-emerald-700">Tambah ke Layar Utama</strong>.</span>
         </div>
       </div>
 
-      <button id="closeInstallModalBtn" type="button" class="w-full btn-3d-green text-white py-2.5 rounded-xl text-xs font-extrabold">
+      <button id="closeInstallModalBtn" type="button" class="w-full btn-3d-white py-2.5 rounded-xl text-xs font-extrabold text-slate-700">
         Tutup
       </button>
     </div>
@@ -1309,7 +1346,24 @@
     // ==================== DUKUNGAN PWA (WEBAPK ANDROID & IOS) ====================
     let deferredInstallPrompt = null;
 
-    // Membuat file ikon PNG tajam (192x192 / 512x512) untuk diunduh ke repo GitHub
+    function copyTextSafe(text, btnEl, defaultHtml) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (btnEl) {
+          btnEl.innerHTML = '<i class="fa-solid fa-check text-emerald-600"></i> Tersalin!';
+          setTimeout(() => { btnEl.innerHTML = defaultHtml; }, 1800);
+        }
+      } catch (e) {}
+      ta.remove();
+    }
+
     function generateIconBlob(size) {
       return new Promise((resolve) => {
         const canvas = document.createElement('canvas');
@@ -1323,7 +1377,6 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, size, size);
 
-        // Bingkai dalam lembut agar aman untuk maskable icon Android
         ctx.strokeStyle = 'rgba(255,255,255,0.22)';
         ctx.lineWidth = Math.max(4, Math.round(size * 0.025));
         const pad = Math.round(size * 0.1);
@@ -1356,20 +1409,18 @@
 
     function getManifestJsonString() {
       const manifest = {
-        id: "./",
-        name: "Hafidz Play — Susun Urutan Kata Ayat",
+        name: "Hafidz Play",
         short_name: "Hafidz Play",
         description: "Game edukasi melatih hafalan dengan menyusun urutan kata demi kata ayat Al-Qur'an.",
-        start_url: "./",
+        start_url: "./index.html",
         scope: "./",
         display: "standalone",
         orientation: "portrait",
         background_color: "#FFFDF6",
         theme_color: "#059669",
         icons: [
-          { src: "./icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
-          { src: "./icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
-          { src: "./icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
+          { src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" }
         ]
       };
       return JSON.stringify(manifest, null, 2);
@@ -1377,7 +1428,7 @@
 
     function getServiceWorkerJsString() {
       return [
-        "const CACHE_NAME = 'hafidz-play-v2';",
+        "const CACHE_NAME = 'hafidz-play-v3';",
         "const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];",
         "",
         "self.addEventListener('install', (event) => {",
@@ -1410,61 +1461,104 @@
       ].join('\n');
     }
 
-    async function setupPwaSupport() {
-      const installBtn = document.getElementById('installAppBtn');
-      const installModal = document.getElementById('installModal');
-      const closeInstallModalBtn = document.getElementById('closeInstallModalBtn');
+    function setDiagRow(rowId, ok, labelOk, labelFail) {
+      const row = document.getElementById(rowId);
+      if (!row) return;
+      const badge = row.lastElementChild;
+      if (!badge) return;
+      if (ok) {
+        badge.className = "text-emerald-600 font-extrabold";
+        badge.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>${labelOk}`;
+      } else {
+        badge.className = "text-rose-600 font-extrabold";
+        badge.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i>${labelFail}`;
+      }
+    }
+
+    async function runPwaDiagnostics() {
       const statusBadge = document.getElementById('pwaStatusBadge');
       const githubHelper = document.getElementById('pwaGithubHelper');
+      const directBtn = document.getElementById('directInstallModalBtn');
 
-      // Sembunyikan tombol instal apabila aplikasi sudah berjalan dalam mode standalone
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      if (isStandalone && installBtn) {
-        installBtn.classList.add('hidden');
-      }
+      let okManifest = false;
+      let okSw = false;
+      let ok192 = false;
+      let ok512 = false;
 
-      // Daftarkan Service Worker asli apabila file sw.js sudah di-upload ke GitHub Pages
-      let swRegistered = false;
+      try {
+        const resM = await fetch('manifest.json?t=' + Date.now(), { cache: 'no-store' });
+        if (resM.ok) {
+          const json = await resM.json();
+          okManifest = Boolean(json && json.name && Array.isArray(json.icons));
+        }
+      } catch (e) { okManifest = false; }
+      setDiagRow('diagManifest', okManifest, 'OK', 'Belum Ada');
+
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         try {
-          const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
-          if (reg) swRegistered = true;
-        } catch (e) {
-          swRegistered = false;
-        }
+          const resSw = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' });
+          if (resSw.ok) {
+            const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+            okSw = Boolean(reg);
+          }
+        } catch (e) { okSw = false; }
       }
+      setDiagRow('diagSw', okSw, 'Aktif', 'Belum Ada');
 
-      // Cek apakah manifest.json sudah tersedia di server GitHub Pages
-      let manifestAvailable = false;
       try {
-        const res = await fetch('./manifest.json', { method: 'HEAD', cache: 'no-store' });
-        manifestAvailable = res.ok;
-      } catch (e) {
-        manifestAvailable = false;
+        const r192 = await fetch('icon-192.png?t=' + Date.now(), { method: 'HEAD', cache: 'no-store' });
+        ok192 = r192.ok;
+      } catch (e) { ok192 = false; }
+      setDiagRow('diagIcon192', ok192, 'OK', 'Belum Ada');
+
+      try {
+        const r512 = await fetch('icon-512.png?t=' + Date.now(), { method: 'HEAD', cache: 'no-store' });
+        ok512 = r512.ok;
+      } catch (e) { ok512 = false; }
+      setDiagRow('diagIcon512', ok512, 'OK', 'Belum Ada');
+
+      const allReady = okManifest && okSw && ok192 && ok512;
+      if (deferredInstallPrompt && directBtn) {
+        directBtn.classList.remove('hidden');
       }
 
-      if (manifestAvailable && swRegistered) {
+      if (allReady) {
         if (statusBadge) {
-          statusBadge.textContent = "Siap Diinstal! File PWA sudah aktif.";
+          statusBadge.textContent = "Ke-4 file lengkap! Muat ulang halaman lalu klik Instal.";
           statusBadge.className = "text-xs font-bold text-emerald-600";
         }
         if (githubHelper) githubHelper.classList.add('hidden');
       } else {
         if (statusBadge) {
-          statusBadge.textContent = "File pelengkap PWA belum ada di folder GitHub";
-          statusBadge.className = "text-xs font-bold text-amber-600";
+          statusBadge.textContent = "Masih ada file pendamping yang belum terbaca di GitHub";
+          statusBadge.className = "text-xs font-bold text-rose-600";
         }
+        if (githubHelper) githubHelper.classList.remove('hidden');
+      }
+    }
+
+    async function setupPwaSupport() {
+      const installBtn = document.getElementById('installAppBtn');
+      const installModal = document.getElementById('installModal');
+      const closeInstallModalBtn = document.getElementById('closeInstallModalBtn');
+      const directBtn = document.getElementById('directInstallModalBtn');
+
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone && installBtn) {
+        installBtn.classList.add('hidden');
       }
 
-      // Tangkap event instalasi otomatis di browser Android/Chrome
+      await runPwaDiagnostics();
+
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
+        if (directBtn) directBtn.classList.remove('hidden');
+        const statusBadge = document.getElementById('pwaStatusBadge');
         if (statusBadge) {
-          statusBadge.textContent = "Aplikasi siap diinstal langsung!";
+          statusBadge.textContent = "Siap diinstal langsung ke layar utama HP!";
           statusBadge.className = "text-xs font-bold text-emerald-600";
         }
-        if (githubHelper) githubHelper.classList.add('hidden');
       });
 
       window.addEventListener('appinstalled', () => {
@@ -1473,18 +1567,37 @@
         installModal.classList.add('hidden');
       });
 
+      const triggerPrompt = async () => {
+        if (!deferredInstallPrompt) return false;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (directBtn) directBtn.classList.add('hidden');
+        return true;
+      };
+
       if (installBtn) {
         installBtn.addEventListener('click', async () => {
           playSfx('pop');
-          if (deferredInstallPrompt) {
-            deferredInstallPrompt.prompt();
-            await deferredInstallPrompt.userChoice;
-            deferredInstallPrompt = null;
-          } else {
+          const prompted = await triggerPrompt();
+          if (!prompted) {
             installModal.classList.remove('hidden');
+            runPwaDiagnostics();
           }
         });
       }
+
+      if (directBtn) {
+        directBtn.addEventListener('click', async () => {
+          playSfx('pop');
+          await triggerPrompt();
+        });
+      }
+
+      document.getElementById('recheckPwaBtn')?.addEventListener('click', () => {
+        playSfx('pop');
+        runPwaDiagnostics();
+      });
 
       if (closeInstallModalBtn) {
         closeInstallModalBtn.addEventListener('click', () => {
@@ -1492,17 +1605,28 @@
         });
       }
 
-      // Tombol pengunduh 4 file pelengkap PWA
       document.getElementById('dlManifestBtn')?.addEventListener('click', () => {
         playSfx('pop');
-        const blob = new Blob([getManifestJsonString()], { type: 'application/manifest+json' });
+        const blob = new Blob([getManifestJsonString()], { type: 'application/json' });
         triggerDownloadBlob(blob, 'manifest.json');
+      });
+
+      const copyManifestBtn = document.getElementById('copyManifestBtn');
+      copyManifestBtn?.addEventListener('click', () => {
+        playSfx('pop');
+        copyTextSafe(getManifestJsonString(), copyManifestBtn, '<i class="fa-solid fa-copy text-amber-600"></i> Salin Isi manifest');
       });
 
       document.getElementById('dlSwBtn')?.addEventListener('click', () => {
         playSfx('pop');
-        const blob = new Blob([getServiceWorkerJsString()], { type: 'application/javascript' });
+        const blob = new Blob([getServiceWorkerJsString()], { type: 'text/javascript' });
         triggerDownloadBlob(blob, 'sw.js');
+      });
+
+      const copySwBtn = document.getElementById('copySwBtn');
+      copySwBtn?.addEventListener('click', () => {
+        playSfx('pop');
+        copyTextSafe(getServiceWorkerJsString(), copySwBtn, '<i class="fa-solid fa-copy text-amber-600"></i> Salin Isi sw.js');
       });
 
       document.getElementById('dlIcon192Btn')?.addEventListener('click', async () => {
