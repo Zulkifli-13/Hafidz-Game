@@ -459,29 +459,44 @@
       </div>
 
       <!-- Panel Unduh & Salin File PWA untuk GitHub Pages -->
-      <div id="pwaGithubHelper" class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 space-y-2.5">
-        <div class="text-xs font-bold text-amber-900 leading-relaxed">
-          Jika masih ada tanda <strong class="text-rose-600">Belum Ada</strong> di atas, pastikan ke-4 file ini berada di folder GitHub yang sama dengan <strong>index.html</strong> dan namanya <strong>persis</strong> (tanpa angka <code>(1)</code>):
+      <div id="pwaGithubHelper" class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 space-y-3">
+        <div class="text-xs font-bold text-amber-950 leading-relaxed space-y-1">
+          <div><strong class="text-rose-600">Kenapa muncul "Belum Ada"?</strong> Karena ke-4 file pendamping ini baru terunduh ke HP kamu dan <strong>belum di-upload ke dalam repositori GitHub</strong> (sejajar dengan <code>index.html</code>).</div>
+          <div class="text-[11px] text-amber-800">Ikuti 2 langkah cepat di bawah ini dari HP:</div>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button id="dlManifestBtn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-download text-emerald-600"></i> Unduh manifest.json
-          </button>
-          <button id="copyManifestBtn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-copy text-amber-600"></i> Salin Isi manifest
-          </button>
-          <button id="dlSwBtn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-download text-emerald-600"></i> Unduh sw.js
-          </button>
-          <button id="copySwBtn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-copy text-amber-600"></i> Salin Isi sw.js
-          </button>
-          <button id="dlIcon192Btn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-image text-emerald-600"></i> Unduh icon-192.png
-          </button>
-          <button id="dlIcon512Btn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-image text-emerald-600"></i> Unduh icon-512.png
-          </button>
+
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-black text-slate-700">Langkah 1 — Unduh ke-4 file ini ke HP:</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="dlManifestBtn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-download text-emerald-600"></i> 1. manifest.json
+            </button>
+            <button id="dlSwBtn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-download text-emerald-600"></i> 2. sw.js
+            </button>
+            <button id="dlIcon192Btn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-image text-emerald-600"></i> 3. icon-192.png
+            </button>
+            <button id="dlIcon512Btn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-image text-emerald-600"></i> 4. icon-512.png
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button id="copyManifestBtn" type="button" class="py-1.5 px-2 rounded-lg bg-white/80 border border-amber-200 text-[10px] font-extrabold text-amber-900 flex items-center justify-center gap-1">
+              <i class="fa-solid fa-copy"></i> Salin Teks manifest
+            </button>
+            <button id="copySwBtn" type="button" class="py-1.5 px-2 rounded-lg bg-white/80 border border-amber-200 text-[10px] font-extrabold text-amber-900 flex items-center justify-center gap-1">
+              <i class="fa-solid fa-copy"></i> Salin Teks sw.js
+            </button>
+          </div>
+        </div>
+
+        <div id="githubUploadBox" class="hidden pt-1 border-t border-amber-200/80 space-y-1.5">
+          <div class="text-[11px] font-black text-slate-700">Langkah 2 — Upload ke-4 file tadi ke GitHub kamu:</div>
+          <a id="githubUploadLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full btn-3d-green text-white py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-2">
+            <i class="fa-brands fa-github text-sm"></i> Buka Halaman Upload GitHub Saya
+          </a>
+          <div class="text-[10px] font-semibold text-amber-900 text-center">Pilih ke-4 file dari folder Download HP lalu tekan <strong>Commit changes</strong>.</div>
         </div>
       </div>
 
@@ -1486,7 +1501,7 @@
       let ok512 = false;
 
       try {
-        const resM = await fetch('manifest.json?t=' + Date.now(), { cache: 'no-store' });
+        const resM = await fetch('./manifest.json?t=' + Date.now(), { cache: 'no-store' });
         if (resM.ok) {
           const json = await resM.json();
           okManifest = Boolean(json && json.name && Array.isArray(json.icons));
@@ -1496,7 +1511,7 @@
 
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         try {
-          const resSw = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' });
+          const resSw = await fetch('./sw.js?t=' + Date.now(), { cache: 'no-store' });
           if (resSw.ok) {
             const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
             okSw = Boolean(reg);
@@ -1506,13 +1521,13 @@
       setDiagRow('diagSw', okSw, 'Aktif', 'Belum Ada');
 
       try {
-        const r192 = await fetch('icon-192.png?t=' + Date.now(), { method: 'HEAD', cache: 'no-store' });
+        const r192 = await fetch('./icon-192.png?t=' + Date.now(), { cache: 'no-store' });
         ok192 = r192.ok;
       } catch (e) { ok192 = false; }
       setDiagRow('diagIcon192', ok192, 'OK', 'Belum Ada');
 
       try {
-        const r512 = await fetch('icon-512.png?t=' + Date.now(), { method: 'HEAD', cache: 'no-store' });
+        const r512 = await fetch('./icon-512.png?t=' + Date.now(), { cache: 'no-store' });
         ok512 = r512.ok;
       } catch (e) { ok512 = false; }
       setDiagRow('diagIcon512', ok512, 'OK', 'Belum Ada');
@@ -1546,6 +1561,19 @@
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       if (isStandalone && installBtn) {
         installBtn.classList.add('hidden');
+      }
+
+      // Deteksi otomatis link Upload GitHub jika dibuka dari *.github.io
+      if (location.hostname.endsWith('.github.io')) {
+        const ghOwner = location.hostname.replace('.github.io', '');
+        const pathParts = location.pathname.split('/').filter(Boolean);
+        const ghRepo = pathParts[0] || `${ghOwner}.github.io`;
+        const uploadBox = document.getElementById('githubUploadBox');
+        const uploadLink = document.getElementById('githubUploadLink');
+        if (uploadBox && uploadLink && ghOwner && ghRepo) {
+          uploadLink.href = `https://github.com/${ghOwner}/${ghRepo}/upload/main`;
+          uploadBox.classList.remove('hidden');
+        }
       }
 
       await runPwaDiagnostics();
