@@ -152,12 +152,18 @@
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-2 border-emerald-100 px-4 py-3">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
       <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none group">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow group-hover:scale-105 transition">
-          <i class="fa-solid fa-book-quran text-lg"></i>
+        <div class="w-11 h-11 rounded-2xl bg-white border-2 border-emerald-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition p-1.5">
+          <svg viewBox="0 0 120 90" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Hafidz Play">
+            <!-- Lembar Tengah & Sampul Luar Hijau Tua -->
+            <path d="M12 55 Q38 56 60 71 M108 55 Q82 56 60 71" stroke="#065F46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 23 L14 23 L4 62 Q34 64 54 77 Q60 83 66 77 Q86 64 116 62 L106 23 L102 23" stroke="#065F46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Lembar Dalam Kitab Emas -->
+            <path d="M60 65 L60 27 Q44 15 25 14 L15 48 Q38 50 60 65 Z" fill="#FFFFFF" stroke="#EAB308" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M60 65 L60 27 Q76 15 95 14 L105 48 Q82 50 60 65 Z" fill="#FFFFFF" stroke="#EAB308" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
         <div>
-          <div class="text-lg sm:text-xl font-black text-emerald-800 leading-tight">Hafidz Play</div>
-          <div class="text-[11px] font-bold text-amber-600 -mt-0.5">Susun Urutan Per Kata Ayat</div>
+          <div class="text-lg sm:text-xl font-black tracking-wide text-emerald-900 leading-tight">HAFIDZ PLAY</div>
         </div>
       </button>
 
@@ -181,28 +187,26 @@
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
 
     <!-- ==================== VIEW 1: DAFTAR SURAH ==================== -->
-    <section id="homeView" class="space-y-6 animate-pop">
+    <section id="homeView" class="space-y-4 animate-pop">
       <!-- Banner -->
-      <div class="rounded-3xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 p-5 sm:p-7 text-white shadow-lg border-b-4 border-emerald-800">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div class="max-w-xl">
-            <h1 class="text-2xl sm:text-3xl font-black leading-snug">
-              Latih Hafalan dengan Memilih Urutan Kata demi Kata!
-            </h1>
-          </div>
+      <div class="rounded-3xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 p-5 sm:p-6 text-white shadow-lg border-b-4 border-emerald-800">
+        <h1 class="text-2xl sm:text-3xl font-black leading-snug">
+          Latih Hafalan dengan Memilih Urutan Kata demi Kata!
+        </h1>
+      </div>
 
-          <!-- Level Switcher -->
-          <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-2xl p-3.5 space-y-2 shrink-0 md:w-72">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-50">Pilih Mode Susun Kata:</div>
-            <div class="grid grid-cols-1 gap-2">
-              <button id="modeStepBtn" type="button" class="px-3 py-2 rounded-xl text-left text-xs font-extrabold transition bg-amber-400 text-amber-950 shadow">
-                1. Tebak Kata Berikutnya (Bertahap)
-              </button>
-              <button id="modeFullBtn" type="button" class="px-3 py-2 rounded-xl text-left text-xs font-extrabold transition bg-white/20 text-white hover:bg-white/30">
-                2. Susun Semua Kata Se-Ayat Penuh
-              </button>
-            </div>
-          </div>
+      <!-- Pilihan Mode Hafalan (Di Atas Search) -->
+      <div class="bg-white rounded-3xl p-4 border-2 border-emerald-100 shadow-sm space-y-2.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+          <i class="fa-solid fa-sliders text-emerald-600"></i> Pilih Mode Hafalan:
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="modeStepBtn" type="button" class="px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-extrabold transition bg-amber-400 text-amber-950 border-2 border-amber-500 shadow-sm">
+            1. Tebak Kata Berikutnya (Bertahap)
+          </button>
+          <button id="modeFullBtn" type="button" class="px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-extrabold transition bg-slate-50 text-slate-600 border-2 border-slate-200 hover:border-emerald-400 hover:text-emerald-800">
+            2. Susun Semua Kata Se-Ayat Penuh
+          </button>
         </div>
       </div>
 
@@ -233,8 +237,13 @@
 
     <!-- ==================== VIEW 2: LOADING ==================== -->
     <section id="loadingView" class="hidden py-20 text-center space-y-4 animate-pop">
-      <div class="w-16 h-16 mx-auto rounded-3xl bg-emerald-100 border-2 border-emerald-300 text-emerald-600 flex items-center justify-center text-2xl animate-bounce">
-        <i class="fa-solid fa-book-open"></i>
+      <div class="w-20 h-20 mx-auto rounded-3xl bg-white border-2 border-emerald-200 shadow-md flex items-center justify-center p-3 animate-bounce">
+        <svg viewBox="0 0 120 90" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 55 Q38 56 60 71 M108 55 Q82 56 60 71" stroke="#065F46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 23 L14 23 L4 62 Q34 64 54 77 Q60 83 66 77 Q86 64 116 62 L106 23 L102 23" stroke="#065F46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M60 65 L60 27 Q44 15 25 14 L15 48 Q38 50 60 65 Z" fill="#FFFFFF" stroke="#EAB308" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M60 65 L60 27 Q76 15 95 14 L105 48 Q82 50 60 65 Z" fill="#FFFFFF" stroke="#EAB308" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </div>
       <h2 id="loadingText" class="text-lg font-black text-slate-800">Memuat Ayat Surah...</h2>
       <p class="text-xs font-semibold text-slate-500">Menyiapkan potongan per kata untuk disusun.</p>
@@ -422,8 +431,13 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 border-2 border-emerald-200 shadow-2xl space-y-4 animate-pop my-auto">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">
-            <i class="fa-solid fa-mobile-screen-button"></i>
+          <div class="w-12 h-12 rounded-2xl bg-white border-2 border-emerald-200 shadow-xs flex items-center justify-center p-1.5 shrink-0">
+            <svg viewBox="0 0 120 90" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 55 Q38 56 60 71 M108 55 Q82 56 60 71" stroke="#065F46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18 23 L14 23 L4 62 Q34 64 54 77 Q60 83 66 77 Q86 64 116 62 L106 23 L102 23" stroke="#065F46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M60 65 L60 27 Q44 15 25 14 L15 48 Q38 50 60 65 Z" fill="#FFFFFF" stroke="#EAB308" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M60 65 L60 27 Q76 15 95 14 L105 48 Q82 50 60 65 Z" fill="#FFFFFF" stroke="#EAB308" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
           <div>
             <h3 class="text-base font-black text-slate-800">Instal Hafidz Play di HP</h3>
@@ -433,6 +447,21 @@
         <button id="recheckPwaBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-extrabold border border-emerald-200 shrink-0">
           <i class="fa-solid fa-rotate mr-1"></i>Cek Ulang
         </button>
+      </div>
+
+      <!-- Pratinjau & Unduh Ikon Logo Baru -->
+      <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3 flex items-center justify-between gap-3">
+        <div class="text-[11px] font-bold text-emerald-950 leading-snug">
+          Logo baru siap dijadikan ikon aplikasi HP:
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="dlNewIcon192Quick" type="button" class="btn-3d-white py-1.5 px-2.5 rounded-xl text-[11px] font-extrabold text-emerald-800">
+            <i class="fa-solid fa-download mr-1"></i>192px
+          </button>
+          <button id="dlNewIcon512Quick" type="button" class="btn-3d-white py-1.5 px-2.5 rounded-xl text-[11px] font-extrabold text-emerald-800">
+            <i class="fa-solid fa-download mr-1"></i>512px
+          </button>
+        </div>
       </div>
 
       <!-- Tombol Instal Langsung (Muncul bila syarat Chrome sudah terpenuhi) -->
@@ -808,13 +837,15 @@
       state.playMode = mode;
       const stepBtn = document.getElementById('modeStepBtn');
       const fullBtn = document.getElementById('modeFullBtn');
+      const activeClass = "px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-extrabold transition bg-amber-400 text-amber-950 border-2 border-amber-500 shadow-sm";
+      const inactiveClass = "px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-extrabold transition bg-slate-50 text-slate-600 border-2 border-slate-200 hover:border-emerald-400 hover:text-emerald-800";
 
       if (mode === 'step') {
-        stepBtn.className = "px-3 py-2 rounded-xl text-left text-xs font-extrabold transition bg-amber-400 text-amber-950 shadow";
-        fullBtn.className = "px-3 py-2 rounded-xl text-left text-xs font-extrabold transition bg-white/20 text-white hover:bg-white/30";
+        stepBtn.className = activeClass;
+        fullBtn.className = inactiveClass;
       } else {
-        fullBtn.className = "px-3 py-2 rounded-xl text-left text-xs font-extrabold transition bg-amber-400 text-amber-950 shadow";
-        stepBtn.className = "px-3 py-2 rounded-xl text-left text-xs font-extrabold transition bg-white/20 text-white hover:bg-white/30";
+        fullBtn.className = activeClass;
+        stepBtn.className = inactiveClass;
       }
       renderSurahGrid();
     }
@@ -1480,26 +1511,74 @@
         canvas.height = size;
         const ctx = canvas.getContext('2d');
 
-        const grad = ctx.createLinearGradient(0, 0, size, size);
-        grad.addColorStop(0, '#10B981');
-        grad.addColorStop(1, '#047857');
-        ctx.fillStyle = grad;
+        // Latar putih bersih sesuai desain logo
+        ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, size, size);
 
-        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-        ctx.lineWidth = Math.max(4, Math.round(size * 0.025));
-        const pad = Math.round(size * 0.1);
-        ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
+        // Skala koordinat vektor buku (120x90) ke tengah atas kanvas
+        const bookWidth = size * 0.68;
+        const scale = bookWidth / 120;
+        const offsetX = (size - bookWidth) / 2;
+        const offsetY = size * 0.16;
+        const sx = (x) => offsetX + x * scale;
+        const sy = (y) => offsetY + y * scale;
 
-        ctx.fillStyle = '#FCD34D';
-        ctx.font = `900 ${Math.round(size * 0.34)}px sans-serif`;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = Math.max(3, 5.8 * scale);
+
+        // 1. Garis lembar tengah & sampul luar hijau tua (#065F46)
+        ctx.strokeStyle = '#065F46';
+        ctx.beginPath();
+        ctx.moveTo(sx(12), sy(55));
+        ctx.quadraticCurveTo(sx(38), sy(56), sx(60), sy(71));
+        ctx.moveTo(sx(108), sy(55));
+        ctx.quadraticCurveTo(sx(82), sy(56), sx(60), sy(71));
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(sx(18), sy(23));
+        ctx.lineTo(sx(14), sy(23));
+        ctx.lineTo(sx(4), sy(62));
+        ctx.quadraticCurveTo(sx(34), sy(64), sx(54), sy(77));
+        ctx.quadraticCurveTo(sx(60), sy(83), sx(66), sy(77));
+        ctx.quadraticCurveTo(sx(86), sy(64), sx(116), sy(62));
+        ctx.lineTo(sx(106), sy(23));
+        ctx.lineTo(sx(102), sy(23));
+        ctx.stroke();
+
+        // 2. Lembar dalam kitab emas (#EAB308)
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#EAB308';
+
+        // Halaman kiri
+        ctx.beginPath();
+        ctx.moveTo(sx(60), sy(65));
+        ctx.lineTo(sx(60), sy(27));
+        ctx.quadraticCurveTo(sx(44), sy(15), sx(25), sy(14));
+        ctx.lineTo(sx(15), sy(48));
+        ctx.quadraticCurveTo(sx(38), sy(50), sx(60), sy(65));
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Halaman kanan
+        ctx.beginPath();
+        ctx.moveTo(sx(60), sy(65));
+        ctx.lineTo(sx(60), sy(27));
+        ctx.quadraticCurveTo(sx(76), sy(15), sx(95), sy(14));
+        ctx.lineTo(sx(105), sy(48));
+        ctx.quadraticCurveTo(sx(82), sy(50), sx(60), sy(65));
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // 3. Tipografi HAFIDZ PLAY hijau tua di bawah ikon kitab
+        ctx.fillStyle = '#064E3B';
+        ctx.font = `900 ${Math.round(size * 0.105)}px "Nunito", sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('HP', size / 2, size * 0.44);
-
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = `800 ${Math.round(size * 0.11)}px sans-serif`;
-        ctx.fillText('HAFIDZ PLAY', size / 2, size * 0.72);
+        ctx.fillText('HAFIDZ PLAY', size / 2, size * 0.79);
 
         canvas.toBlob((blob) => resolve(blob), 'image/png');
       });
@@ -1537,7 +1616,7 @@
 
     function getServiceWorkerJsString() {
       return [
-        "const CACHE_NAME = 'hafidz-play-v4';",
+        "const CACHE_NAME = 'hafidz-play-v5';",
         "const CORE_ASSETS = [",
         "  './',",
         "  './index.html',",
@@ -1771,6 +1850,31 @@
         playSfx('pop');
         const blob = await generateIconBlob(512);
         if (blob) triggerDownloadBlob(blob, 'icon-512.png');
+      });
+
+      document.getElementById('dlNewIcon192Quick')?.addEventListener('click', async () => {
+        playSfx('pop');
+        const blob = await generateIconBlob(192);
+        if (blob) triggerDownloadBlob(blob, 'icon-192.png');
+      });
+
+      document.getElementById('dlNewIcon512Quick')?.addEventListener('click', async () => {
+        playSfx('pop');
+        const blob = await generateIconBlob(512);
+        if (blob) triggerDownloadBlob(blob, 'icon-512.png');
+      });
+
+      // Pasang favicon dinamis di tab browser menggunakan logo baru
+      generateIconBlob(192).then((blob) => {
+        if (!blob) return;
+        const favUrl = URL.createObjectURL(blob);
+        let fav = document.querySelector('link[rel="shortcut icon"]');
+        if (!fav) {
+          fav = document.createElement('link');
+          fav.rel = 'shortcut icon';
+          document.head.appendChild(fav);
+        }
+        fav.href = favUrl;
       });
     }
   </script>
