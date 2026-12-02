@@ -212,7 +212,10 @@
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
           <input id="searchSurahInput" type="text" placeholder="Cari surah di Juz 30 (contoh: An-Naba, Al-Mulk, Al-Ikhlas)..." class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-700 focus:outline-none focus:border-emerald-500" />
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="offlineReadyBadge" class="text-xs font-extrabold text-teal-700 bg-teal-50 px-3 py-2 rounded-xl border border-teal-200 flex items-center gap-1.5">
+            <i class="fa-solid fa-cloud-arrow-down"></i> Menyiapkan Offline...
+          </span>
           <span id="completedSurahCounter" class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200">
             0 / 37 Surah Selesai
           </span>
@@ -606,6 +609,7 @@
     };
 
     const STORAGE_KEY = "juz30_word_order_v2";
+    const OFFLINE_JUZ30_KEY = "hafidz_play_juz30_ayat_v1";
     let savedStars = {};
     const surahCache = {};
 
@@ -815,6 +819,85 @@
       renderSurahGrid();
     }
 
+    // ==================== SINKRONISASI OFFLINE PENUH 37 SURAH ====================
+    function updateOfflineBadge() {
+      const badge = document.getElementById('offlineReadyBadge');
+      if (!badge) return;
+      const cachedCount = Object.keys(surahCache).length;
+      const isOnline = navigator.onLine !== false;
+
+      if (cachedCount >= 37) {
+        badge.className = "text-xs font-extrabold text-emerald-700 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200 flex items-center gap-1.5";
+        badge.innerHTML = isOnline
+          ? `<i class="fa-solid fa-circle-check text-emerald-600"></i> Siap Offline (37 Surah)`
+          : `<i class="fa-solid fa-wifi-slash text-amber-600"></i> Mode Offline Aktif`;
+      } else if (!isOnline) {
+        badge.className = "text-xs font-extrabold text-amber-800 bg-amber-50 px-3 py-2 rounded-xl border border-amber-200 flex items-center gap-1.5";
+        badge.innerHTML = `<i class="fa-solid fa-wifi-slash"></i> Offline (${Math.max(cachedCount, Object.keys(OFFLINE_SURAH_DATA).length)} Surah)`;
+      }
+    }
+
+    function loadOfflineJuz30Cache() {
+      try {
+        const raw = localStorage.getItem(OFFLINE_JUZ30_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          Object.keys(parsed).forEach(k => {
+            surahCache[Number(k)] = parsed[k];
+          });
+        }
+      } catch (e) {}
+      updateOfflineBadge();
+    }
+
+    function persistOfflineJuz30Cache() {
+      try {
+        localStorage.setItem(OFFLINE_JUZ30_KEY, JSON.stringify(surahCache));
+      } catch (e) {}
+      updateOfflineBadge();
+    }
+
+    async function preloadAllJuz30ForOffline() {
+      if (Object.keys(surahCache).length >= 37 || navigator.onLine === false) {
+        updateOfflineBadge();
+        return;
+      }
+      try {
+        const [arRes, idRes] = await Promise.all([
+          fetch('https://api.alquran.cloud/v1/juz/30/quran-uthmani'),
+          fetch('https://api.alquran.cloud/v1/juz/30/id.indonesian')
+        ]);
+        if (!arRes.ok) return;
+        const arJson = await arRes.json();
+        const idJson = idRes.ok ? await idRes.json() : null;
+        const arAyahs = arJson?.data?.ayahs || [];
+        const idAyahs = idJson?.data?.ayahs || [];
+
+        const grouped = {};
+        arAyahs.forEach((item, idx) => {
+          const sNo = item.surah?.number;
+          if (!sNo) return;
+          if (!grouped[sNo]) grouped[sNo] = [];
+          grouped[sNo].push({
+            no: item.numberInSurah,
+            global: item.number,
+            ar: stripBasmalah(item.text, sNo, item.numberInSurah),
+            tr: idAyahs[idx]?.text || ""
+          });
+        });
+
+        Object.keys(grouped).forEach(sNo => {
+          surahCache[Number(sNo)] = grouped[sNo];
+        });
+
+        if (Object.keys(surahCache).length > 0) {
+          persistOfflineJuz30Cache();
+        }
+      } catch (e) {
+        updateOfflineBadge();
+      }
+    }
+
     // ==================== AMBIL DATA AYAT SURAH JUZ 30 ====================
     async function fetchSurahData(surahNo) {
       if (surahCache[surahNo]) return surahCache[surahNo];
@@ -843,6 +926,7 @@
               tr: idAyahs[idx]?.text || ""
             }));
             surahCache[surahNo] = formatted;
+            persistOfflineJuz30Cache();
             return formatted;
           }
         }
@@ -981,10 +1065,12 @@
           }
         } else if (i === pickedCount && !isAyahFinished) {
           span.disabled = true;
+          span.setAttribute('dir', 'ltr');
           span.className = "px-5 py-2 rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-700 font-extrabold text-xs animate-pulse";
           span.textContent = `Kata ${i + 1}?`;
         } else {
           span.disabled = true;
+          span.setAttribute('dir', 'ltr');
           span.className = "px-4 py-2 rounded-2xl border border-slate-200 bg-white/70 text-slate-300 font-bold text-xs";
           span.textContent = `${i + 1}`;
         }
@@ -1298,7 +1384,15 @@
     // ==================== EVENT LISTENERS & INIT ====================
     window.onload = function () {
       loadSavedProgress();
+      loadOfflineJuz30Cache();
       renderSurahGrid();
+      preloadAllJuz30ForOffline();
+
+      window.addEventListener('online', () => {
+        updateOfflineBadge();
+        preloadAllJuz30ForOffline();
+      });
+      window.addEventListener('offline', updateOfflineBadge);
 
       document.getElementById('brandHomeBtn').addEventListener('click', () => {
         stopAudio();
@@ -1443,8 +1537,16 @@
 
     function getServiceWorkerJsString() {
       return [
-        "const CACHE_NAME = 'hafidz-play-v3';",
-        "const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];",
+        "const CACHE_NAME = 'hafidz-play-v4';",
+        "const CORE_ASSETS = [",
+        "  './',",
+        "  './index.html',",
+        "  './manifest.json',",
+        "  './icon-192.png',",
+        "  './icon-512.png',",
+        "  'https://cdn.tailwindcss.com',",
+        "  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css'",
+        "];",
         "",
         "self.addEventListener('install', (event) => {",
         "  self.skipWaiting();",
@@ -1466,8 +1568,10 @@
         "  event.respondWith(",
         "    fetch(event.request)",
         "      .then((res) => {",
-        "        const copy = res.clone();",
-        "        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});",
+        "        if (res && (res.status === 200 || res.type === 'opaque')) {",
+        "          const copy = res.clone();",
+        "          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});",
+        "        }",
         "        return res;",
         "      })",
         "      .catch(() => caches.match(event.request))",
