@@ -1,5 +1,5 @@
 // Nama versi cache untuk penyimpanan offline Hafidz Play
-const CACHE_NAME = 'hafidz-play-v4';
+const CACHE_NAME = 'hafidz-play-v8';
 
 // Daftar aset utama aplikasi yang wajib disimpan agar bisa dibuka tanpa internet
 const CORE_ASSETS = [
@@ -40,13 +40,11 @@ self.addEventListener('activate', (event) => {
 
 // Tahap Fetch: Mengutamakan jaringan terbaru (Network-First) lalu otomatis beralih ke Cache saat Offline
 self.addEventListener('fetch', (event) => {
-  // Hanya tangani request metode GET
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
     fetch(event.request)
       .then((networkResponse) => {
-        // Simpan salinan respons yang valid ke dalam cache untuk penggunaan offline berikutnya
         if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
           const responseClone = networkResponse.clone();
           caches.open(CACHE_NAME)
@@ -56,10 +54,8 @@ self.addEventListener('fetch', (event) => {
         return networkResponse;
       })
       .catch(() => {
-        // Jika sedang tidak ada sinyal/offline, ambil dari cache yang tersimpan
         return caches.match(event.request).then((cachedResponse) => {
           if (cachedResponse) return cachedResponse;
-          // Jika navigasi halaman utama gagal saat offline, kembalikan index.html
           if (event.request.mode === 'navigate') {
             return caches.match('./index.html');
           }
