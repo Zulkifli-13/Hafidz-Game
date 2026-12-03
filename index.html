@@ -150,7 +150,7 @@
       animation: popIn 0.22s ease-out forwards;
     }
 
-    /* Animasi Bintang Progres Per Ayat */
+    /* Animasi Bintang Progres Per Ayat (Kompatibel Penuh di Semua Browser HP & Desktop) */
     .star-progress-wrap {
       position: relative;
       display: inline-flex;
@@ -162,19 +162,37 @@
       flex-shrink: 0;
     }
     .star-progress-wrap .star-bg {
-      color: #E2E8F0;
-      font-size: 14px;
-    }
-    .star-progress-wrap .star-fg {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 16px;
+      height: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #FBBF24;
+      color: #CBD5E1;
       font-size: 14px;
-      clip-path: inset(0 calc(100% - var(--star-fill, 0%)) 0 0);
-      animation: starFillReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .star-progress-wrap .star-fg-mask {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 16px;
+      overflow: hidden;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: starMaskGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .star-progress-wrap .star-fg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F59E0B;
+      font-size: 14px;
     }
     .star-progress-wrap.star-lg {
       width: 64px;
@@ -182,24 +200,26 @@
     }
     .star-progress-wrap.star-lg .star-bg,
     .star-progress-wrap.star-lg .star-fg {
+      width: 64px;
+      height: 64px;
       font-size: 56px;
     }
-    @keyframes starFillReveal {
-      from {
-        clip-path: inset(0 100% 0 0);
-      }
-      to {
-        clip-path: inset(0 calc(100% - var(--star-fill, 0%)) 0 0);
-      }
+    .star-progress-wrap.star-lg .star-fg-mask {
+      height: 64px;
+    }
+    @keyframes starMaskGrow {
+      from { max-width: 0%; }
+      to { max-width: 100%; }
     }
     @keyframes starPulseSoft {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.12); }
+      50% { transform: scale(1.14); }
     }
     .star-partial-anim {
-      animation: starPulseSoft 2.2s ease-in-out infinite;
+      animation: starPulseSoft 2s ease-in-out infinite;
     }
     .star-full-glow {
+      color: #FBBF24 !important;
       filter: drop-shadow(0 2px 5px rgba(245, 158, 11, 0.45));
     }
 
@@ -445,14 +465,14 @@
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
             <input id="searchSurahInput" type="text" placeholder="Cari dari 114 surah (contoh: Al-Fatihah, Yasin, Al-Mulk)..." class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-700 focus:outline-none focus:border-emerald-500" />
           </div>
-
-          <div class="relative sm:w-56 shrink-0">
+          <div class="relative sm:w-60 shrink-0">
             <i class="fa-solid fa-filter absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-600 text-xs pointer-events-none"></i>
             <select id="filterSurahSelect" aria-label="Filter Surah" class="w-full appearance-none pl-9 pr-8 py-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm font-extrabold text-emerald-900 focus:outline-none focus:border-emerald-500 cursor-pointer">
-              <optgroup label="Kategori & Status">
-                <option value="all">Semua Surah (114)</option>
-                <option value="completed">Sudah Selesai (★)</option>
-                <option value="uncompleted">Belum Selesai</option>
+              <optgroup label="Status Hafalan & Kategori">
+                <option id="optAllSurah" value="all">Semua Surah (114)</option>
+                <option id="optInProgress" value="in_progress">Sedang Dihafal (Progres)</option>
+                <option id="optCompleted" value="completed">Sudah Selesai (★)</option>
+                <option id="optUncompleted" value="uncompleted">Belum Selesai</option>
                 <option value="short">Surah Pendek (≤ 15 Ayat)</option>
                 <option value="makkiyah">Surah Makkiyah</option>
                 <option value="madaniyah">Surah Madaniyah</option>
@@ -495,6 +515,10 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between md:justify-end gap-2">
+          <button id="inProgressQuickBtn" type="button" class="hidden text-xs font-extrabold px-3 py-2.5 rounded-2xl border transition flex items-center gap-1.5 shrink-0 bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100" title="Tampilkan surah yang sedang dihafal">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+            <span id="inProgressQuickLabel">1 Sedang Dihafal</span>
+          </button>
           <span id="completedSurahCounter" class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-3 py-2.5 rounded-2xl border border-emerald-200 shrink-0">
             0 / 114 Surah Selesai
           </span>
@@ -541,9 +565,11 @@
             <i class="fa-solid fa-heart"></i> <span id="mistakesLeft">5</span>
           </div>
           <div class="bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-1 rounded-xl text-xs font-black flex items-center gap-1.5" title="Progres Ayat pada Surah Ini">
-            <span id="gameBadgeStarWrap" class="star-progress-wrap" style="--star-fill: 0%;">
+            <span id="gameBadgeStarWrap" dir="ltr" class="star-progress-wrap">
               <i class="fa-solid fa-star star-bg"></i>
-              <i id="gameBadgeStarFg" class="fa-solid fa-star star-fg"></i>
+              <span id="gameBadgeStarMask" class="star-fg-mask" style="width: 0%;">
+                <i id="gameBadgeStarFg" class="fa-solid fa-star star-fg"></i>
+              </span>
             </span>
             <span id="scoreDisplay">0/0</span>
           </div>
@@ -1284,10 +1310,17 @@
       return getCompletedAyahs(surahNo, mode) >= meta.ayahs;
     }
 
+    function isSurahInProgress(surahNo, mode = state.playMode) {
+      const meta = getSurahMeta(surahNo);
+      if (!meta) return false;
+      const done = getCompletedAyahs(surahNo, mode);
+      return done > 0 && done < meta.ayahs;
+    }
+
     function getVisualStarFillPct(doneAyahs, totalAyahs) {
       if (!totalAyahs || doneAyahs <= 0) return 0;
       if (doneAyahs >= totalAyahs) return 100;
-      // Pemetaan visual agar progres kecil (mis. 10%) sudah tampak mengisi sebagian bintang secara proporsional
+      // Proporsional & langsung terlihat terisi sejak 1 ayat pertama selesai
       return Math.round(28 + (doneAyahs / totalAyahs) * 60);
     }
 
@@ -1328,11 +1361,11 @@
       const doneAyahs = Math.min(totalAyahs, Math.max(0, state.sessionCompletedAyahs || 0));
       badgeEl.textContent = `${doneAyahs}/${totalAyahs}`;
 
-      const starWrap = document.getElementById('gameBadgeStarWrap');
+      const starMask = document.getElementById('gameBadgeStarMask');
       const starFg = document.getElementById('gameBadgeStarFg');
-      if (starWrap) {
+      if (starMask) {
         const fillPct = getVisualStarFillPct(doneAyahs, totalAyahs);
-        starWrap.style.setProperty('--star-fill', `${fillPct}%`);
+        starMask.style.width = `${fillPct}%`;
       }
       if (starFg) {
         starFg.classList.toggle('star-full-glow', doneAyahs >= totalAyahs);
@@ -1406,15 +1439,51 @@
     function refreshHeaderStats() {
       // Bintang di header dihitung khusus surah yang sudah selesai penuh pada mode yang sedang dipilih
       let modeFullCompleted = 0;
+      let modeInProgress = 0;
       ALL_SURAHS.forEach(s => {
         if (isSurahCompleted(s.no, state.playMode)) {
           modeFullCompleted += 1;
+        } else if (isSurahInProgress(s.no, state.playMode)) {
+          modeInProgress += 1;
         }
       });
 
       const headerStarsEl = document.getElementById('headerStars');
       if (headerStarsEl) {
         headerStarsEl.textContent = modeFullCompleted;
+      }
+
+      // Perbarui angka jumlah langsung pada pilihan dropdown filter
+      const optInProgress = document.getElementById('optInProgress');
+      const optCompleted = document.getElementById('optCompleted');
+      const optUncompleted = document.getElementById('optUncompleted');
+      if (optInProgress) {
+        optInProgress.textContent = `Sedang Dihafal (${modeInProgress})`;
+      }
+      if (optCompleted) {
+        optCompleted.textContent = `Sudah Selesai ★ (${modeFullCompleted})`;
+      }
+      if (optUncompleted) {
+        optUncompleted.textContent = `Belum Selesai (${114 - modeFullCompleted})`;
+      }
+
+      // Tombol pintas "Sedang Dihafal" di bar atas daftar surah
+      const quickBtn = document.getElementById('inProgressQuickBtn');
+      const quickLabel = document.getElementById('inProgressQuickLabel');
+      const filterEl = document.getElementById('filterSurahSelect');
+      const isFilteringInProgress = filterEl && filterEl.value === 'in_progress';
+      if (quickBtn && quickLabel) {
+        if (modeInProgress > 0 || isFilteringInProgress) {
+          quickBtn.classList.remove('hidden');
+          quickLabel.textContent = isFilteringInProgress
+            ? `${modeInProgress} Sedang Dihafal ✕`
+            : `${modeInProgress} Sedang Dihafal`;
+          quickBtn.className = isFilteringInProgress
+            ? "text-xs font-extrabold px-3 py-2.5 rounded-2xl border-2 transition flex items-center gap-1.5 shrink-0 bg-amber-400 text-amber-950 border-amber-500 shadow-xs"
+            : "text-xs font-extrabold px-3 py-2.5 rounded-2xl border transition flex items-center gap-1.5 shrink-0 bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100";
+        } else {
+          quickBtn.classList.add('hidden');
+        }
       }
 
       const { doneCount, totalTarget } = getTargetSurahStats(state.playMode);
@@ -1449,6 +1518,7 @@
           if (!matchSearch) return false;
         }
 
+        if (filterVal === 'in_progress') return isSurahInProgress(s.no, state.playMode);
         if (filterVal === 'completed') return isSurahCompleted(s.no, state.playMode);
         if (filterVal === 'uncompleted') return !isSurahCompleted(s.no, state.playMode);
         if (filterVal === 'short') return s.ayahs <= 15;
@@ -1462,13 +1532,20 @@
       });
 
       if (filtered.length === 0) {
+        const emptyTitle = filterVal === 'in_progress'
+          ? 'Belum ada surah yang sedang dihafal'
+          : 'Surah tidak ditemukan';
+        const emptySub = filterVal === 'in_progress'
+          ? 'Mulai pilih surah apa saja—begitu kamu menyelesaikan minimal 1 ayat, surahnya otomatis masuk ke daftar Sedang Dihafal.'
+          : 'Coba ubah kata kunci pencarian atau ganti pilihan filter surah di sampingnya.';
+
         grid.innerHTML = `
           <div class="col-span-full bg-white rounded-3xl border-2 border-dashed border-emerald-200 p-8 text-center space-y-2">
             <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
-              <i class="fa-solid fa-magnifying-glass"></i>
+              <i class="fa-solid ${filterVal === 'in_progress' ? 'fa-book-open-reader text-amber-500' : 'fa-magnifying-glass'}"></i>
             </div>
-            <div class="font-black text-slate-700 text-sm">Surah tidak ditemukan</div>
-            <p class="text-xs font-semibold text-slate-400">Coba ubah kata kunci pencarian atau ganti pilihan filter surah di sampingnya.</p>
+            <div class="font-black text-slate-700 text-sm">${emptyTitle}</div>
+            <p class="text-xs font-semibold text-slate-400 max-w-md mx-auto">${emptySub}</p>
           </div>
         `;
         return;
@@ -1479,15 +1556,17 @@
         const earnedFull = doneAyahs >= surah.ayahs;
         const hasPartial = doneAyahs > 0 && !earnedFull;
         const visualFill = getVisualStarFillPct(doneAyahs, surah.ayahs);
-        const barPct = Math.round((doneAyahs / surah.ayahs) * 100);
+        const barPct = hasPartial
+          ? Math.max(14, Math.round((doneAyahs / surah.ayahs) * 100))
+          : Math.round((doneAyahs / surah.ayahs) * 100);
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `surah-card rounded-2xl p-3.5 text-left flex flex-col justify-between min-h-[134px] ${
+        btn.className = `surah-card rounded-2xl p-3.5 text-left flex flex-col justify-between min-h-[142px] ${
           earnedFull
-            ? 'bg-gradient-to-b from-white to-emerald-50/80 border-emerald-400'
+            ? 'bg-gradient-to-b from-white to-emerald-50/90 !border-emerald-400 !shadow-[0_5px_0_#6EE7B7]'
             : hasPartial
-              ? 'bg-gradient-to-b from-white to-amber-50/40 border-amber-300'
+              ? 'bg-gradient-to-b from-amber-50/70 to-white !border-amber-400 !shadow-[0_5px_0_#FCD34D]'
               : ''
         }`;
         btn.addEventListener('click', () => startSurahGame(surah.no));
@@ -1496,30 +1575,43 @@
           ? `Juz ${surah.juz[0]}–${surah.juz[surah.juz.length - 1]}`
           : `Juz ${surah.juz[0]}`;
 
-        const actionLabel = earnedFull
-          ? `<span class="text-emerald-700 font-extrabold">Ulangi <i class="fa-solid fa-rotate-right ml-0.5 text-[10px]"></i></span>`
+        const statusBadge = earnedFull
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-black"><i class="fa-solid fa-check text-[9px]"></i> Selesai</span>`
           : hasPartial
-            ? `<span class="text-amber-700 font-extrabold">Ayat ${doneAyahs + 1} <i class="fa-solid fa-play ml-0.5 text-[10px]"></i></span>`
+            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-950 text-[10px] font-black"><span class="w-1.5 h-1.5 rounded-full bg-amber-600 animate-pulse"></span> Sedang Dihafal</span>`
+            : '';
+
+        const actionLabel = earnedFull
+          ? `<span class="text-emerald-700 font-extrabold">Tuntas ★</span>`
+          : hasPartial
+            ? `<span class="text-amber-800 font-black">Lanjut Ayat ${doneAyahs + 1} <i class="fa-solid fa-play ml-0.5 text-[10px]"></i></span>`
             : `<span class="text-emerald-600 font-extrabold">Mulai <i class="fa-solid fa-play ml-0.5 text-[10px]"></i></span>`;
 
         btn.innerHTML = `
-          <div class="flex items-center justify-between gap-1.5 w-full">
-            <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-black text-xs shrink-0">
-              ${surah.no}
-            </span>
-            <div class="flex items-center gap-1 px-2 py-0.5 rounded-full border ${
-              earnedFull
-                ? 'bg-amber-50 border-amber-200 text-amber-800'
-                : hasPartial
-                  ? 'bg-amber-50/70 border-amber-200/80 text-amber-800'
-                  : 'bg-slate-50 border-slate-200/80 text-slate-400'
-            }" title="Progres ${doneAyahs} dari ${surah.ayahs} ayat">
-              <span class="star-progress-wrap ${hasPartial ? 'star-partial-anim' : ''}" style="--star-fill: ${visualFill}%;">
-                <i class="fa-solid fa-star star-bg"></i>
-                <i class="fa-solid fa-star star-fg ${earnedFull ? 'star-full-glow' : ''}"></i>
+          <div class="space-y-1.5 w-full">
+            <div class="flex items-center justify-between gap-1.5 w-full">
+              <span class="px-2.5 py-0.5 rounded-lg ${
+                hasPartial ? 'bg-amber-400 text-amber-950' : 'bg-emerald-100 text-emerald-800'
+              } font-black text-xs shrink-0">
+                ${surah.no}
               </span>
-              <span class="text-[10px] font-black leading-none">${doneAyahs}/${surah.ayahs}</span>
+              <div class="flex items-center gap-1 px-2 py-0.5 rounded-full border ${
+                earnedFull
+                  ? 'bg-amber-100/90 border-amber-300 text-amber-900'
+                  : hasPartial
+                    ? 'bg-white border-amber-300 text-amber-900 shadow-2xs'
+                    : 'bg-slate-50 border-slate-200/80 text-slate-400'
+              }" title="Progres ${doneAyahs} dari ${surah.ayahs} ayat">
+                <span dir="ltr" class="star-progress-wrap ${hasPartial ? 'star-partial-anim' : ''}">
+                  <i class="fa-solid fa-star star-bg"></i>
+                  <span class="star-fg-mask" style="width: ${visualFill}%;">
+                    <i class="fa-solid fa-star star-fg ${earnedFull ? 'star-full-glow' : ''}"></i>
+                  </span>
+                </span>
+                <span class="text-[10px] font-black leading-none">${doneAyahs}/${surah.ayahs}</span>
+              </div>
             </div>
+            ${statusBadge ? `<div>${statusBadge}</div>` : ''}
           </div>
 
           <div class="my-2 flex items-baseline justify-between gap-1">
@@ -1528,9 +1620,9 @@
           </div>
 
           <div class="space-y-1.5">
-            <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+            <div class="w-full h-2 rounded-full ${hasPartial ? 'bg-amber-100' : 'bg-slate-100'} overflow-hidden">
               <div class="h-full rounded-full transition-all duration-500 ${
-                earnedFull ? 'bg-emerald-500' : 'bg-amber-400'
+                earnedFull ? 'bg-emerald-500' : 'bg-amber-500'
               }" style="width: ${barPct}%"></div>
             </div>
             <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
@@ -1771,7 +1863,29 @@
     }
 
     // ==================== NAVIGASI VIEW ====================
+    function saveCurrentSessionProgressBeforeExit() {
+      if (!state.activeSurah) return;
+      // Jika di Mode 2 semua kata pada ayat aktif sudah tersusun rapi & benar lalu user langsung kembali ke beranda
+      if (
+        state.playMode === 'full' &&
+        state.targetWords.length > 0 &&
+        state.pickedWords.length === state.targetWords.length
+      ) {
+        const isCurrentCorrect = state.pickedWords.every((item, idx) => item.word === state.targetWords[idx]);
+        if (isCurrentCorrect) {
+          state.sessionCompletedAyahs = Math.max(state.sessionCompletedAyahs, state.ayahIndex + 1);
+        }
+      }
+      if (state.sessionCompletedAyahs > 0) {
+        saveAyahProgress(state.activeSurah.no, state.sessionCompletedAyahs, state.playMode);
+      }
+    }
+
     function showView(viewId) {
+      if (viewId === 'homeView') {
+        refreshHeaderStats();
+        renderSurahGrid();
+      }
       ['homeView', 'loadingView', 'gameView', 'resultView'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle('hidden', id !== viewId);
@@ -2372,9 +2486,11 @@
       const starsBox = document.getElementById('resultStarsBox');
       starsBox.innerHTML = `
         <div class="flex flex-col items-center gap-1.5">
-          <span class="star-progress-wrap star-lg" style="--star-fill: ${visualFill}%;">
+          <span dir="ltr" class="star-progress-wrap star-lg">
             <i class="fa-solid fa-star star-bg"></i>
-            <i class="fa-solid fa-star star-fg ${completedAll ? 'star-full-glow' : ''}"></i>
+            <span class="star-fg-mask" style="width: ${visualFill}%;">
+              <i class="fa-solid fa-star star-fg ${completedAll ? 'star-full-glow' : ''}"></i>
+            </span>
           </span>
           <span class="text-xs font-black px-3 py-0.5 rounded-full ${
             completedAll ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-600'
@@ -2427,7 +2543,7 @@
     }, null, 2);
 
     const SW_JS_TEXT = [
-      "const CACHE_NAME = 'hafidz-play-v14';",
+      "const CACHE_NAME = 'hafidz-play-v16';",
       "const CORE_ASSETS = [",
       "  './',",
       "  './index.html',",
@@ -2766,10 +2882,12 @@
 
       // Navigasi, Mode, Pencarian, dan Filter Surah
       document.getElementById('brandHomeBtn').addEventListener('click', () => {
+        saveCurrentSessionProgressBeforeExit();
         stopActiveAudio();
         showView('homeView');
       });
       document.getElementById('backToMenuBtn').addEventListener('click', () => {
+        saveCurrentSessionProgressBeforeExit();
         stopActiveAudio();
         showView('homeView');
       });
@@ -2778,6 +2896,12 @@
       document.getElementById('searchSurahInput').addEventListener('input', renderSurahGrid);
       document.getElementById('filterSurahSelect').addEventListener('change', () => {
         playSfx('pop');
+        renderSurahGrid();
+      });
+      document.getElementById('inProgressQuickBtn').addEventListener('click', () => {
+        playSfx('pop');
+        const filterSelect = document.getElementById('filterSurahSelect');
+        filterSelect.value = filterSelect.value === 'in_progress' ? 'all' : 'in_progress';
         renderSurahGrid();
       });
 
