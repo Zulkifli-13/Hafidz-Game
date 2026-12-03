@@ -1,5 +1,5 @@
 // Nama versi cache untuk penyimpanan offline Hafidz Play
-const CACHE_NAME = 'hafidz-play-v8';
+const CACHE_NAME = 'hafidz-play-v9';
 
 // Daftar aset utama aplikasi yang wajib disimpan agar bisa dibuka tanpa internet
 const CORE_ASSETS = [
