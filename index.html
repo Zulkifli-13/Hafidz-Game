@@ -150,6 +150,59 @@
       animation: popIn 0.22s ease-out forwards;
     }
 
+    /* Animasi Bintang Progres Per Ayat */
+    .star-progress-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .star-progress-wrap .star-bg {
+      color: #E2E8F0;
+      font-size: 14px;
+    }
+    .star-progress-wrap .star-fg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FBBF24;
+      font-size: 14px;
+      clip-path: inset(0 calc(100% - var(--star-fill, 0%)) 0 0);
+      animation: starFillReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .star-progress-wrap.star-lg {
+      width: 64px;
+      height: 64px;
+    }
+    .star-progress-wrap.star-lg .star-bg,
+    .star-progress-wrap.star-lg .star-fg {
+      font-size: 56px;
+    }
+    @keyframes starFillReveal {
+      from {
+        clip-path: inset(0 100% 0 0);
+      }
+      to {
+        clip-path: inset(0 calc(100% - var(--star-fill, 0%)) 0 0);
+      }
+    }
+    @keyframes starPulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    .star-partial-anim {
+      animation: starPulseSoft 2.2s ease-in-out infinite;
+    }
+    .star-full-glow {
+      filter: drop-shadow(0 2px 5px rgba(245, 158, 11, 0.45));
+    }
+
     /* Kapsul Dropdown Vertikal Bertingkat (Flat Pastel Serasi Header) */
     .capsule-tube {
       position: absolute;
@@ -487,8 +540,9 @@
           <div class="bg-rose-50 border border-rose-200 text-rose-600 px-2.5 py-1 rounded-xl text-xs font-black flex items-center gap-1" title="Kesempatan Hati">
             <i class="fa-solid fa-heart"></i> <span id="mistakesLeft">5</span>
           </div>
-          <div class="bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-1 rounded-xl text-xs font-black">
-            <span id="scoreDisplay">0</span>
+          <div class="bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-1 rounded-xl text-xs font-black flex items-center gap-1" title="Surah Berhasil / Jumlah Target">
+            <i class="fa-solid fa-star text-amber-400 text-[11px]"></i>
+            <span id="scoreDisplay">0/114</span>
           </div>
         </div>
       </div>
@@ -624,12 +678,12 @@
 
         <div class="grid grid-cols-3 gap-2.5">
           <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-3">
-            <div class="text-[11px] font-bold text-emerald-700">Total Skor</div>
-            <div id="finalScoreText" class="text-xl font-black text-emerald-600">0</div>
+            <div class="text-[11px] font-bold text-emerald-700">Target Surah</div>
+            <div id="finalScoreText" class="text-xl font-black text-emerald-600">0/114</div>
           </div>
           <div class="bg-amber-50 border border-amber-100 rounded-2xl p-3">
-            <div class="text-[11px] font-bold text-amber-800">Ayat Disusun</div>
-            <div id="finalAyahCountText" class="text-xl font-black text-amber-600">0</div>
+            <div class="text-[11px] font-bold text-amber-800">Progres Ayat</div>
+            <div id="finalAyahCountText" class="text-xl font-black text-amber-600">0/0</div>
           </div>
           <div class="bg-rose-50 border border-rose-100 rounded-2xl p-3">
             <div class="text-[11px] font-bold text-rose-700">Sisa Hati</div>
@@ -1038,13 +1092,19 @@
       ]
     };
 
+    const PROGRESS_STORAGE_KEY = "hafidz_play_mode_progress_v2";
     const STORAGE_KEY = "hafidz_play_114_stars_v1";
     const LEGACY_STORAGE_KEY = "juz30_word_order_v2";
     const OFFLINE_JUZ30_KEY = "hafidz_play_juz30_ayat_v2";
     const INSTALLED_FLAG_KEY = "hafidz_play_installed_v1";
     const IDB_NAME = "hafidz_play_quran_idb_v1";
     const IDB_STORE = "surahs";
-    let savedStars = {};
+
+    // Menyimpan jumlah ayat selesai secara terpisah antara Mode 1 (step) dan Mode 2 (full)
+    let progressByMode = {
+      step: {},
+      full: {}
+    };
 
     const surahCache = new Proxy({}, {
       set(target, prop, value) {
@@ -1075,11 +1135,11 @@
       mushafPages: [],
       pageCursor: 0,
       ayahIndex: 0,
+      sessionCompletedAyahs: 0,
       targetWords: [],
       pickedWords: [],
       choicePool: [],
       hearts: 5,
-      score: 0,
       completedVersesList: [],
       audioPlayer: null,
       isSyncingAll: false
@@ -1202,60 +1262,148 @@
       return arr;
     }
 
-    // ==================== PENYIMPANAN PROGRES (1 BINTANG PER SURAH) ====================
-    function isSurahCompleted(surahNo) {
-      return Number(savedStars[String(surahNo)] || 0) >= 1;
+    // ==================== PENYIMPANAN PROGRES PER AYAT & PER MODE ====================
+    function getSurahMeta(surahNo) {
+      return ALL_SURAHS.find(s => s.no === Number(surahNo)) || null;
+    }
+
+    function getCompletedAyahs(surahNo, mode = state.playMode) {
+      const meta = getSurahMeta(surahNo);
+      const maxAyahs = meta ? meta.ayahs : 999;
+      const modeBucket = progressByMode[mode] || {};
+      const val = Number(modeBucket[String(surahNo)] || 0);
+      return Math.min(maxAyahs, Math.max(0, val));
+    }
+
+    function isSurahCompleted(surahNo, mode = state.playMode) {
+      const meta = getSurahMeta(surahNo);
+      if (!meta) return false;
+      return getCompletedAyahs(surahNo, mode) >= meta.ayahs;
+    }
+
+    function getVisualStarFillPct(doneAyahs, totalAyahs) {
+      if (!totalAyahs || doneAyahs <= 0) return 0;
+      if (doneAyahs >= totalAyahs) return 100;
+      // Pemetaan visual agar progres kecil (mis. 10%) sudah tampak mengisi sebagian bintang secara proporsional
+      return Math.round(28 + (doneAyahs / totalAyahs) * 60);
+    }
+
+    function getTargetSurahStats(mode = state.playMode) {
+      const filterEl = document.getElementById('filterSurahSelect');
+      const filterVal = filterEl ? filterEl.value : 'all';
+      let targetList = ALL_SURAHS;
+
+      if (filterVal === 'short') {
+        targetList = ALL_SURAHS.filter(s => s.ayahs <= 15);
+      } else if (filterVal === 'makkiyah') {
+        targetList = ALL_SURAHS.filter(s => s.type === 'Makkiyah');
+      } else if (filterVal === 'madaniyah') {
+        targetList = ALL_SURAHS.filter(s => s.type === 'Madaniyah');
+      } else if (filterVal && filterVal.startsWith('juz-')) {
+        const juzNo = Number(filterVal.replace('juz-', ''));
+        targetList = ALL_SURAHS.filter(s => Array.isArray(s.juz) && s.juz.includes(juzNo));
+      }
+
+      const doneCount = targetList.filter(s => isSurahCompleted(s.no, mode)).length;
+      return {
+        doneCount,
+        totalTarget: targetList.length
+      };
+    }
+
+    function updateGameTargetBadge() {
+      const badgeEl = document.getElementById('scoreDisplay');
+      if (!badgeEl) return;
+      const { doneCount, totalTarget } = getTargetSurahStats(state.playMode);
+      badgeEl.textContent = `${doneCount}/${totalTarget}`;
     }
 
     function loadSavedProgress() {
+      progressByMode = { step: {}, full: {} };
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          savedStars = JSON.parse(raw) || {};
+        const rawV2 = localStorage.getItem(PROGRESS_STORAGE_KEY);
+        if (rawV2) {
+          const parsed = JSON.parse(rawV2) || {};
+          progressByMode = {
+            step: (parsed.step && typeof parsed.step === 'object') ? parsed.step : {},
+            full: (parsed.full && typeof parsed.full === 'object') ? parsed.full : {}
+          };
         } else {
-          // Migrasi otomatis progres lama (3 bintang per mode -> 1 bintang per surah)
+          // Migrasi otomatis dari versi sebelumnya
           const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
           if (legacyRaw) {
             const legacyObj = JSON.parse(legacyRaw) || {};
-            const migrated = {};
             Object.keys(legacyObj).forEach(k => {
               if (Number(legacyObj[k] || 0) > 0) {
-                const sNo = k.split('_')[0];
-                if (sNo) migrated[String(sNo)] = 1;
+                const [sNo, mKey] = k.split('_');
+                const meta = getSurahMeta(sNo);
+                if (meta && (mKey === 'step' || mKey === 'full')) {
+                  progressByMode[mKey][String(meta.no)] = meta.ayahs;
+                }
               }
             });
-            savedStars = migrated;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedStars));
-          } else {
-            savedStars = {};
           }
+
+          const v1Raw = localStorage.getItem(STORAGE_KEY);
+          if (v1Raw) {
+            const v1Obj = JSON.parse(v1Raw) || {};
+            Object.keys(v1Obj).forEach(sNo => {
+              if (Number(v1Obj[sNo] || 0) >= 1) {
+                const meta = getSurahMeta(sNo);
+                if (meta && !progressByMode.step[String(meta.no)]) {
+                  progressByMode.step[String(meta.no)] = meta.ayahs;
+                }
+              }
+            });
+          }
+          localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(progressByMode));
         }
       } catch (e) {
-        savedStars = {};
+        progressByMode = { step: {}, full: {} };
       }
       refreshHeaderStats();
     }
 
-    function saveSurahStar(surahNo) {
-      const key = String(surahNo);
-      if (!savedStars[key]) {
-        savedStars[key] = 1;
+    function saveAyahProgress(surahNo, completedAyahCount, mode = state.playMode) {
+      const meta = getSurahMeta(surahNo);
+      if (!meta) return;
+      if (!progressByMode[mode]) progressByMode[mode] = {};
+
+      const key = String(meta.no);
+      const prev = Number(progressByMode[mode][key] || 0);
+      const clamped = Math.min(meta.ayahs, Math.max(0, Number(completedAyahCount || 0)));
+
+      if (clamped > prev) {
+        progressByMode[mode][key] = clamped;
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(savedStars));
+          localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(progressByMode));
         } catch (e) {}
       }
       refreshHeaderStats();
     }
 
     function refreshHeaderStats() {
-      let completedCount = 0;
+      // Bintang di header dihitung khusus surah yang sudah selesai penuh pada mode yang sedang dipilih
+      let modeFullCompleted = 0;
       ALL_SURAHS.forEach(s => {
-        if (isSurahCompleted(s.no)) {
-          completedCount += 1;
+        if (isSurahCompleted(s.no, state.playMode)) {
+          modeFullCompleted += 1;
         }
       });
-      document.getElementById('headerStars').textContent = completedCount;
-      document.getElementById('completedSurahCounter').textContent = `${completedCount} / 114 Surah Selesai`;
+
+      const headerStarsEl = document.getElementById('headerStars');
+      if (headerStarsEl) {
+        headerStarsEl.textContent = modeFullCompleted;
+      }
+
+      const { doneCount, totalTarget } = getTargetSurahStats(state.playMode);
+      const modeLabel = state.playMode === 'step' ? 'Mode 1' : 'Mode 2';
+      const counterEl = document.getElementById('completedSurahCounter');
+      if (counterEl) {
+        counterEl.textContent = `${doneCount} / ${totalTarget} Surah Selesai (${modeLabel})`;
+      }
+
+      updateGameTargetBadge();
     }
 
     // ==================== RENDER DAFTAR 114 SURAH + FILTER ====================
@@ -1266,8 +1414,9 @@
       const grid = document.getElementById('surahGrid');
       grid.innerHTML = '';
 
+      refreshHeaderStats();
+
       const filtered = ALL_SURAHS.filter(s => {
-        // Pencarian nama Latin, nomor surah, atau teks Arab
         if (queryRaw) {
           const nameNorm = s.name.toLowerCase().replace(/['’`\-\s]/g, '');
           const matchSearch =
@@ -1279,9 +1428,8 @@
           if (!matchSearch) return false;
         }
 
-        // Filter kategori / status / juz
-        if (filterVal === 'completed') return isSurahCompleted(s.no);
-        if (filterVal === 'uncompleted') return !isSurahCompleted(s.no);
+        if (filterVal === 'completed') return isSurahCompleted(s.no, state.playMode);
+        if (filterVal === 'uncompleted') return !isSurahCompleted(s.no, state.playMode);
         if (filterVal === 'short') return s.ayahs <= 15;
         if (filterVal === 'makkiyah') return s.type === 'Makkiyah';
         if (filterVal === 'madaniyah') return s.type === 'Madaniyah';
@@ -1306,11 +1454,20 @@
       }
 
       filtered.forEach(surah => {
-        const earned = isSurahCompleted(surah.no);
+        const doneAyahs = getCompletedAyahs(surah.no, state.playMode);
+        const earnedFull = doneAyahs >= surah.ayahs;
+        const hasPartial = doneAyahs > 0 && !earnedFull;
+        const visualFill = getVisualStarFillPct(doneAyahs, surah.ayahs);
+        const barPct = Math.round((doneAyahs / surah.ayahs) * 100);
+
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `surah-card rounded-2xl p-3.5 text-left flex flex-col justify-between min-h-[126px] ${
-          earned ? 'bg-gradient-to-b from-white to-emerald-50/80 border-emerald-400' : ''
+        btn.className = `surah-card rounded-2xl p-3.5 text-left flex flex-col justify-between min-h-[134px] ${
+          earnedFull
+            ? 'bg-gradient-to-b from-white to-emerald-50/80 border-emerald-400'
+            : hasPartial
+              ? 'bg-gradient-to-b from-white to-amber-50/40 border-amber-300'
+              : ''
         }`;
         btn.addEventListener('click', () => startSurahGame(surah.no));
 
@@ -1318,23 +1475,47 @@
           ? `Juz ${surah.juz[0]}–${surah.juz[surah.juz.length - 1]}`
           : `Juz ${surah.juz[0]}`;
 
+        const actionLabel = earnedFull
+          ? `<span class="text-emerald-700 font-extrabold">Ulangi <i class="fa-solid fa-rotate-right ml-0.5 text-[10px]"></i></span>`
+          : hasPartial
+            ? `<span class="text-amber-700 font-extrabold">Ayat ${doneAyahs + 1} <i class="fa-solid fa-play ml-0.5 text-[10px]"></i></span>`
+            : `<span class="text-emerald-600 font-extrabold">Mulai <i class="fa-solid fa-play ml-0.5 text-[10px]"></i></span>`;
+
         btn.innerHTML = `
-          <div class="flex items-center justify-between w-full">
-            <div class="flex items-center gap-1.5">
-              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-black text-xs">
-                ${surah.no}
+          <div class="flex items-center justify-between gap-1.5 w-full">
+            <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-black text-xs shrink-0">
+              ${surah.no}
+            </span>
+            <div class="flex items-center gap-1 px-2 py-0.5 rounded-full border ${
+              earnedFull
+                ? 'bg-amber-50 border-amber-200 text-amber-800'
+                : hasPartial
+                  ? 'bg-amber-50/70 border-amber-200/80 text-amber-800'
+                  : 'bg-slate-50 border-slate-200/80 text-slate-400'
+            }" title="Progres ${doneAyahs} dari ${surah.ayahs} ayat">
+              <span class="star-progress-wrap ${hasPartial ? 'star-partial-anim' : ''}" style="--star-fill: ${visualFill}%;">
+                <i class="fa-solid fa-star star-bg"></i>
+                <i class="fa-solid fa-star star-fg ${earnedFull ? 'star-full-glow' : ''}"></i>
               </span>
-              <span class="text-[10px] font-extrabold text-slate-400">${juzLabel}</span>
+              <span class="text-[10px] font-black leading-none">${doneAyahs}/${surah.ayahs}</span>
             </div>
-            <i class="fa-solid fa-star text-sm ${earned ? 'text-amber-400 drop-shadow-xs' : 'text-slate-200'}"></i>
           </div>
+
           <div class="my-2 flex items-baseline justify-between gap-1">
             <div class="font-black text-sm text-slate-800 truncate">${surah.name}</div>
             <div class="font-arabic text-lg text-emerald-700 font-bold shrink-0">${surah.ar}</div>
           </div>
-          <div class="pt-1.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-500">
-            <span>${surah.ayahs} Ayat</span>
-            <span class="text-emerald-600 font-extrabold">Mulai <i class="fa-solid fa-play ml-0.5 text-[10px]"></i></span>
+
+          <div class="space-y-1.5">
+            <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500 ${
+                earnedFull ? 'bg-emerald-500' : 'bg-amber-400'
+              }" style="width: ${barPct}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
+              <span>${juzLabel}</span>
+              ${actionLabel}
+            </div>
           </div>
         `;
         grid.appendChild(btn);
@@ -1356,6 +1537,7 @@
         fullBtn.className = activeClass;
         stepBtn.className = inactiveClass;
       }
+      refreshHeaderStats();
       renderSurahGrid();
     }
 
@@ -1631,29 +1813,45 @@
             utter.onend = resetIcons;
             utter.onerror = resetIcons;
             window.speechSynthesis.speak(utter);
-            return;
-          } catch (e) {}
+          } catch (e) {
+            resetIcons();
+          }
+        } else {
+          resetIcons();
         }
-        resetIcons();
       };
 
       if (currentVerse.global && navigator.onLine !== false) {
-        const audio = new Audio(`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${currentVerse.global}.mp3`);
-        state.audioPlayer = audio;
-        audio.onplaying = () => {
-          if (icon1) icon1.className = "fa-solid fa-volume-high animate-pulse";
-          if (icon2) icon2.className = "fa-solid fa-volume-high animate-pulse";
-        };
-        audio.onended = resetIcons;
-        audio.onerror = fallbackTts;
-        audio.play().catch(fallbackTts);
+        try {
+          const audio = new Audio(`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${currentVerse.global}.mp3`);
+          state.audioPlayer = audio;
+          audio.onplaying = () => {
+            if (icon1) icon1.className = "fa-solid fa-stop";
+            if (icon2) icon2.className = "fa-solid fa-stop";
+            if (lbl2) lbl2.textContent = "Diputar...";
+          };
+          audio.onended = () => {
+            state.audioPlayer = null;
+            resetIcons();
+          };
+          audio.onerror = () => {
+            state.audioPlayer = null;
+            fallbackTts();
+          };
+          audio.play().catch(() => {
+            state.audioPlayer = null;
+            fallbackTts();
+          });
+        } catch (e) {
+          fallbackTts();
+        }
       } else {
         fallbackTts();
       }
     }
 
-    // ==================== MULAI PERMAINAN SURAH ====================
-    async function startSurahGame(surahNo) {
+    // ==================== MULAI PERMAINAN SURAH (DUKUNG LANJUT DARI AYAT TERAKHIR) ====================
+    async function startSurahGame(surahNo, resumeAyahOverride = null) {
       const surahMeta = ALL_SURAHS.find(s => s.no === surahNo);
       if (!surahMeta) return;
 
@@ -1668,11 +1866,20 @@
         return;
       }
 
+      // Menentukan titik mulai ayat: lanjut dari ayat terakhir yang belum selesai jika ada
+      const savedDone = getCompletedAyahs(surahMeta.no, state.playMode);
+      let startFromAyahIdx = 0;
+      if (typeof resumeAyahOverride === 'number') {
+        startFromAyahIdx = Math.min(verses.length - 1, Math.max(0, resumeAyahOverride));
+      } else if (savedDone > 0 && savedDone < verses.length) {
+        startFromAyahIdx = savedDone;
+      }
+
       state.activeSurah = surahMeta;
       state.verses = verses;
-      state.ayahIndex = 0;
+      state.ayahIndex = startFromAyahIdx;
+      state.sessionCompletedAyahs = startFromAyahIdx;
       state.hearts = 5;
-      state.score = 0;
       state.completedVersesList = [];
 
       const allWords = [];
@@ -1710,6 +1917,13 @@
           });
         });
         pageWordCount += words.length;
+
+        // Untuk Mode 2, tampilkan riwayat ayat yang sudah diselesaikan sebelumnya
+        if (vIdx < startFromAyahIdx) {
+          state.completedVersesList.push(
+            `<span class="inline">${v.ar} <span class="text-emerald-600 font-bold">﴿${toArabicNumber(v.no)}﴾</span> </span>`
+          );
+        }
       });
 
       if (pageTokens.length > pageStartToken) {
@@ -1726,20 +1940,26 @@
       state.uniqueSurahWords = Array.from(new Set(allWords));
       state.pageTokens = pageTokens;
       state.mushafPages = mushafPages;
-      state.pageCursor = 0;
+
+      if (startFromAyahIdx > 0) {
+        const resumeTokenIdx = pageTokens.findIndex(t => t.ayahIdx >= startFromAyahIdx);
+        state.pageCursor = resumeTokenIdx >= 0 ? resumeTokenIdx : 0;
+      } else {
+        state.pageCursor = 0;
+      }
 
       document.getElementById('gameSurahTitle').textContent = `QS. ${surahMeta.name}`;
       document.getElementById('mushafArabicHeader').textContent = `سُورَةُ ${surahMeta.ar}`;
       document.getElementById('basmalahBanner').classList.toggle('hidden', surahMeta.no === 1 || surahMeta.no === 9);
       document.getElementById('mistakesLeft').textContent = state.hearts;
-      document.getElementById('scoreDisplay').textContent = state.score;
+      updateGameTargetBadge();
 
       showView('gameView');
 
       if (state.playMode === 'step') {
         setupFullPageStepMode();
       } else {
-        loadSingleAyahFullMode(0);
+        loadSingleAyahFullMode(startFromAyahIdx);
       }
     }
 
@@ -1877,11 +2097,11 @@
       if (!activeTok) return;
 
       if (pickedWord === activeTok.word) {
-        state.score += 15;
         state.pageCursor += 1;
-        document.getElementById('scoreDisplay').textContent = state.score;
 
         if (activeTok.isLastInAyah) {
+          state.sessionCompletedAyahs = Math.max(state.sessionCompletedAyahs, activeTok.ayahIdx + 1);
+          saveAyahProgress(state.activeSurah.no, state.sessionCompletedAyahs, 'step');
           playSfx('ayahDone');
         } else {
           playSfx('pop');
@@ -2034,8 +2254,8 @@
       if (isCorrect) {
         playSfx('ayahDone');
         const verse = state.verses[state.ayahIndex];
-        state.score += state.targetWords.length * 15;
-        document.getElementById('scoreDisplay').textContent = state.score;
+        state.sessionCompletedAyahs = Math.max(state.sessionCompletedAyahs, state.ayahIndex + 1);
+        saveAyahProgress(state.activeSurah.no, state.sessionCompletedAyahs, 'full');
 
         state.completedVersesList.push(`<span class="inline">${verse.ar} <span class="text-emerald-600 font-bold">﴿${toArabicNumber(verse.no)}﴾</span> </span>`);
 
@@ -2077,59 +2297,92 @@
         const rightBtn = buttons.find(b => b.textContent === activeTok.word);
         if (rightBtn) {
           playSfx('pop');
-          rightBtn.classList.add('ring-4', 'ring-amber-400', 'bg-amber-50');
+          rightBtn.classList.add('ring-4', 'ring-amber-400', 'bg-amber-50', 'border-amber-500');
+          setTimeout(() => {
+            rightBtn.classList.remove('ring-4', 'ring-amber-400', 'bg-amber-50', 'border-amber-500');
+          }, 1100);
         }
       } else {
-        while (
-          state.pickedWords.length > 0 &&
-          state.pickedWords[state.pickedWords.length - 1].word !== state.targetWords[state.pickedWords.length - 1]
-        ) {
-          const popped = state.pickedWords.pop();
-          const t = state.choicePool.find(x => x.id === popped.id);
-          if (t) t.used = false;
-        }
-        const nextIdx = state.pickedWords.length;
-        if (nextIdx < state.targetWords.length) {
-          const neededWord = state.targetWords[nextIdx];
-          const availTile = state.choicePool.find(t => !t.used && t.word === neededWord);
-          if (availTile) {
-            pickTileInFullMode(availTile.id);
+        // Mode 2: Lepas kata yang salah urutan terlebih dahulu, lalu otomatis pasangkan 1 kata yang tepat
+        let mismatchIdx = -1;
+        for (let i = 0; i < state.pickedWords.length; i++) {
+          if (state.pickedWords[i].word !== state.targetWords[i]) {
+            mismatchIdx = i;
+            break;
           }
+        }
+        if (mismatchIdx !== -1) {
+          while (state.pickedWords.length > mismatchIdx) {
+            const removed = state.pickedWords.pop();
+            const tile = state.choicePool.find(t => t.id === removed.id);
+            if (tile) tile.used = false;
+          }
+        }
+
+        const nextIdx = state.pickedWords.length;
+        if (nextIdx >= state.targetWords.length) return;
+        const neededWord = state.targetWords[nextIdx];
+        const matchingTile = state.choicePool.find(t => !t.used && t.word === neededWord);
+        if (matchingTile) {
+          pickTileInFullMode(matchingTile.id);
         }
       }
     }
 
-    // ==================== SELESAI SURAH (1 BINTANG PER SURAH) ====================
+    // ==================== SELESAI SURAH / HATI HABIS ====================
     function finishSurahSession() {
       stopActiveAudio();
-      document.getElementById('ayahProgressBar').style.width = '100%';
-
+      const totalAyahs = state.verses.length;
       const completedAll = state.hearts > 0;
+
       if (completedAll) {
-        saveSurahStar(state.activeSurah.no);
+        state.sessionCompletedAyahs = totalAyahs;
+        saveAyahProgress(state.activeSurah.no, totalAyahs, state.playMode);
+        document.getElementById('ayahProgressBar').style.width = '100%';
         playSfx('ayahDone');
       } else {
+        saveAyahProgress(state.activeSurah.no, state.sessionCompletedAyahs, state.playMode);
         playSfx('wrong');
       }
 
-      const starsBox = document.getElementById('resultStarsBox');
-      starsBox.innerHTML = '';
-      const starEl = document.createElement('i');
-      starEl.className = `fa-solid fa-star text-6xl ${completedAll ? 'text-amber-400 drop-shadow-md' : 'text-slate-200'}`;
-      starsBox.appendChild(starEl);
+      const doneAyahs = completedAll ? totalAyahs : state.sessionCompletedAyahs;
+      const visualFill = getVisualStarFillPct(doneAyahs, totalAyahs);
 
-      document.getElementById('resultSurahBadge').textContent = `QS. ${state.activeSurah.name}`;
+      const starsBox = document.getElementById('resultStarsBox');
+      starsBox.innerHTML = `
+        <div class="flex flex-col items-center gap-1.5">
+          <span class="star-progress-wrap star-lg" style="--star-fill: ${visualFill}%;">
+            <i class="fa-solid fa-star star-bg"></i>
+            <i class="fa-solid fa-star star-fg ${completedAll ? 'star-full-glow' : ''}"></i>
+          </span>
+          <span class="text-xs font-black px-3 py-0.5 rounded-full ${
+            completedAll ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-600'
+          }">${doneAyahs} / ${totalAyahs} Ayat</span>
+        </div>
+      `;
+
+      const nextResumeAyahNo = Math.min(totalAyahs, doneAyahs + 1);
+      const modeName = state.playMode === 'step' ? 'Mode 1' : 'Mode 2';
+
+      document.getElementById('resultSurahBadge').textContent = `QS. ${state.activeSurah.name} • ${modeName}`;
       document.getElementById('resultTitle').textContent = completedAll
         ? "Alhamdulillah, Selesai!"
         : "Kesempatan Hati Habis!";
       document.getElementById('resultDesc').textContent = completedAll
-        ? `Kamu meraih ★ 1 Bintang pada QS. ${state.activeSurah.name}.`
-        : "Jangan menyerah, yuk ulangi lagi agar hafalanmu makin kuat!";
+        ? `Kamu menuntaskan seluruh ayat QS. ${state.activeSurah.name} dan meraih ★ 1 Bintang Penuh di ${modeName}!`
+        : `Progresmu tersimpan (${doneAyahs}/${totalAyahs} ayat). Kamu bisa langsung lanjut dari Ayat ke-${nextResumeAyahNo}!`;
 
-      const completedAyahs = completedAll ? state.verses.length : state.ayahIndex;
-      document.getElementById('finalScoreText').textContent = state.score;
-      document.getElementById('finalAyahCountText').textContent = `${completedAyahs}/${state.verses.length}`;
+      const { doneCount, totalTarget } = getTargetSurahStats(state.playMode);
+      document.getElementById('finalScoreText').textContent = `${doneCount}/${totalTarget}`;
+      document.getElementById('finalAyahCountText').textContent = `${doneAyahs}/${totalAyahs}`;
       document.getElementById('finalHeartsText').textContent = state.hearts;
+
+      const replayBtn = document.getElementById('replaySurahBtn');
+      if (completedAll) {
+        replayBtn.innerHTML = `<i class="fa-solid fa-rotate-right mr-1"></i> Ulangi dari Awal`;
+      } else {
+        replayBtn.innerHTML = `<i class="fa-solid fa-play mr-1"></i> Lanjut Ayat ke-${nextResumeAyahNo}`;
+      }
 
       renderSurahGrid();
       showView('resultView');
@@ -2153,7 +2406,7 @@
     }, null, 2);
 
     const SW_JS_TEXT = [
-      "const CACHE_NAME = 'hafidz-play-v12';",
+      "const CACHE_NAME = 'hafidz-play-v13';",
       "const CORE_ASSETS = [",
       "  './',",
       "  './index.html',",
@@ -2594,9 +2847,13 @@
         }
       });
 
-      // Result Actions
+      // Result Actions (Lanjut dari Ayat Terakhir jika hati habis, atau Ulangi dari Awal jika sudah tamat)
       document.getElementById('replaySurahBtn').addEventListener('click', () => {
-        if (state.activeSurah) startSurahGame(state.activeSurah.no);
+        if (!state.activeSurah) return;
+        const resumeIdx = state.hearts <= 0 && state.sessionCompletedAyahs < state.verses.length
+          ? state.sessionCompletedAyahs
+          : 0;
+        startSurahGame(state.activeSurah.no, resumeIdx);
       });
       document.getElementById('resultHomeBtn').addEventListener('click', () => {
         stopActiveAudio();
@@ -2613,8 +2870,9 @@
         resetModal.classList.add('hidden');
       });
       document.getElementById('confirmResetBtn').addEventListener('click', () => {
-        savedStars = {};
+        progressByMode = { step: {}, full: {} };
         try {
+          localStorage.removeItem(PROGRESS_STORAGE_KEY);
           localStorage.removeItem(STORAGE_KEY);
           localStorage.removeItem(LEGACY_STORAGE_KEY);
         } catch (e) {}
