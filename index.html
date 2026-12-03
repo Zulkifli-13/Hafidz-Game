@@ -540,9 +540,12 @@
           <div class="bg-rose-50 border border-rose-200 text-rose-600 px-2.5 py-1 rounded-xl text-xs font-black flex items-center gap-1" title="Kesempatan Hati">
             <i class="fa-solid fa-heart"></i> <span id="mistakesLeft">5</span>
           </div>
-          <div class="bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-1 rounded-xl text-xs font-black flex items-center gap-1" title="Surah Berhasil / Jumlah Target">
-            <i class="fa-solid fa-star text-amber-400 text-[11px]"></i>
-            <span id="scoreDisplay">0/114</span>
+          <div class="bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-1 rounded-xl text-xs font-black flex items-center gap-1.5" title="Progres Ayat pada Surah Ini">
+            <span id="gameBadgeStarWrap" class="star-progress-wrap" style="--star-fill: 0%;">
+              <i class="fa-solid fa-star star-bg"></i>
+              <i id="gameBadgeStarFg" class="fa-solid fa-star star-fg"></i>
+            </span>
+            <span id="scoreDisplay">0/0</span>
           </div>
         </div>
       </div>
@@ -1314,8 +1317,26 @@
     function updateGameTargetBadge() {
       const badgeEl = document.getElementById('scoreDisplay');
       if (!badgeEl) return;
-      const { doneCount, totalTarget } = getTargetSurahStats(state.playMode);
-      badgeEl.textContent = `${doneCount}/${totalTarget}`;
+      if (!state.activeSurah) {
+        badgeEl.textContent = '0/0';
+        return;
+      }
+
+      const totalAyahs = (state.verses && state.verses.length > 0)
+        ? state.verses.length
+        : state.activeSurah.ayahs;
+      const doneAyahs = Math.min(totalAyahs, Math.max(0, state.sessionCompletedAyahs || 0));
+      badgeEl.textContent = `${doneAyahs}/${totalAyahs}`;
+
+      const starWrap = document.getElementById('gameBadgeStarWrap');
+      const starFg = document.getElementById('gameBadgeStarFg');
+      if (starWrap) {
+        const fillPct = getVisualStarFillPct(doneAyahs, totalAyahs);
+        starWrap.style.setProperty('--star-fill', `${fillPct}%`);
+      }
+      if (starFg) {
+        starFg.classList.toggle('star-full-glow', doneAyahs >= totalAyahs);
+      }
     }
 
     function loadSavedProgress() {
@@ -2406,7 +2427,7 @@
     }, null, 2);
 
     const SW_JS_TEXT = [
-      "const CACHE_NAME = 'hafidz-play-v13';",
+      "const CACHE_NAME = 'hafidz-play-v14';",
       "const CORE_ASSETS = [",
       "  './',",
       "  './index.html',",
