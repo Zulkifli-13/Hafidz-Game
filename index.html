@@ -329,12 +329,12 @@
               <i class="fa-solid fa-mobile-screen-button text-base"></i>
             </button>
 
-            <button id="soundBtn" type="button" title="Efek Suara" class="capsule-step capsule-step-2 focus:outline-none">
+            <button id="soundBtn" type="button" title="Suara Efek" class="capsule-step capsule-step-2 focus:outline-none">
               <i id="soundIcon" class="fa-solid fa-volume-high text-base"></i>
             </button>
 
             <button id="offlineReadyBadge" type="button" title="Status Offline" class="capsule-step capsule-step-3 focus:outline-none">
-              <i id="offlineIcon" class="fa-solid fa-cloud-arrow-down text-base"></i>
+              <i id="offlineIcon" class="fa-solid fa-cloud-arrow-down text-base text-emerald-600"></i>
             </button>
 
             <button id="openResetBtn" type="button" title="Reset Progres" class="capsule-step capsule-step-4 focus:outline-none">
@@ -347,46 +347,108 @@
   </header>
 
   <!-- MAIN CONTENT -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-6">
 
-    <!-- ==================== VIEW 1: DAFTAR SURAH ==================== -->
-    <section id="homeView" class="space-y-4 animate-pop">
-      <!-- Banner -->
-      <div class="rounded-3xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 p-5 sm:p-6 text-white shadow-lg border-b-4 border-emerald-800">
-        <h1 class="text-2xl sm:text-3xl font-black leading-snug">
+    <!-- ==================== VIEW 1: BERANDA & DAFTAR 114 SURAH ==================== -->
+    <section id="homeView" class="space-y-4 sm:space-y-5 animate-pop">
+      <!-- Hero Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 p-5 sm:p-7 text-white shadow-md border-b-4 border-emerald-800">
+        <h1 class="text-xl sm:text-2xl md:text-3xl font-black leading-snug">
           Latih Hafalan dengan Memilih Urutan Kata demi Kata!
         </h1>
+        <p class="text-xs sm:text-sm font-semibold text-emerald-50 mt-1.5 leading-relaxed">
+          Pilih surah dari 114 Surah Al-Qur'an, susun potongan katanya dengan tepat, dan raih bintang di setiap surah.
+        </p>
       </div>
 
-      <!-- Pilihan Mode Hafalan (Di Atas Search) -->
+      <!-- Pilihan Mode Hafalan (Di Atas Kolom Pencarian) -->
       <div class="bg-white rounded-3xl p-4 border-2 border-emerald-100 shadow-sm space-y-2.5">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
-          <i class="fa-solid fa-sliders text-emerald-600"></i> Pilih Mode Hafalan:
+        <div class="text-xs font-black uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+          <i class="fa-solid fa-gamepad text-emerald-600"></i> Pilih Mode Hafalan:
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <button id="modeStepBtn" type="button" class="px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-extrabold transition bg-amber-400 text-amber-950 border-2 border-amber-500 shadow-sm">
-            1. Tebak Kata Berikutnya (1 Halaman Utuh)
+            <div class="flex items-center justify-between gap-2">
+              <span>1. Tebak Kata Berikutnya</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/60 font-black">1 Halaman</span>
+            </div>
+            <p class="text-[11px] font-bold opacity-80 mt-0.5">Langsung tampil 1 lembar mushaf utuh dari awal hingga akhir.</p>
           </button>
+
           <button id="modeFullBtn" type="button" class="px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-extrabold transition bg-slate-50 text-slate-600 border-2 border-slate-200 hover:border-emerald-400 hover:text-emerald-800">
-            2. Susun Semua Kata Se-Ayat Penuh
+            <div class="flex items-center justify-between gap-2">
+              <span>2. Susun Semua Kata Se-Ayat</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-black">Per Ayat</span>
+            </div>
+            <p class="text-[11px] font-bold opacity-80 mt-0.5">Susun seluruh kata acak satu per satu di tiap ayat.</p>
           </button>
         </div>
       </div>
 
-      <!-- Filter & Search Surah -->
-      <div class="bg-white rounded-3xl p-4 border-2 border-emerald-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="relative flex-1">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-          <input id="searchSurahInput" type="text" placeholder="Cari surah di Juz 30 (contoh: An-Naba, Al-Mulk, Al-Ikhlas)..." class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-700 focus:outline-none focus:border-emerald-500" />
+      <!-- Filter & Search Surah (114 Surah + Dropdown Filter) -->
+      <div class="bg-white rounded-3xl p-4 border-2 border-emerald-100 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-col sm:flex-row flex-1 gap-2.5">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input id="searchSurahInput" type="text" placeholder="Cari dari 114 surah (contoh: Al-Fatihah, Yasin, Al-Mulk)..." class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-700 focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div class="relative sm:w-56 shrink-0">
+            <i class="fa-solid fa-filter absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-600 text-xs pointer-events-none"></i>
+            <select id="filterSurahSelect" aria-label="Filter Surah" class="w-full appearance-none pl-9 pr-8 py-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm font-extrabold text-emerald-900 focus:outline-none focus:border-emerald-500 cursor-pointer">
+              <optgroup label="Kategori & Status">
+                <option value="all">Semua Surah (114)</option>
+                <option value="completed">Sudah Selesai (★)</option>
+                <option value="uncompleted">Belum Selesai</option>
+                <option value="short">Surah Pendek (≤ 15 Ayat)</option>
+                <option value="makkiyah">Surah Makkiyah</option>
+                <option value="madaniyah">Surah Madaniyah</option>
+              </optgroup>
+              <optgroup label="Filter Per Juz (1 - 30)">
+                <option value="juz-30">Juz 30 (Juz 'Amma)</option>
+                <option value="juz-29">Juz 29 (Tabarak)</option>
+                <option value="juz-28">Juz 28</option>
+                <option value="juz-27">Juz 27</option>
+                <option value="juz-26">Juz 26</option>
+                <option value="juz-25">Juz 25</option>
+                <option value="juz-24">Juz 24</option>
+                <option value="juz-23">Juz 23</option>
+                <option value="juz-22">Juz 22</option>
+                <option value="juz-21">Juz 21</option>
+                <option value="juz-20">Juz 20</option>
+                <option value="juz-19">Juz 19</option>
+                <option value="juz-18">Juz 18</option>
+                <option value="juz-17">Juz 17</option>
+                <option value="juz-16">Juz 16</option>
+                <option value="juz-15">Juz 15</option>
+                <option value="juz-14">Juz 14</option>
+                <option value="juz-13">Juz 13</option>
+                <option value="juz-12">Juz 12</option>
+                <option value="juz-11">Juz 11</option>
+                <option value="juz-10">Juz 10</option>
+                <option value="juz-9">Juz 9</option>
+                <option value="juz-8">Juz 8</option>
+                <option value="juz-7">Juz 7</option>
+                <option value="juz-6">Juz 6</option>
+                <option value="juz-5">Juz 5</option>
+                <option value="juz-4">Juz 4</option>
+                <option value="juz-3">Juz 3</option>
+                <option value="juz-2">Juz 2</option>
+                <option value="juz-1">Juz 1</option>
+              </optgroup>
+            </select>
+            <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-emerald-700 text-[11px] pointer-events-none"></i>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
+
+        <div class="flex flex-wrap items-center justify-between md:justify-end gap-2">
           <span id="completedSurahCounter" class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-3 py-2.5 rounded-2xl border border-emerald-200 shrink-0">
-            0 / 37 Surah Selesai
+            0 / 114 Surah Selesai
           </span>
         </div>
       </div>
 
-      <!-- 37 Surah Grid -->
+      <!-- 114 Surah Grid -->
       <div id="surahGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
         <!-- Rendered by JS -->
       </div>
@@ -595,7 +657,7 @@
         <i class="fa-solid fa-trash-can"></i>
       </div>
       <h3 class="text-lg font-black text-slate-800">Reset Progres Hafidz Play?</h3>
-      <p class="text-xs font-semibold text-slate-500">Seluruh bintang pada 37 surah di perangkat ini akan dihapus.</p>
+      <p class="text-xs font-semibold text-slate-500">Seluruh bintang pada 114 surah di perangkat ini akan dihapus.</p>
       <div class="flex gap-2.5">
         <button id="cancelResetBtn" type="button" class="flex-1 btn-3d-white py-2.5 rounded-xl text-xs font-extrabold text-slate-700">Batal</button>
         <button id="confirmResetBtn" type="button" class="flex-1 bg-rose-500 hover:bg-rose-600 text-white py-2.5 rounded-xl text-xs font-extrabold">Ya, Reset</button>
@@ -800,48 +862,134 @@
 
   <!-- APPLICATION SCRIPT -->
   <script>
-    // Daftar Lengkap 37 Surah pada Juz 30 (Surah 78 s/d 114)
-    const JUZ_30_SURAHS = [
-      { no: 78, name: "An-Naba", ar: "النبإ", ayahs: 40 },
-      { no: 79, name: "An-Nazi'at", ar: "النازعات", ayahs: 46 },
-      { no: 80, name: "'Abasa", ar: "عبس", ayahs: 42 },
-      { no: 81, name: "At-Takwir", ar: "التكوير", ayahs: 29 },
-      { no: 82, name: "Al-Infitar", ar: "الانفطار", ayahs: 19 },
-      { no: 83, name: "Al-Mutaffifin", ar: "المطففين", ayahs: 36 },
-      { no: 84, name: "Al-Insyiqaq", ar: "الانشقاق", ayahs: 25 },
-      { no: 85, name: "Al-Buruj", ar: "البروج", ayahs: 22 },
-      { no: 86, name: "At-Tariq", ar: "الطارق", ayahs: 17 },
-      { no: 87, name: "Al-A'la", ar: "الأعلى", ayahs: 19 },
-      { no: 88, name: "Al-Gasyiyah", ar: "الغاشية", ayahs: 26 },
-      { no: 89, name: "Al-Fajr", ar: "الفجر", ayahs: 30 },
-      { no: 90, name: "Al-Balad", ar: "البلد", ayahs: 20 },
-      { no: 91, name: "Asy-Syams", ar: "الشمس", ayahs: 15 },
-      { no: 92, name: "Al-Lail", ar: "الليل", ayahs: 21 },
-      { no: 93, name: "Ad-Duha", ar: "الضحى", ayahs: 11 },
-      { no: 94, name: "Asy-Syarh", ar: "الشرح", ayahs: 8 },
-      { no: 95, name: "At-Tin", ar: "التين", ayahs: 8 },
-      { no: 96, name: "Al-'Alaq", ar: "العلق", ayahs: 19 },
-      { no: 97, name: "Al-Qadr", ar: "القدر", ayahs: 5 },
-      { no: 98, name: "Al-Bayyinah", ar: "البينة", ayahs: 8 },
-      { no: 99, name: "Az-Zalzalah", ar: "الزلزلة", ayahs: 8 },
-      { no: 100, name: "Al-'Adiyat", ar: "العاديات", ayahs: 11 },
-      { no: 101, name: "Al-Qari'ah", ar: "القارعة", ayahs: 11 },
-      { no: 102, name: "At-Takatsur", ar: "التكاثر", ayahs: 8 },
-      { no: 103, name: "Al-'Asr", ar: "العصر", ayahs: 3 },
-      { no: 104, name: "Al-Humazah", ar: "الهمزة", ayahs: 9 },
-      { no: 105, name: "Al-Fil", ar: "الفيل", ayahs: 5 },
-      { no: 106, name: "Quraisy", ar: "قريش", ayahs: 4 },
-      { no: 107, name: "Al-Ma'un", ar: "الماعون", ayahs: 7 },
-      { no: 108, name: "Al-Kautsar", ar: "الكوثر", ayahs: 3 },
-      { no: 109, name: "Al-Kafirun", ar: "الكافرون", ayahs: 6 },
-      { no: 110, name: "An-Nasr", ar: "النصر", ayahs: 3 },
-      { no: 111, name: "Al-Lahab", ar: "المسد", ayahs: 5 },
-      { no: 112, name: "Al-Ikhlas", ar: "الإخلاص", ayahs: 4 },
-      { no: 113, name: "Al-Falaq", ar: "الفلق", ayahs: 5 },
-      { no: 114, name: "An-Nas", ar: "الناس", ayahs: 6 }
+    // Daftar Lengkap 114 Surah Al-Qur'an (Beserta Juz & Golongan Makkiyah/Madaniyah)
+    const ALL_SURAHS = [
+      { no: 1, name: "Al-Fatihah", ar: "الفاتحة", ayahs: 7, type: "Makkiyah", juz: [1] },
+      { no: 2, name: "Al-Baqarah", ar: "البقرة", ayahs: 286, type: "Madaniyah", juz: [1, 2, 3] },
+      { no: 3, name: "Ali 'Imran", ar: "آل عمران", ayahs: 200, type: "Madaniyah", juz: [3, 4] },
+      { no: 4, name: "An-Nisa'", ar: "النساء", ayahs: 176, type: "Madaniyah", juz: [4, 5, 6] },
+      { no: 5, name: "Al-Ma'idah", ar: "المائدة", ayahs: 120, type: "Madaniyah", juz: [6, 7] },
+      { no: 6, name: "Al-An'am", ar: "الأنعام", ayahs: 165, type: "Makkiyah", juz: [7, 8] },
+      { no: 7, name: "Al-A'raf", ar: "الأعراف", ayahs: 206, type: "Makkiyah", juz: [8, 9] },
+      { no: 8, name: "Al-Anfal", ar: "الأنفال", ayahs: 75, type: "Madaniyah", juz: [9, 10] },
+      { no: 9, name: "At-Taubah", ar: "التوبة", ayahs: 129, type: "Madaniyah", juz: [10, 11] },
+      { no: 10, name: "Yunus", ar: "يونس", ayahs: 109, type: "Makkiyah", juz: [11] },
+      { no: 11, name: "Hud", ar: "هود", ayahs: 123, type: "Makkiyah", juz: [11, 12] },
+      { no: 12, name: "Yusuf", ar: "يوسف", ayahs: 111, type: "Makkiyah", juz: [12, 13] },
+      { no: 13, name: "Ar-Ra'd", ar: "الرعد", ayahs: 43, type: "Madaniyah", juz: [13] },
+      { no: 14, name: "Ibrahim", ar: "إبراهيم", ayahs: 52, type: "Makkiyah", juz: [13] },
+      { no: 15, name: "Al-Hijr", ar: "الحجر", ayahs: 99, type: "Makkiyah", juz: [14] },
+      { no: 16, name: "An-Nahl", ar: "النحل", ayahs: 128, type: "Makkiyah", juz: [14] },
+      { no: 17, name: "Al-Isra'", ar: "الإسراء", ayahs: 111, type: "Makkiyah", juz: [15] },
+      { no: 18, name: "Al-Kahf", ar: "الكهف", ayahs: 110, type: "Makkiyah", juz: [15, 16] },
+      { no: 19, name: "Maryam", ar: "مريم", ayahs: 98, type: "Makkiyah", juz: [16] },
+      { no: 20, name: "Taha", ar: "طه", ayahs: 135, type: "Makkiyah", juz: [16] },
+      { no: 21, name: "Al-Anbiya'", ar: "الأنبياء", ayahs: 112, type: "Makkiyah", juz: [17] },
+      { no: 22, name: "Al-Hajj", ar: "الحج", ayahs: 78, type: "Madaniyah", juz: [17] },
+      { no: 23, name: "Al-Mu'minun", ar: "المؤمنون", ayahs: 118, type: "Makkiyah", juz: [18] },
+      { no: 24, name: "An-Nur", ar: "النور", ayahs: 64, type: "Madaniyah", juz: [18] },
+      { no: 25, name: "Al-Furqan", ar: "الفرقان", ayahs: 77, type: "Makkiyah", juz: [18, 19] },
+      { no: 26, name: "Asy-Syu'ara'", ar: "الشعراء", ayahs: 227, type: "Makkiyah", juz: [19] },
+      { no: 27, name: "An-Naml", ar: "النمل", ayahs: 93, type: "Makkiyah", juz: [19, 20] },
+      { no: 28, name: "Al-Qasas", ar: "القصص", ayahs: 88, type: "Makkiyah", juz: [20] },
+      { no: 29, name: "Al-'Ankabut", ar: "العنكبوت", ayahs: 69, type: "Makkiyah", juz: [20, 21] },
+      { no: 30, name: "Ar-Rum", ar: "الروم", ayahs: 60, type: "Makkiyah", juz: [21] },
+      { no: 31, name: "Luqman", ar: "لقمان", ayahs: 34, type: "Makkiyah", juz: [21] },
+      { no: 32, name: "As-Sajdah", ar: "السجدة", ayahs: 30, type: "Makkiyah", juz: [21] },
+      { no: 33, name: "Al-Ahzab", ar: "الأحزاب", ayahs: 73, type: "Madaniyah", juz: [21, 22] },
+      { no: 34, name: "Saba'", ar: "سبإ", ayahs: 54, type: "Makkiyah", juz: [22] },
+      { no: 35, name: "Fatir", ar: "فاطر", ayahs: 45, type: "Makkiyah", juz: [22] },
+      { no: 36, name: "Yasin", ar: "يس", ayahs: 83, type: "Makkiyah", juz: [22, 23] },
+      { no: 37, name: "As-Saffat", ar: "الصافات", ayahs: 182, type: "Makkiyah", juz: [23] },
+      { no: 38, name: "Sad", ar: "ص", ayahs: 88, type: "Makkiyah", juz: [23] },
+      { no: 39, name: "Az-Zumar", ar: "الزمر", ayahs: 75, type: "Makkiyah", juz: [23, 24] },
+      { no: 40, name: "Ghafir", ar: "غافر", ayahs: 85, type: "Makkiyah", juz: [24] },
+      { no: 41, name: "Fussilat", ar: "فصلت", ayahs: 54, type: "Makkiyah", juz: [24, 25] },
+      { no: 42, name: "Asy-Syura", ar: "الشورى", ayahs: 53, type: "Makkiyah", juz: [25] },
+      { no: 43, name: "Az-Zukhruf", ar: "الزخرف", ayahs: 89, type: "Makkiyah", juz: [25] },
+      { no: 44, name: "Ad-Dukhan", ar: "الدخان", ayahs: 59, type: "Makkiyah", juz: [25] },
+      { no: 45, name: "Al-Jatsiyah", ar: "الجاثية", ayahs: 37, type: "Makkiyah", juz: [25] },
+      { no: 46, name: "Al-Ahqaf", ar: "الأحقاف", ayahs: 35, type: "Makkiyah", juz: [26] },
+      { no: 47, name: "Muhammad", ar: "محمد", ayahs: 38, type: "Madaniyah", juz: [26] },
+      { no: 48, name: "Al-Fath", ar: "الفتح", ayahs: 29, type: "Madaniyah", juz: [26] },
+      { no: 49, name: "Al-Hujurat", ar: "الحجرات", ayahs: 18, type: "Madaniyah", juz: [26] },
+      { no: 50, name: "Qaf", ar: "ق", ayahs: 45, type: "Makkiyah", juz: [26] },
+      { no: 51, name: "Az-Zariyat", ar: "الذاريات", ayahs: 60, type: "Makkiyah", juz: [26, 27] },
+      { no: 52, name: "At-Tur", ar: "الطور", ayahs: 49, type: "Makkiyah", juz: [27] },
+      { no: 53, name: "An-Najm", ar: "النجم", ayahs: 62, type: "Makkiyah", juz: [27] },
+      { no: 54, name: "Al-Qamar", ar: "القمر", ayahs: 55, type: "Makkiyah", juz: [27] },
+      { no: 55, name: "Ar-Rahman", ar: "الرحمن", ayahs: 78, type: "Madaniyah", juz: [27] },
+      { no: 56, name: "Al-Waqi'ah", ar: "الواقعة", ayahs: 96, type: "Makkiyah", juz: [27] },
+      { no: 57, name: "Al-Hadid", ar: "الحديد", ayahs: 29, type: "Madaniyah", juz: [27] },
+      { no: 58, name: "Al-Mujadalah", ar: "المجادلة", ayahs: 22, type: "Madaniyah", juz: [28] },
+      { no: 59, name: "Al-Hasyr", ar: "الحشر", ayahs: 24, type: "Madaniyah", juz: [28] },
+      { no: 60, name: "Al-Mumtahanah", ar: "الممتحنة", ayahs: 13, type: "Madaniyah", juz: [28] },
+      { no: 61, name: "As-Saff", ar: "الصف", ayahs: 14, type: "Madaniyah", juz: [28] },
+      { no: 62, name: "Al-Jumu'ah", ar: "الجمعة", ayahs: 11, type: "Madaniyah", juz: [28] },
+      { no: 63, name: "Al-Munafiqun", ar: "المنافقون", ayahs: 11, type: "Madaniyah", juz: [28] },
+      { no: 64, name: "At-Taghabun", ar: "التغابن", ayahs: 18, type: "Madaniyah", juz: [28] },
+      { no: 65, name: "At-Talaq", ar: "الطلاق", ayahs: 12, type: "Madaniyah", juz: [28] },
+      { no: 66, name: "At-Tahrim", ar: "التحريم", ayahs: 12, type: "Madaniyah", juz: [28] },
+      { no: 67, name: "Al-Mulk", ar: "الملك", ayahs: 30, type: "Makkiyah", juz: [29] },
+      { no: 68, name: "Al-Qalam", ar: "القلم", ayahs: 52, type: "Makkiyah", juz: [29] },
+      { no: 69, name: "Al-Haqqah", ar: "الحاقة", ayahs: 52, type: "Makkiyah", juz: [29] },
+      { no: 70, name: "Al-Ma'arij", ar: "المعارج", ayahs: 44, type: "Makkiyah", juz: [29] },
+      { no: 71, name: "Nuh", ar: "نوح", ayahs: 28, type: "Makkiyah", juz: [29] },
+      { no: 72, name: "Al-Jinn", ar: " الجن", ayahs: 28, type: "Makkiyah", juz: [29] },
+      { no: 73, name: "Al-Muzzammil", ar: "المزمل", ayahs: 20, type: "Makkiyah", juz: [29] },
+      { no: 74, name: "Al-Muddassir", ar: "المدثر", ayahs: 56, type: "Makkiyah", juz: [29] },
+      { no: 75, name: "Al-Qiyamah", ar: "القيامة", ayahs: 40, type: "Makkiyah", juz: [29] },
+      { no: 76, name: "Al-Insan", ar: "الإنسان", ayahs: 31, type: "Madaniyah", juz: [29] },
+      { no: 77, name: "Al-Mursalat", ar: "المرسلات", ayahs: 50, type: "Makkiyah", juz: [29] },
+      { no: 78, name: "An-Naba'", ar: "النبإ", ayahs: 40, type: "Makkiyah", juz: [30] },
+      { no: 79, name: "An-Nazi'at", ar: "النازعات", ayahs: 46, type: "Makkiyah", juz: [30] },
+      { no: 80, name: "'Abasa", ar: "عبس", ayahs: 42, type: "Makkiyah", juz: [30] },
+      { no: 81, name: "At-Takwir", ar: "التكوير", ayahs: 29, type: "Makkiyah", juz: [30] },
+      { no: 82, name: "Al-Infitar", ar: "الانفطار", ayahs: 19, type: "Makkiyah", juz: [30] },
+      { no: 83, name: "Al-Mutaffifin", ar: "المطففين", ayahs: 36, type: "Makkiyah", juz: [30] },
+      { no: 84, name: "Al-Insyiqaq", ar: "الانشقاق", ayahs: 25, type: "Makkiyah", juz: [30] },
+      { no: 85, name: "Al-Buruj", ar: "البروج", ayahs: 22, type: "Makkiyah", juz: [30] },
+      { no: 86, name: "At-Tariq", ar: "الطارق", ayahs: 17, type: "Makkiyah", juz: [30] },
+      { no: 87, name: "Al-A'la", ar: "الأعلى", ayahs: 19, type: "Makkiyah", juz: [30] },
+      { no: 88, name: "Al-Ghasyiyah", ar: "الغاشية", ayahs: 26, type: "Makkiyah", juz: [30] },
+      { no: 89, name: "Al-Fajr", ar: "الفجر", ayahs: 30, type: "Makkiyah", juz: [30] },
+      { no: 90, name: "Al-Balad", ar: "البلد", ayahs: 20, type: "Makkiyah", juz: [30] },
+      { no: 91, name: "Asy-Syams", ar: "الشمس", ayahs: 15, type: "Makkiyah", juz: [30] },
+      { no: 92, name: "Al-Lail", ar: "الليل", ayahs: 21, type: "Makkiyah", juz: [30] },
+      { no: 93, name: "Ad-Duha", ar: "الضحى", ayahs: 11, type: "Makkiyah", juz: [30] },
+      { no: 94, name: "Asy-Syarh", ar: "الشرح", ayahs: 8, type: "Makkiyah", juz: [30] },
+      { no: 95, name: "At-Tin", ar: "التين", ayahs: 8, type: "Makkiyah", juz: [30] },
+      { no: 96, name: "Al-'Alaq", ar: "العلق", ayahs: 19, type: "Makkiyah", juz: [30] },
+      { no: 97, name: "Al-Qadr", ar: "القدر", ayahs: 5, type: "Makkiyah", juz: [30] },
+      { no: 98, name: "Al-Bayyinah", ar: "البينة", ayahs: 8, type: "Madaniyah", juz: [30] },
+      { no: 99, name: "Az-Zalzalah", ar: "الزلزلة", ayahs: 8, type: "Madaniyah", juz: [30] },
+      { no: 100, name: "Al-'Adiyat", ar: "العاديات", ayahs: 11, type: "Makkiyah", juz: [30] },
+      { no: 101, name: "Al-Qari'ah", ar: "القارعة", ayahs: 11, type: "Makkiyah", juz: [30] },
+      { no: 102, name: "At-Takatsur", ar: "التكاثر", ayahs: 8, type: "Makkiyah", juz: [30] },
+      { no: 103, name: "Al-'Asr", ar: "العصر", ayahs: 3, type: "Makkiyah", juz: [30] },
+      { no: 104, name: "Al-Humazah", ar: "الهمزة", ayahs: 9, type: "Makkiyah", juz: [30] },
+      { no: 105, name: "Al-Fil", ar: "الفيل", ayahs: 5, type: "Makkiyah", juz: [30] },
+      { no: 106, name: "Quraisy", ar: "قريش", ayahs: 4, type: "Makkiyah", juz: [30] },
+      { no: 107, name: "Al-Ma'un", ar: "الماعون", ayahs: 7, type: "Makkiyah", juz: [30] },
+      { no: 108, name: "Al-Kautsar", ar: "الكوثر", ayahs: 3, type: "Makkiyah", juz: [30] },
+      { no: 109, name: "Al-Kafirun", ar: "الكافرون", ayahs: 6, type: "Makkiyah", juz: [30] },
+      { no: 110, name: "An-Nasr", ar: "النصر", ayahs: 3, type: "Madaniyah", juz: [30] },
+      { no: 111, name: "Al-Lahab", ar: "المسد", ayahs: 5, type: "Makkiyah", juz: [30] },
+      { no: 112, name: "Al-Ikhlas", ar: "الإخلاص", ayahs: 4, type: "Makkiyah", juz: [30] },
+      { no: 113, name: "Al-Falaq", ar: "الفلق", ayahs: 5, type: "Makkiyah", juz: [30] },
+      { no: 114, name: "An-Nas", ar: "الناس", ayahs: 6, type: "Makkiyah", juz: [30] }
     ];
 
     const OFFLINE_SURAH_DATA = {
+      1: [
+        { no: 1, global: 1, ar: "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", id: "Dengan nama Allah Yang Maha Pengasih, Maha Penyayang." },
+        { no: 2, global: 2, ar: "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ", id: "Segala puji bagi Allah, Tuhan seluruh alam," },
+        { no: 3, global: 3, ar: "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", id: "Yang Maha Pengasih, Maha Penyayang," },
+        { no: 4, global: 4, ar: "مَٰلِكِ يَوْمِ ٱلدِّينِ", id: "Pemilik hari pembalasan." },
+        { no: 5, global: 5, ar: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", id: "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan." },
+        { no: 6, global: 6, ar: "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ", id: "Tunjukilah kami jalan yang lurus," },
+        { no: 7, global: 7, ar: "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ", id: "(yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat." }
+      ],
       95: [
         { no: 1, global: 6099, ar: "وَٱلتِّينِ وَٱلزَّيْتُونِ", id: "Demi (buah) Tin dan (buah) Zaitun," },
         { no: 2, global: 6100, ar: "وَطُورِ سِينِينَ", id: "dan demi bukit Sinai," },
@@ -855,7 +1003,7 @@
       103: [
         { no: 1, global: 6177, ar: "وَٱلْعَصْرِ", id: "Demi masa." },
         { no: 2, global: 6178, ar: "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ", id: "Sesungguhnya manusia itu benar-benar dalam kerugian," },
-        { no: 3, global: 6179, ar: "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ", id: "kecuali orang-orang yang beriman dan mengerjakan amal saleh dan nasehat menasehati supaya mentaati kebেনaran dan nasehat menasehati supaya menetapi kesabaran." }
+        { no: 3, global: 6179, ar: "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ", id: "kecuali orang-orang yang beriman dan mengerjakan amal saleh dan saling menasihati untuk kebenaran dan saling menasihati untuk kesabaran." }
       ],
       108: [
         { no: 1, global: 6205, ar: "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ", id: "Sesungguhnya Kami telah memberikan kepadamu nikmat yang banyak." },
@@ -890,9 +1038,12 @@
       ]
     };
 
-    const STORAGE_KEY = "juz30_word_order_v2";
+    const STORAGE_KEY = "hafidz_play_114_stars_v1";
+    const LEGACY_STORAGE_KEY = "juz30_word_order_v2";
     const OFFLINE_JUZ30_KEY = "hafidz_play_juz30_ayat_v2";
     const INSTALLED_FLAG_KEY = "hafidz_play_installed_v1";
+    const IDB_NAME = "hafidz_play_quran_idb_v1";
+    const IDB_STORE = "surahs";
     let savedStars = {};
 
     const surahCache = new Proxy({}, {
@@ -919,6 +1070,7 @@
       activeSurah: null,
       verses: [],
       allSurahWords: [],
+      uniqueSurahWords: [],
       pageTokens: [],
       mushafPages: [],
       pageCursor: 0,
@@ -928,8 +1080,9 @@
       choicePool: [],
       hearts: 5,
       score: 0,
-      completedTextHtml: "",
-      audioPlayer: null
+      completedVersesList: [],
+      audioPlayer: null,
+      isSyncingAll: false
     };
 
     // ==================== EFEK SUARA (WEB AUDIO API) ====================
@@ -1027,29 +1180,6 @@
       return cleaned;
     }
 
-    (function migrateOldOfflineCache() {
-      try {
-        const oldRaw = localStorage.getItem("hafidz_play_juz30_ayat_v1");
-        if (oldRaw && !localStorage.getItem(OFFLINE_JUZ30_KEY)) {
-          const parsed = JSON.parse(oldRaw);
-          if (parsed && typeof parsed === 'object') {
-            const cleanedObj = {};
-            Object.keys(parsed).forEach(k => {
-              const sNo = Number(k);
-              if (Array.isArray(parsed[k])) {
-                cleanedObj[k] = parsed[k].map((v, idx) => ({
-                  ...v,
-                  ar: stripBasmalah(v.ar, sNo, v.no || (idx + 1))
-                }));
-              }
-            });
-            localStorage.setItem(OFFLINE_JUZ30_KEY, JSON.stringify(cleanedObj));
-          }
-        }
-        localStorage.removeItem("hafidz_play_juz30_ayat_v1");
-      } catch (e) {}
-    })();
-
     function tokenizeArabicWords(ayahText) {
       const raw = ayahText.trim().split(/\s+/).filter(Boolean);
       const words = [];
@@ -1072,21 +1202,44 @@
       return arr;
     }
 
-    // ==================== PENYIMPANAN PROGRES ====================
+    // ==================== PENYIMPANAN PROGRES (1 BINTANG PER SURAH) ====================
+    function isSurahCompleted(surahNo) {
+      return Number(savedStars[String(surahNo)] || 0) >= 1;
+    }
+
     function loadSavedProgress() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        savedStars = raw ? JSON.parse(raw) : {};
+        if (raw) {
+          savedStars = JSON.parse(raw) || {};
+        } else {
+          // Migrasi otomatis progres lama (3 bintang per mode -> 1 bintang per surah)
+          const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacyRaw) {
+            const legacyObj = JSON.parse(legacyRaw) || {};
+            const migrated = {};
+            Object.keys(legacyObj).forEach(k => {
+              if (Number(legacyObj[k] || 0) > 0) {
+                const sNo = k.split('_')[0];
+                if (sNo) migrated[String(sNo)] = 1;
+              }
+            });
+            savedStars = migrated;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedStars));
+          } else {
+            savedStars = {};
+          }
+        }
       } catch (e) {
         savedStars = {};
       }
       refreshHeaderStats();
     }
 
-    function saveSurahStars(surahNo, mode, stars) {
-      const key = `${surahNo}_${mode}`;
-      if ((savedStars[key] || 0) < stars) {
-        savedStars[key] = stars;
+    function saveSurahStar(surahNo) {
+      const key = String(surahNo);
+      if (!savedStars[key]) {
+        savedStars[key] = 1;
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(savedStars));
         } catch (e) {}
@@ -1095,49 +1248,85 @@
     }
 
     function refreshHeaderStats() {
-      let totalStars = 0;
-      Object.values(savedStars).forEach(v => { totalStars += Number(v || 0); });
-      document.getElementById('headerStars').textContent = totalStars;
-
       let completedCount = 0;
-      JUZ_30_SURAHS.forEach(s => {
-        if ((savedStars[`${s.no}_step`] || 0) > 0 || (savedStars[`${s.no}_full`] || 0) > 0) {
+      ALL_SURAHS.forEach(s => {
+        if (isSurahCompleted(s.no)) {
           completedCount += 1;
         }
       });
-      document.getElementById('completedSurahCounter').textContent = `${completedCount} / 37 Surah Selesai`;
+      document.getElementById('headerStars').textContent = completedCount;
+      document.getElementById('completedSurahCounter').textContent = `${completedCount} / 114 Surah Selesai`;
     }
 
-    // ==================== RENDER DAFTAR SURAH JUZ 30 ====================
+    // ==================== RENDER DAFTAR 114 SURAH + FILTER ====================
     function renderSurahGrid() {
-      const query = document.getElementById('searchSurahInput').value.trim().toLowerCase();
+      const queryRaw = document.getElementById('searchSurahInput').value.trim().toLowerCase();
+      const queryNorm = queryRaw.replace(/['’`\-\s]/g, '');
+      const filterVal = document.getElementById('filterSurahSelect').value || 'all';
       const grid = document.getElementById('surahGrid');
       grid.innerHTML = '';
 
-      const filtered = JUZ_30_SURAHS.filter(s =>
-        s.name.toLowerCase().includes(query) || String(s.no).includes(query)
-      );
+      const filtered = ALL_SURAHS.filter(s => {
+        // Pencarian nama Latin, nomor surah, atau teks Arab
+        if (queryRaw) {
+          const nameNorm = s.name.toLowerCase().replace(/['’`\-\s]/g, '');
+          const matchSearch =
+            s.name.toLowerCase().includes(queryRaw) ||
+            nameNorm.includes(queryNorm) ||
+            String(s.no) === queryRaw ||
+            String(s.no).includes(queryRaw) ||
+            s.ar.includes(queryRaw);
+          if (!matchSearch) return false;
+        }
+
+        // Filter kategori / status / juz
+        if (filterVal === 'completed') return isSurahCompleted(s.no);
+        if (filterVal === 'uncompleted') return !isSurahCompleted(s.no);
+        if (filterVal === 'short') return s.ayahs <= 15;
+        if (filterVal === 'makkiyah') return s.type === 'Makkiyah';
+        if (filterVal === 'madaniyah') return s.type === 'Madaniyah';
+        if (filterVal.startsWith('juz-')) {
+          const juzNo = Number(filterVal.replace('juz-', ''));
+          return Array.isArray(s.juz) && s.juz.includes(juzNo);
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl border-2 border-dashed border-emerald-200 p-8 text-center space-y-2">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <div class="font-black text-slate-700 text-sm">Surah tidak ditemukan</div>
+            <p class="text-xs font-semibold text-slate-400">Coba ubah kata kunci pencarian atau ganti pilihan filter surah di sampingnya.</p>
+          </div>
+        `;
+        return;
+      }
 
       filtered.forEach(surah => {
-        const stars = savedStars[`${surah.no}_${state.playMode}`] || 0;
+        const earned = isSurahCompleted(surah.no);
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `surah-card rounded-2xl p-3.5 text-left flex flex-col justify-between min-h-[124px] ${
-          stars > 0 ? 'bg-gradient-to-b from-white to-emerald-50/80 border-emerald-400' : ''
+        btn.className = `surah-card rounded-2xl p-3.5 text-left flex flex-col justify-between min-h-[126px] ${
+          earned ? 'bg-gradient-to-b from-white to-emerald-50/80 border-emerald-400' : ''
         }`;
         btn.addEventListener('click', () => startSurahGame(surah.no));
 
-        let starsHtml = '';
-        for (let i = 1; i <= 3; i++) {
-          starsHtml += `<i class="fa-solid fa-star text-xs ${i <= stars ? 'text-amber-400' : 'text-slate-200'}"></i>`;
-        }
+        const juzLabel = surah.juz.length > 1
+          ? `Juz ${surah.juz[0]}–${surah.juz[surah.juz.length - 1]}`
+          : `Juz ${surah.juz[0]}`;
 
         btn.innerHTML = `
           <div class="flex items-center justify-between w-full">
-            <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-black text-xs">
-              ${surah.no}
-            </span>
-            <div class="flex gap-0.5">${starsHtml}</div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-black text-xs">
+                ${surah.no}
+              </span>
+              <span class="text-[10px] font-extrabold text-slate-400">${juzLabel}</span>
+            </div>
+            <i class="fa-solid fa-star text-sm ${earned ? 'text-amber-400 drop-shadow-xs' : 'text-slate-200'}"></i>
           </div>
           <div class="my-2 flex items-baseline justify-between gap-1">
             <div class="font-black text-sm text-slate-800 truncate">${surah.name}</div>
@@ -1145,7 +1334,7 @@
           </div>
           <div class="pt-1.5 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-500">
             <span>${surah.ayahs} Ayat</span>
-            <span class="text-emerald-600 font-extrabold">Susun Kata <i class="fa-solid fa-play ml-0.5 text-[10px]"></i></span>
+            <span class="text-emerald-600 font-extrabold">Mulai <i class="fa-solid fa-play ml-0.5 text-[10px]"></i></span>
           </div>
         `;
         grid.appendChild(btn);
@@ -1170,44 +1359,31 @@
       renderSurahGrid();
     }
 
-    // ==================== SINKRONISASI OFFLINE PENUH 37 SURAH ====================
-    function updateOfflineBadge() {
-      const badge = document.getElementById('offlineReadyBadge');
-      const iconEl = document.getElementById('offlineIcon');
-      const labelPill = document.getElementById('offlineLabelPill');
-      if (!badge) return;
-
-      const cachedCount = Object.keys(surahCache).length;
-      const isOnline = navigator.onLine !== false;
-
-      if (cachedCount >= 37) {
-        const label = isOnline ? 'Siap Offline (37 Surah)' : 'Mode Offline Aktif';
-        badge.title = label;
-        if (iconEl) {
-          iconEl.className = isOnline
-            ? 'fa-solid fa-circle-check text-base text-emerald-600'
-            : 'fa-solid fa-wifi-slash text-base text-amber-600';
+    // ==================== DATABASE INDEXEDDB & SINKRONISASI OFFLINE 114 SURAH ====================
+    function openQuranIdb() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          resolve(null);
+          return;
         }
-        if (labelPill) {
-          labelPill.textContent = isOnline ? 'Siap Offline ✓' : 'Mode Offline';
-        }
-      } else if (!isOnline) {
-        const count = Math.max(cachedCount, Object.keys(OFFLINE_SURAH_DATA).length);
-        badge.title = `Offline (${count} Surah)`;
-        if (iconEl) iconEl.className = 'fa-solid fa-wifi-slash text-base text-amber-600';
-        if (labelPill) labelPill.textContent = `Offline (${count} Surah)`;
-      } else {
-        badge.title = 'Menyiapkan Offline...';
-        if (iconEl) iconEl.className = 'fa-solid fa-cloud-arrow-down text-base text-emerald-600';
-        if (labelPill) labelPill.textContent = 'Menyiapkan Offline...';
-      }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (evt) => {
+          const db = evt.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE, { keyPath: 'no' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
     }
 
-    function loadOfflineJuz30Cache() {
+    async function loadCachedSurahsFromIdb() {
       try {
-        const raw = localStorage.getItem(OFFLINE_JUZ30_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
+        // Migrasi cache Juz 30 lama di localStorage jika ada
+        const rawOld = localStorage.getItem(OFFLINE_JUZ30_KEY);
+        if (rawOld) {
+          const parsed = JSON.parse(rawOld);
           if (parsed && typeof parsed === 'object') {
             Object.keys(parsed).forEach(no => {
               if (Array.isArray(parsed[no]) && parsed[no].length > 0) {
@@ -1217,59 +1393,150 @@
           }
         }
       } catch (e) {}
+
+      try {
+        const db = await openQuranIdb();
+        if (db) {
+          await new Promise((resolve) => {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const store = tx.objectStore(IDB_STORE);
+            const getAllReq = store.getAll();
+            getAllReq.onsuccess = () => {
+              const rows = getAllReq.result || [];
+              rows.forEach(item => {
+                if (item && item.no && Array.isArray(item.verses) && item.verses.length > 0) {
+                  surahCache[Number(item.no)] = item.verses;
+                }
+              });
+              resolve();
+            };
+            getAllReq.onerror = () => resolve();
+          });
+        }
+      } catch (e) {}
+
       updateOfflineBadge();
     }
 
-    function persistOfflineJuz30Cache() {
+    async function saveSurahToIdb(surahNo, verses) {
       try {
-        const plain = {};
-        Object.keys(surahCache).forEach(k => { plain[k] = surahCache[k]; });
-        localStorage.setItem(OFFLINE_JUZ30_KEY, JSON.stringify(plain));
+        const db = await openQuranIdb();
+        if (!db) return;
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put({ no: Number(surahNo), verses: verses });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
       } catch (e) {}
       updateOfflineBadge();
     }
 
-    async function syncAllJuz30Offline() {
-      if (Object.keys(surahCache).length >= 37) {
+    async function saveManySurahsToIdb(surahMap) {
+      try {
+        const db = await openQuranIdb();
+        if (!db) return;
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          const store = tx.objectStore(IDB_STORE);
+          Object.keys(surahMap).forEach(no => {
+            store.put({ no: Number(no), verses: surahMap[no] });
+          });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (e) {}
+      updateOfflineBadge();
+    }
+
+    function updateOfflineBadge() {
+      const badge = document.getElementById('offlineReadyBadge');
+      const iconEl = document.getElementById('offlineIcon');
+      const labelPill = document.getElementById('offlineLabelPill');
+      if (!badge) return;
+
+      const cachedCount = Object.keys(surahCache).length;
+      const isOnline = navigator.onLine !== false;
+
+      if (cachedCount >= 114) {
+        const label = isOnline ? 'Siap Offline (114 Surah)' : 'Offline Penuh (114 Surah)';
+        badge.title = label;
+        if (iconEl) {
+          iconEl.className = isOnline
+            ? 'fa-solid fa-circle-check text-base text-emerald-600'
+            : 'fa-solid fa-wifi-slash text-base text-amber-600';
+        }
+        if (labelPill) {
+          labelPill.textContent = isOnline ? 'Offline 114 Surah ✓' : 'Mode Offline (114)';
+        }
+      } else if (!isOnline) {
+        const count = Math.max(cachedCount, Object.keys(OFFLINE_SURAH_DATA).length);
+        badge.title = `Mode Offline (${count}/114 Surah)`;
+        if (iconEl) iconEl.className = 'fa-solid fa-wifi-slash text-base text-amber-600';
+        if (labelPill) labelPill.textContent = `Offline (${count}/114)`;
+      } else if (state.isSyncingAll) {
+        badge.title = 'Mengunduh 114 Surah Offline...';
+        if (iconEl) iconEl.className = 'fa-solid fa-spinner fa-spin text-base text-emerald-600';
+        if (labelPill) labelPill.textContent = 'Mengunduh 114 Surah...';
+      } else {
+        badge.title = cachedCount > 0
+          ? `${cachedCount}/114 Surah Offline (Ketuk untuk Unduh Semua)`
+          : 'Unduh 114 Surah Offline';
+        if (iconEl) {
+          iconEl.className = cachedCount >= 37
+            ? 'fa-solid fa-circle-check text-base text-emerald-600'
+            : 'fa-solid fa-cloud-arrow-down text-base text-emerald-600';
+        }
+        if (labelPill) {
+          labelPill.textContent = cachedCount > 0
+            ? `Offline ${cachedCount}/114 (Unduh)`
+            : 'Unduh 114 Surah';
+        }
+      }
+    }
+
+    async function syncAll114SurahsOffline() {
+      if (state.isSyncingAll || Object.keys(surahCache).length >= 114 || navigator.onLine === false) {
         updateOfflineBadge();
         return;
       }
-      if (navigator.onLine === false) {
-        updateOfflineBadge();
-        return;
-      }
+      state.isSyncingAll = true;
+      updateOfflineBadge();
+
       try {
         const [arRes, idRes] = await Promise.all([
-          fetch('https://api.alquran.cloud/v1/juz/30/quran-uthmani'),
-          fetch('https://api.alquran.cloud/v1/juz/30/id.indonesian')
+          fetch('https://api.alquran.cloud/v1/quran/quran-uthmani'),
+          fetch('https://api.alquran.cloud/v1/quran/id.indonesian')
         ]);
         const arJson = await arRes.json();
         const idJson = await idRes.json();
-        if (arJson && arJson.code === 200 && arJson.data && Array.isArray(arJson.data.ayahs)) {
-          const arAyahs = arJson.data.ayahs;
-          const idAyahs = (idJson && idJson.code === 200 && idJson.data && Array.isArray(idJson.data.ayahs))
-            ? idJson.data.ayahs
+
+        if (arJson && arJson.code === 200 && arJson.data && Array.isArray(arJson.data.surahs)) {
+          const arSurahs = arJson.data.surahs;
+          const idSurahs = (idJson && idJson.code === 200 && idJson.data && Array.isArray(idJson.data.surahs))
+            ? idJson.data.surahs
             : [];
-          const grouped = {};
-          arAyahs.forEach((ayah, idx) => {
-            const sNo = ayah.surah && ayah.surah.number ? ayah.surah.number : null;
-            if (!sNo || sNo < 78 || sNo > 114) return;
-            if (!grouped[sNo]) grouped[sNo] = [];
-            grouped[sNo].push({
-              no: ayah.numberInSurah,
-              global: ayah.number,
-              ar: stripBasmalah(ayah.text, sNo, ayah.numberInSurah),
-              id: idAyahs[idx] ? idAyahs[idx].text : ""
-            });
+          const batchMap = {};
+
+          arSurahs.forEach((sObj, sIdx) => {
+            const sNo = sObj.number;
+            const idAyahs = (idSurahs[sIdx] && Array.isArray(idSurahs[sIdx].ayahs)) ? idSurahs[sIdx].ayahs : [];
+            const mapped = (sObj.ayahs || []).map((a, aIdx) => ({
+              no: a.numberInSurah,
+              global: a.number,
+              ar: stripBasmalah(a.text, sNo, a.numberInSurah),
+              id: idAyahs[aIdx] ? idAyahs[aIdx].text : ""
+            }));
+            surahCache[sNo] = mapped;
+            batchMap[sNo] = mapped;
           });
-          Object.keys(grouped).forEach(sNo => {
-            surahCache[Number(sNo)] = grouped[sNo];
-          });
-          persistOfflineJuz30Cache();
+
+          await saveManySurahsToIdb(batchMap);
         }
-      } catch (e) {
-        updateOfflineBadge();
-      }
+      } catch (e) {}
+
+      state.isSyncingAll = false;
+      updateOfflineBadge();
     }
 
     async function fetchSurahVerses(surahNo) {
@@ -1289,7 +1556,7 @@
             id: idEdition[idx] ? idEdition[idx].text : ""
           }));
           surahCache[surahNo] = mapped;
-          persistOfflineJuz30Cache();
+          saveSurahToIdb(surahNo, mapped);
           return mapped;
         }
       } catch (e) {}
@@ -1387,7 +1654,7 @@
 
     // ==================== MULAI PERMAINAN SURAH ====================
     async function startSurahGame(surahNo) {
-      const surahMeta = JUZ_30_SURAHS.find(s => s.no === surahNo);
+      const surahMeta = ALL_SURAHS.find(s => s.no === surahNo);
       if (!surahMeta) return;
 
       stopActiveAudio();
@@ -1406,7 +1673,7 @@
       state.ayahIndex = 0;
       state.hearts = 5;
       state.score = 0;
-      state.completedTextHtml = "";
+      state.completedVersesList = [];
 
       const allWords = [];
       const pageTokens = [];
@@ -1456,6 +1723,7 @@
       }
 
       state.allSurahWords = allWords;
+      state.uniqueSurahWords = Array.from(new Set(allWords));
       state.pageTokens = pageTokens;
       state.mushafPages = mushafPages;
       state.pageCursor = 0;
@@ -1489,18 +1757,26 @@
     }
 
     function buildStepChoices(correctWord) {
-      const distractors = state.allSurahWords.filter(w => w !== correctWord);
-      const uniqueDistractors = Array.from(new Set(distractors));
-      const fallbackWords = ["ٱللَّهِ", "ٱلرَّحْمَٰنِ", "ٱلَّذِينَ", "فِى", "مِن", "عَلَىٰ", "إِنَّ", "كَانَ"];
-      while (uniqueDistractors.length < 5) {
-        const cand = fallbackWords[Math.floor(Math.random() * fallbackWords.length)];
-        if (cand !== correctWord && !uniqueDistractors.includes(cand)) {
-          uniqueDistractors.push(cand);
-        } else {
-          break;
+      const pool = state.uniqueSurahWords;
+      const pickedDistractors = [];
+      let attempts = 0;
+
+      while (pickedDistractors.length < 5 && attempts < 40 && pool.length > 1) {
+        attempts += 1;
+        const cand = pool[Math.floor(Math.random() * pool.length)];
+        if (cand !== correctWord && !pickedDistractors.includes(cand)) {
+          pickedDistractors.push(cand);
         }
       }
-      const pickedDistractors = shuffle(uniqueDistractors).slice(0, 5);
+
+      const fallbackWords = ["ٱللَّهِ", "ٱلرَّحْمَٰنِ", "ٱلَّذِينَ", "فِى", "مِن", "عَلَىٰ", "إِنَّ", "كَانَ"];
+      for (let i = 0; i < fallbackWords.length && pickedDistractors.length < 5; i++) {
+        const cand = fallbackWords[i];
+        if (cand !== correctWord && !pickedDistractors.includes(cand)) {
+          pickedDistractors.push(cand);
+        }
+      }
+
       return shuffle([correctWord, ...pickedDistractors]);
     }
 
@@ -1534,7 +1810,7 @@
       const hideBasmalah = !state.activeSurah || state.activeSurah.no === 1 || state.activeSurah.no === 9 || currentPage.pageNo > 1;
       document.getElementById('basmalahBanner').classList.toggle('hidden', hideBasmalah);
 
-      const pct = Math.max(4, Math.round((state.pageCursor / totalTokens) * 100));
+      const pct = Math.max(3, Math.round((state.pageCursor / totalTokens) * 100));
       document.getElementById('ayahProgressBar').style.width = `${pct}%`;
       document.getElementById('gameProgressLabel').textContent = `Ayat ${activeTok.ayahNo} dari ${state.verses.length}`;
       document.getElementById('wordStepCounter').textContent = `Ayat ${activeTok.ayahNo} • Kata ${activeTok.wordIdxInAyah + 1}/${activeTok.totalInAyah}`;
@@ -1648,14 +1924,15 @@
       document.getElementById('fullModeActions').classList.remove('hidden');
       document.getElementById('bankInstruction').innerHTML = `<i class="fa-solid fa-layer-group text-emerald-600"></i> Pilih kata satu per satu sesuai urutan ayat:`;
 
-      const pct = Math.max(6, Math.round(((ayahIdx) / state.verses.length) * 100));
+      const pct = Math.max(4, Math.round((ayahIdx / state.verses.length) * 100));
       document.getElementById('ayahProgressBar').style.width = `${pct}%`;
       document.getElementById('gameProgressLabel').textContent = `Ayat ${verse.no} dari ${state.verses.length}`;
       document.getElementById('translationHintBox').textContent = verse.id ? `"${verse.id}"` : "";
 
       const completedBox = document.getElementById('completedVersesBox');
-      if (state.completedTextHtml) {
-        completedBox.innerHTML = state.completedTextHtml;
+      if (state.completedVersesList.length > 0) {
+        const recentCompleted = state.completedVersesList.slice(-8);
+        completedBox.innerHTML = recentCompleted.join('');
         completedBox.classList.remove('hidden');
         completedBox.scrollTop = completedBox.scrollHeight;
       } else {
@@ -1683,7 +1960,7 @@
       document.getElementById('checkFullAyahBtn').disabled = pickedCount !== total;
 
       const slotsBox = document.getElementById('activeAyahSlots');
-      slotsBox.className = "min-h-[110px] rounded-2xl bg-emerald-50/40 border-2 border-dashed border-emerald-300 p-4 flex flex-wrap items-center justify-center gap-2.5";
+      slotsBox.className = "min-h-[110px] max-h-[42vh] overflow-y-auto rounded-2xl bg-emerald-50/40 border-2 border-dashed border-emerald-300 p-4 flex flex-wrap items-center justify-center gap-2.5";
       slotsBox.innerHTML = '';
 
       for (let i = 0; i < total; i++) {
@@ -1760,7 +2037,7 @@
         state.score += state.targetWords.length * 15;
         document.getElementById('scoreDisplay').textContent = state.score;
 
-        state.completedTextHtml += `<span class="inline">${verse.ar} <span class="text-emerald-600 font-bold">﴿${toArabicNumber(verse.no)}﴾</span> </span>`;
+        state.completedVersesList.push(`<span class="inline">${verse.ar} <span class="text-emerald-600 font-bold">﴿${toArabicNumber(verse.no)}﴾</span> </span>`);
 
         document.getElementById('wordBankCard').classList.add('hidden');
         const banner = document.getElementById('ayahCompleteBanner');
@@ -1822,18 +2099,14 @@
       }
     }
 
-    // ==================== SELESAI SURAH ====================
+    // ==================== SELESAI SURAH (1 BINTANG PER SURAH) ====================
     function finishSurahSession() {
       stopActiveAudio();
       document.getElementById('ayahProgressBar').style.width = '100%';
 
       const completedAll = state.hearts > 0;
-      let earnedStars = 0;
       if (completedAll) {
-        if (state.hearts >= 4) earnedStars = 3;
-        else if (state.hearts >= 2) earnedStars = 2;
-        else earnedStars = 1;
-        saveSurahStars(state.activeSurah.no, state.playMode, earnedStars);
+        saveSurahStar(state.activeSurah.no);
         playSfx('ayahDone');
       } else {
         playSfx('wrong');
@@ -1841,18 +2114,16 @@
 
       const starsBox = document.getElementById('resultStarsBox');
       starsBox.innerHTML = '';
-      for (let i = 1; i <= 3; i++) {
-        const starEl = document.createElement('i');
-        starEl.className = `fa-solid fa-star ${i <= earnedStars ? 'text-amber-400 drop-shadow' : 'text-slate-200'}`;
-        starsBox.appendChild(starEl);
-      }
+      const starEl = document.createElement('i');
+      starEl.className = `fa-solid fa-star text-6xl ${completedAll ? 'text-amber-400 drop-shadow-md' : 'text-slate-200'}`;
+      starsBox.appendChild(starEl);
 
       document.getElementById('resultSurahBadge').textContent = `QS. ${state.activeSurah.name}`;
       document.getElementById('resultTitle').textContent = completedAll
         ? "Alhamdulillah, Selesai!"
         : "Kesempatan Hati Habis!";
       document.getElementById('resultDesc').textContent = completedAll
-        ? `Kamu berhasil menyusun kata demi kata pada QS. ${state.activeSurah.name}.`
+        ? `Kamu meraih ★ 1 Bintang pada QS. ${state.activeSurah.name}.`
         : "Jangan menyerah, yuk ulangi lagi agar hafalanmu makin kuat!";
 
       const completedAyahs = completedAll ? state.verses.length : state.ayahIndex;
@@ -1868,7 +2139,7 @@
     const MANIFEST_JSON_TEXT = JSON.stringify({
       name: "Hafidz Play — Susun Urutan Kata Ayat",
       short_name: "Hafidz Play",
-      description: "Aplikasi latihan hafalan Al-Qur'an Juz 30 dengan menyusun urutan kata demi kata.",
+      description: "Aplikasi latihan hafalan 114 Surah Al-Qur'an dengan menyusun urutan kata demi kata.",
       start_url: "./index.html",
       scope: "./",
       display: "standalone",
@@ -1881,49 +2152,44 @@
       ]
     }, null, 2);
 
-    const SW_JS_TEXT = `const CACHE_NAME = 'hafidz-play-v11';
-const CORE_ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  'https://cdn.tailwindcss.com',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
-  'https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Scheherazade+New:wght@500;700&display=swap'
-];
-
-self.addEventListener('install', (event) => {
-  self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
-  );
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) => Promise.all(
-      keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
-    )).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith(
-    fetch(event.request).then((res) => {
-      if (res && (res.status === 200 || res.type === 'opaque')) {
-        const clone = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(event.request, clone)).catch(() => {});
-      }
-      return res;
-    }).catch(() => caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      if (event.request.mode === 'navigate') return caches.match('./index.html');
-      return new Response('', { status: 503, statusText: 'Offline' });
-    }))
-  );
-});`;
+    const SW_JS_TEXT = [
+      "const CACHE_NAME = 'hafidz-play-v12';",
+      "const CORE_ASSETS = [",
+      "  './',",
+      "  './index.html',",
+      "  './manifest.json',",
+      "  './icon-192.png',",
+      "  './icon-512.png',",
+      "  'https://cdn.tailwindcss.com',",
+      "  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',",
+      "  'https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Scheherazade+New:wght@500;700&display=swap'",
+      "];",
+      "self.addEventListener('install', (event) => {",
+      "  self.skipWaiting();",
+      "  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {}));",
+      "});",
+      "self.addEventListener('activate', (event) => {",
+      "  event.waitUntil(",
+      "    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim())",
+      "  );",
+      "});",
+      "self.addEventListener('fetch', (event) => {",
+      "  if (event.request.method !== 'GET') return;",
+      "  event.respondWith(",
+      "    fetch(event.request).then((res) => {",
+      "      if (res && (res.status === 200 || res.type === 'opaque')) {",
+      "        const clone = res.clone();",
+      "        caches.open(CACHE_NAME).then((c) => c.put(event.request, clone)).catch(() => {});",
+      "      }",
+      "      return res;",
+      "    }).catch(() => caches.match(event.request).then((cached) => {",
+      "      if (cached) return cached;",
+      "      if (event.request.mode === 'navigate') return caches.match('./index.html');",
+      "      return new Response('', { status: 503, statusText: 'Offline' });",
+      "    }))",
+      "  );",
+      "});"
+    ].join('\n');
 
     function isRunningStandalone() {
       return (
@@ -2051,11 +2317,21 @@ self.addEventListener('fetch', (event) => {
     }
 
     function copyHelperText(text, btnEl, defaultHtml) {
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(text).then(() => {
+      const onCopied = () => {
         btnEl.innerHTML = `<i class="fa-solid fa-check text-emerald-600 mr-1"></i>Tersalin!`;
         setTimeout(() => { btnEl.innerHTML = defaultHtml; }, 1600);
-      }).catch(() => {});
+      };
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        onCopied();
+      } catch (e) {}
     }
 
     let deferredInstallPrompt = null;
@@ -2126,7 +2402,6 @@ self.addEventListener('fetch', (event) => {
           }
         }
       } else {
-        // Jika ada file GitHub yang belum lengkap, buka panel developer otomatis
         if (devDetails) devDetails.open = true;
         if (alreadyCard) alreadyCard.classList.add('hidden');
         if (badge) {
@@ -2175,12 +2450,10 @@ self.addEventListener('fetch', (event) => {
         }
       } catch (e) {}
 
-      // 1. Jika dibuka langsung dari aplikasi yang sudah diinstal (Standalone WebAPK), sembunyikan tombol Instal di HP!
       if (isRunningStandalone()) {
         try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
         hideInstallOptionFromCapsule();
       } else {
-        // Cek juga jika browser mendukung getInstalledRelatedApps atau flag instalasi sebelumnya
         try {
           if (localStorage.getItem(INSTALLED_FLAG_KEY) === '1') {
             hideInstallOptionFromCapsule();
@@ -2204,18 +2477,20 @@ self.addEventListener('fetch', (event) => {
       });
 
       loadSavedProgress();
-      loadOfflineJuz30Cache();
       renderSurahGrid();
-      syncAllJuz30Offline();
+      loadCachedSurahsFromIdb().then(() => {
+        // Otomatis menyiapkan seluruh 114 surah ke IndexedDB di latar belakang saat online
+        syncAll114SurahsOffline();
+      });
       initQrisImageHandler();
 
       window.addEventListener('online', () => {
         updateOfflineBadge();
-        syncAllJuz30Offline();
+        syncAll114SurahsOffline();
       });
       window.addEventListener('offline', updateOfflineBadge);
 
-      // Navigasi & Mode
+      // Navigasi, Mode, Pencarian, dan Filter Surah
       document.getElementById('brandHomeBtn').addEventListener('click', () => {
         stopActiveAudio();
         showView('homeView');
@@ -2227,6 +2502,10 @@ self.addEventListener('fetch', (event) => {
       document.getElementById('modeStepBtn').addEventListener('click', () => setPlayMode('step'));
       document.getElementById('modeFullBtn').addEventListener('click', () => setPlayMode('full'));
       document.getElementById('searchSurahInput').addEventListener('input', renderSurahGrid);
+      document.getElementById('filterSurahSelect').addEventListener('change', () => {
+        playSfx('pop');
+        renderSurahGrid();
+      });
 
       // Kapsul Dropdown Menu di Header
       const headerMenuWrap = document.getElementById('headerMenuWrap');
@@ -2294,15 +2573,7 @@ self.addEventListener('fetch', (event) => {
       document.getElementById('offlineReadyBadge').addEventListener('click', (e) => {
         e.stopPropagation();
         playSfx('pop');
-        syncAllJuz30Offline();
-        const pill = document.getElementById('offlineLabelPill');
-        if (pill) {
-          const cachedCount = Object.keys(surahCache).length;
-          pill.textContent = cachedCount >= 37
-            ? '37/37 Surah Tersimpan ✓'
-            : 'Menyinkronkan Surah...';
-          setTimeout(updateOfflineBadge, 1800);
-        }
+        syncAll114SurahsOffline();
       });
 
       // Audio Ayat & Gameplay
@@ -2343,7 +2614,10 @@ self.addEventListener('fetch', (event) => {
       });
       document.getElementById('confirmResetBtn').addEventListener('click', () => {
         savedStars = {};
-        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(LEGACY_STORAGE_KEY);
+        } catch (e) {}
         refreshHeaderStats();
         renderSurahGrid();
         resetModal.classList.add('hidden');
@@ -2369,7 +2643,6 @@ self.addEventListener('fetch', (event) => {
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
-        // Jika browser memunculkan prompt instalasi lagi (mis. user sempat uninstall), tampilkan kembali tombol instal
         try { localStorage.removeItem(INSTALLED_FLAG_KEY); } catch (err) {}
         showInstallOptionInCapsule();
         directInstallBtn.classList.remove('hidden');
@@ -2423,7 +2696,6 @@ self.addEventListener('fetch', (event) => {
         if (e.target === installModal) installModal.classList.add('hidden');
       });
 
-      // Tombol Unduh & Salin File Pendamping PWA (di dalam lipatan Developer)
       document.getElementById('dlManifestBtn').addEventListener('click', () => {
         downloadTextFile('manifest.json', MANIFEST_JSON_TEXT, 'application/json');
       });
