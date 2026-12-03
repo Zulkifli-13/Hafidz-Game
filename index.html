@@ -458,70 +458,80 @@
         </div>
       </div>
 
-      <!-- Filter & Search Surah (114 Surah + Dropdown Filter) -->
-      <div class="bg-white rounded-3xl p-4 border-2 border-emerald-100 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="flex flex-col sm:flex-row flex-1 gap-2.5">
-          <div class="relative flex-1">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-            <input id="searchSurahInput" type="text" placeholder="Cari dari 114 surah (contoh: Al-Fatihah, Yasin, Al-Mulk)..." class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-700 focus:outline-none focus:border-emerald-500" />
-          </div>
-          <div class="relative sm:w-60 shrink-0">
+      <!-- Search Full Width & Baris Filter + Progres + Sedang Dihafal -->
+      <div class="bg-white rounded-3xl p-3.5 sm:p-4 border-2 border-emerald-100 shadow-sm space-y-2.5">
+        <!-- Baris 1: Pencarian Full Width -->
+        <div class="relative w-full">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm"></i>
+          <input id="searchSurahInput" type="text" placeholder="Cari dari 114 surah (misal: Al-Fatihah, Yasin, Al-Mulk, 18)..." class="w-full h-10 sm:h-11 pl-10 pr-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 transition" />
+        </div>
+
+        <!-- Baris 2: Filter Surah, Progres Selesai, dan Progres Sedang Dihafal -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5">
+          <!-- 1. Filter Surah -->
+          <div class="relative w-full sm:flex-1 min-w-0">
             <i class="fa-solid fa-filter absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-600 text-xs pointer-events-none"></i>
-            <select id="filterSurahSelect" aria-label="Filter Surah" class="w-full appearance-none pl-9 pr-8 py-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm font-extrabold text-emerald-900 focus:outline-none focus:border-emerald-500 cursor-pointer">
+            <select id="filterSurahSelect" aria-label="Filter Surah" class="w-full h-10 appearance-none pl-9 pr-8 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm font-extrabold text-emerald-900 focus:outline-none focus:border-emerald-500 cursor-pointer truncate">
               <optgroup label="Status Hafalan & Kategori">
                 <option id="optAllSurah" value="all">Semua Surah (114)</option>
-                <option id="optInProgress" value="in_progress">Sedang Dihafal (Progres)</option>
-                <option id="optCompleted" value="completed">Sudah Selesai (★)</option>
-                <option id="optUncompleted" value="uncompleted">Belum Selesai</option>
+                <option id="optInProgress" value="in_progress">Sedang Dihafal (0)</option>
+                <option id="optCompleted" value="completed">Sudah Selesai ★ (0)</option>
+                <option id="optUncompleted" value="uncompleted">Belum Selesai (114)</option>
                 <option value="short">Surah Pendek (≤ 15 Ayat)</option>
                 <option value="makkiyah">Surah Makkiyah</option>
                 <option value="madaniyah">Surah Madaniyah</option>
               </optgroup>
-              <optgroup label="Filter Per Juz (1 - 30)">
-                <option value="juz-30">Juz 30 (Juz 'Amma)</option>
-                <option value="juz-29">Juz 29 (Tabarak)</option>
-                <option value="juz-28">Juz 28</option>
-                <option value="juz-27">Juz 27</option>
-                <option value="juz-26">Juz 26</option>
-                <option value="juz-25">Juz 25</option>
-                <option value="juz-24">Juz 24</option>
-                <option value="juz-23">Juz 23</option>
-                <option value="juz-22">Juz 22</option>
-                <option value="juz-21">Juz 21</option>
-                <option value="juz-20">Juz 20</option>
-                <option value="juz-19">Juz 19</option>
-                <option value="juz-18">Juz 18</option>
-                <option value="juz-17">Juz 17</option>
-                <option value="juz-16">Juz 16</option>
-                <option value="juz-15">Juz 15</option>
-                <option value="juz-14">Juz 14</option>
-                <option value="juz-13">Juz 13</option>
-                <option value="juz-12">Juz 12</option>
-                <option value="juz-11">Juz 11</option>
-                <option value="juz-10">Juz 10</option>
-                <option value="juz-9">Juz 9</option>
-                <option value="juz-8">Juz 8</option>
-                <option value="juz-7">Juz 7</option>
-                <option value="juz-6">Juz 6</option>
-                <option value="juz-5">Juz 5</option>
-                <option value="juz-4">Juz 4</option>
-                <option value="juz-3">Juz 3</option>
-                <option value="juz-2">Juz 2</option>
-                <option value="juz-1">Juz 1</option>
+              <optgroup label="Filter Per Juz (Lengkap Juz 1 – 30)">
+                <option value="juz-1">Juz 1 — Alif Lam Mim</option>
+                <option value="juz-2">Juz 2 — Sayaqul</option>
+                <option value="juz-3">Juz 3 — Tilkar Rusul</option>
+                <option value="juz-4">Juz 4 — Lan Tanalul Birra</option>
+                <option value="juz-5">Juz 5 — Wal Muhsanat</option>
+                <option value="juz-6">Juz 6 — La Yuhibbullah</option>
+                <option value="juz-7">Juz 7 — Wa Idza Sami'u</option>
+                <option value="juz-8">Juz 8 — Wa Lau Annana</option>
+                <option value="juz-9">Juz 9 — Qalal Mala'u</option>
+                <option value="juz-10">Juz 10 — Wa'lamu</option>
+                <option value="juz-11">Juz 11 — Ya'tadzirun</option>
+                <option value="juz-12">Juz 12 — Wa Ma Min Dabbah</option>
+                <option value="juz-13">Juz 13 — Wa Ma Ubarri'u</option>
+                <option value="juz-14">Juz 14 — Rubama</option>
+                <option value="juz-15">Juz 15 — Subhanalladzi</option>
+                <option value="juz-16">Juz 16 — Qala Alam</option>
+                <option value="juz-17">Juz 17 — Iqtaraba Linnas</option>
+                <option value="juz-18">Juz 18 — Qad Aflaha</option>
+                <option value="juz-19">Juz 19 — Wa Qalalladzina</option>
+                <option value="juz-20">Juz 20 — Amman Khalaqa</option>
+                <option value="juz-21">Juz 21 — Utlu Ma Uhiya</option>
+                <option value="juz-22">Juz 22 — Wa Man Yaqnut</option>
+                <option value="juz-23">Juz 23 — Wa Maliya</option>
+                <option value="juz-24">Juz 24 — Faman Azhlamu</option>
+                <option value="juz-25">Juz 25 — Ilaihi Yuraddu</option>
+                <option value="juz-26">Juz 26 — Ha Mim</option>
+                <option value="juz-27">Juz 27 — Qala Fama Khatbukum</option>
+                <option value="juz-28">Juz 28 — Qad Sami'allahu</option>
+                <option value="juz-29">Juz 29 — Tabarakalladzi (Tabarak)</option>
+                <option value="juz-30">Juz 30 — 'Amma (Juz 'Amma)</option>
               </optgroup>
             </select>
             <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-emerald-700 text-[11px] pointer-events-none"></i>
           </div>
-        </div>
 
-        <div class="flex flex-wrap items-center justify-between md:justify-end gap-2">
-          <button id="inProgressQuickBtn" type="button" class="hidden text-xs font-extrabold px-3 py-2.5 rounded-2xl border transition flex items-center gap-1.5 shrink-0 bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100" title="Tampilkan surah yang sedang dihafal">
-            <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-            <span id="inProgressQuickLabel">1 Sedang Dihafal</span>
-          </button>
-          <span id="completedSurahCounter" class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-3 py-2.5 rounded-2xl border border-emerald-200 shrink-0">
-            0 / 114 Surah Selesai
-          </span>
+          <!-- 2. Progres Surah & 3. Progres Sedang Dihafal -->
+          <div class="flex flex-nowrap items-center gap-2 w-full sm:w-auto shrink-0">
+            <span id="completedSurahCounter" class="h-10 flex-1 sm:flex-none px-3 sm:px-3.5 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-800 inline-flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-extrabold whitespace-nowrap truncate min-w-0">
+              <i class="fa-solid fa-star text-amber-400 text-xs shrink-0"></i>
+              <span class="truncate">0/114 Selesai • Mode 1</span>
+            </span>
+
+            <button id="inProgressQuickBtn" type="button" class="h-10 flex-1 sm:flex-none px-3 sm:px-3.5 rounded-2xl border border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100 transition inline-flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-extrabold whitespace-nowrap min-w-0" title="Tampilkan surah yang sedang dihafal">
+              <span class="relative flex h-2 w-2 shrink-0">
+                <span id="inProgressPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75 hidden"></span>
+                <span id="inProgressDot" class="relative inline-flex rounded-full h-2 w-2 bg-slate-300"></span>
+              </span>
+              <span id="inProgressQuickLabel" class="truncate">0 Sedang Dihafal</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1467,30 +1477,40 @@
         optUncompleted.textContent = `Belum Selesai (${114 - modeFullCompleted})`;
       }
 
-      // Tombol pintas "Sedang Dihafal" di bar atas daftar surah
-      const quickBtn = document.getElementById('inProgressQuickBtn');
-      const quickLabel = document.getElementById('inProgressQuickLabel');
-      const filterEl = document.getElementById('filterSurahSelect');
-      const isFilteringInProgress = filterEl && filterEl.value === 'in_progress';
-      if (quickBtn && quickLabel) {
-        if (modeInProgress > 0 || isFilteringInProgress) {
-          quickBtn.classList.remove('hidden');
-          quickLabel.textContent = isFilteringInProgress
-            ? `${modeInProgress} Sedang Dihafal ✕`
-            : `${modeInProgress} Sedang Dihafal`;
-          quickBtn.className = isFilteringInProgress
-            ? "text-xs font-extrabold px-3 py-2.5 rounded-2xl border-2 transition flex items-center gap-1.5 shrink-0 bg-amber-400 text-amber-950 border-amber-500 shadow-xs"
-            : "text-xs font-extrabold px-3 py-2.5 rounded-2xl border transition flex items-center gap-1.5 shrink-0 bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100";
-        } else {
-          quickBtn.classList.add('hidden');
-        }
-      }
-
+      // Update Progres Surah Selesai & Tombol Sedang Dihafal agar sejajar proporsional
       const { doneCount, totalTarget } = getTargetSurahStats(state.playMode);
       const modeLabel = state.playMode === 'step' ? 'Mode 1' : 'Mode 2';
       const counterEl = document.getElementById('completedSurahCounter');
       if (counterEl) {
-        counterEl.textContent = `${doneCount} / ${totalTarget} Surah Selesai (${modeLabel})`;
+        counterEl.innerHTML = `<i class="fa-solid fa-star text-amber-400 text-xs shrink-0"></i><span class="truncate">${doneCount}/${totalTarget} Selesai • ${modeLabel}</span>`;
+      }
+
+      const quickBtn = document.getElementById('inProgressQuickBtn');
+      const quickLabel = document.getElementById('inProgressQuickLabel');
+      const pingEl = document.getElementById('inProgressPing');
+      const dotEl = document.getElementById('inProgressDot');
+      const filterEl = document.getElementById('filterSurahSelect');
+      const isFilteringInProgress = filterEl && filterEl.value === 'in_progress';
+
+      if (quickBtn && quickLabel) {
+        quickLabel.textContent = isFilteringInProgress
+          ? `${modeInProgress} Sedang Dihafal ✕`
+          : `${modeInProgress} Sedang Dihafal`;
+
+        if (pingEl) pingEl.classList.toggle('hidden', modeInProgress === 0);
+        if (dotEl) {
+          dotEl.className = modeInProgress > 0
+            ? 'relative inline-flex rounded-full h-2 w-2 bg-amber-500'
+            : 'relative inline-flex rounded-full h-2 w-2 bg-slate-300';
+        }
+
+        if (isFilteringInProgress) {
+          quickBtn.className = "h-10 flex-1 sm:flex-none px-3 sm:px-3.5 rounded-2xl border-2 transition inline-flex items-center justify-center gap-1.5 bg-amber-400 text-amber-950 border-amber-500 shadow-2xs text-[11px] sm:text-xs font-extrabold whitespace-nowrap min-w-0";
+        } else if (modeInProgress > 0) {
+          quickBtn.className = "h-10 flex-1 sm:flex-none px-3 sm:px-3.5 rounded-2xl border transition inline-flex items-center justify-center gap-1.5 bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100 text-[11px] sm:text-xs font-extrabold whitespace-nowrap min-w-0";
+        } else {
+          quickBtn.className = "h-10 flex-1 sm:flex-none px-3 sm:px-3.5 rounded-2xl border transition inline-flex items-center justify-center gap-1.5 bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100 text-[11px] sm:text-xs font-extrabold whitespace-nowrap min-w-0";
+        }
       }
 
       updateGameTargetBadge();
@@ -2543,7 +2563,7 @@
     }, null, 2);
 
     const SW_JS_TEXT = [
-      "const CACHE_NAME = 'hafidz-play-v16';",
+      "const CACHE_NAME = 'hafidz-play-v18';",
       "const CORE_ASSETS = [",
       "  './',",
       "  './index.html',",
