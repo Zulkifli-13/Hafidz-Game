@@ -149,15 +149,111 @@
     .animate-pop {
       animation: popIn 0.22s ease-out forwards;
     }
+
+    /* Kapsul Dropdown Vertikal Bertingkat (Gaya Layered Pill) */
+    .capsule-tube {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: #065F46;
+      box-shadow: 0 3px 0 #047857, 0 6px 14px rgba(16, 185, 129, 0.25);
+      transition: height 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+    .capsule-tube[data-open="true"] {
+      height: 228px;
+      box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.96),
+        0 14px 30px -4px rgba(5, 150, 105, 0.45),
+        0 4px 12px rgba(6, 78, 59, 0.25);
+    }
+
+    .capsule-head {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      position: relative;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      transition: background 0.22s ease, box-shadow 0.22s ease;
+    }
+    .capsule-tube[data-open="true"] .capsule-head {
+      background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+      box-shadow: 0 6px 11px rgba(4, 78, 59, 0.30);
+    }
+    .capsule-head i {
+      transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .capsule-tube[data-open="true"] .capsule-head i {
+      transform: rotate(90deg);
+    }
+
+    .capsule-step {
+      width: 44px;
+      height: 68px;
+      margin-top: -22px;
+      padding-top: 22px;
+      border-radius: 0 0 9999px 9999px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      transition: filter 0.15s ease;
+    }
+    .capsule-step:hover {
+      filter: brightness(1.1);
+    }
+    .capsule-step:active {
+      filter: brightness(0.95);
+    }
+    .capsule-step-1 {
+      z-index: 40;
+      background: #10B981;
+      box-shadow: 0 6px 11px rgba(4, 78, 59, 0.28);
+    }
+    .capsule-step-2 {
+      z-index: 30;
+      background: #059669;
+      box-shadow: 0 6px 11px rgba(4, 78, 59, 0.28);
+    }
+    .capsule-step-3 {
+      z-index: 20;
+      background: #047857;
+      box-shadow: 0 6px 11px rgba(4, 78, 59, 0.30);
+    }
+    .capsule-step-4 {
+      z-index: 10;
+      background: #065F46;
+    }
+
+    .capsule-label-pill {
+      opacity: 0;
+      transform: translateX(10px) scale(0.94);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .capsule-open .capsule-label-pill {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-2 border-emerald-100 px-3 sm:px-4 py-3">
-    <div class="max-w-5xl mx-auto flex items-center justify-between gap-1.5 sm:gap-2">
-      <button id="brandHomeBtn" type="button" class="flex items-center gap-2 text-left focus:outline-none group shrink-0">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white border-2 border-emerald-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition p-1.5">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-emerald-100 px-3 sm:px-4 py-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2 text-left focus:outline-none group min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white border-2 border-emerald-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition p-1.5 shrink-0">
           <svg viewBox="0 0 120 90" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Hafidz Play">
             <path d="M12 55 Q38 56 60 71 M108 55 Q82 56 60 71" stroke="#065F46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M18 23 L14 23 L4 62 Q34 64 54 77 Q60 83 66 77 Q86 64 116 62 L106 23 L102 23" stroke="#065F46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -165,33 +261,70 @@
             <path d="M60 65 L60 27 Q76 15 95 14 L105 48 Q82 50 60 65 Z" fill="#FFFFFF" stroke="#EAB308" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <span class="font-black text-sm sm:text-lg tracking-tight text-emerald-950">HAFIDZ PLAY</span>
+        <span class="font-black text-sm sm:text-lg tracking-tight text-emerald-950 truncate">HAFIDZ PLAY</span>
       </button>
 
-      <div class="flex items-center gap-1 sm:gap-2">
-        <button id="supportHeaderBtn" type="button" title="Support Developer" class="px-2.5 sm:px-3 py-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 text-sky-700 text-xs font-extrabold flex items-center gap-1.5 transition">
-          <i class="fa-solid fa-gift text-sky-500"></i>
-          <span class="hidden md:inline">Support</span>
+      <!-- Hanya 3 elemen di kanan header: Support, Bintang, dan Tombol Kapsul Menu -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="supportHeaderBtn" type="button" title="Support Developer" class="h-11 px-3.5 rounded-full bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 text-sky-700 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+          <i class="fa-solid fa-gift text-sky-500 text-sm"></i>
+          <span class="hidden sm:inline">Support</span>
         </button>
-        <button id="installAppBtn" type="button" title="Instal di HP" class="px-2.5 sm:px-3 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
-          <i class="fa-solid fa-mobile-screen-button"></i>
-          <span class="hidden sm:inline">Instal di HP</span>
-        </button>
-        <div class="flex items-center gap-1.5 bg-amber-50 border-2 border-amber-200 px-2.5 sm:px-3 py-1.5 rounded-2xl" title="Total Bintang">
+
+        <div class="h-11 flex items-center gap-1.5 bg-amber-50 border-2 border-amber-200 px-3.5 rounded-full" title="Total Bintang">
           <i class="fa-solid fa-star text-amber-400 text-sm"></i>
           <span id="headerStars" class="font-black text-amber-800 text-sm">0</span>
         </div>
-        <span id="offlineReadyBadge" title="Menyiapkan Offline..." class="px-2.5 sm:px-3 py-2 rounded-2xl bg-teal-50 border-2 border-teal-200 text-teal-700 text-xs font-extrabold flex items-center gap-1.5">
-          <i class="fa-solid fa-cloud-arrow-down"></i>
-          <span class="hidden lg:inline">Menyiapkan Offline...</span>
-        </span>
-        <button id="openResetBtn" type="button" title="Reset Progres" class="px-2.5 sm:px-3 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 text-rose-600 text-xs font-extrabold flex items-center gap-1.5 transition">
-          <i class="fa-solid fa-rotate-left"></i>
-          <span class="hidden md:inline">Reset</span>
-        </button>
-        <button id="soundBtn" type="button" title="Efek Suara" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-700 flex items-center justify-center hover:bg-emerald-100 transition">
-          <i id="soundIcon" class="fa-solid fa-volume-high"></i>
-        </button>
+
+        <!-- Kapsul Dropdown Menu (Menghimpun Instal HP, Suara, Offline, Reset) -->
+        <div id="headerMenuWrap" class="relative w-11 h-11 shrink-0">
+          <!-- Label Mengambang di Sebelah Kiri Kapsul Saat Terbuka -->
+          <div id="capsuleLabels" class="absolute top-[44px] right-[54px] flex flex-col pointer-events-none select-none">
+            <div class="h-[46px] flex items-center justify-end">
+              <button type="button" data-capsule-proxy="installAppBtn" style="transition-delay: 25ms" class="capsule-label-pill whitespace-nowrap px-3 py-1 rounded-full bg-white/95 backdrop-blur border border-emerald-200 shadow-md text-[11px] font-extrabold text-emerald-900 hover:bg-emerald-50">
+                Instal di HP
+              </button>
+            </div>
+            <div class="h-[46px] flex items-center justify-end">
+              <button type="button" id="soundLabelPill" data-capsule-proxy="soundBtn" style="transition-delay: 60ms" class="capsule-label-pill whitespace-nowrap px-3 py-1 rounded-full bg-white/95 backdrop-blur border border-emerald-200 shadow-md text-[11px] font-extrabold text-emerald-900 hover:bg-emerald-50">
+                Suara: Aktif
+              </button>
+            </div>
+            <div class="h-[46px] flex items-center justify-end">
+              <button type="button" id="offlineLabelPill" data-capsule-proxy="offlineReadyBadge" style="transition-delay: 95ms" class="capsule-label-pill whitespace-nowrap px-3 py-1 rounded-full bg-white/95 backdrop-blur border border-emerald-200 shadow-md text-[11px] font-extrabold text-emerald-800 hover:bg-emerald-50">
+                Menyiapkan Offline...
+              </button>
+            </div>
+            <div class="h-[46px] flex items-center justify-end">
+              <button type="button" data-capsule-proxy="openResetBtn" style="transition-delay: 130ms" class="capsule-label-pill whitespace-nowrap px-3 py-1 rounded-full bg-white/95 backdrop-blur border border-rose-200 shadow-md text-[11px] font-extrabold text-rose-600 hover:bg-rose-50">
+                Reset Progres
+              </button>
+            </div>
+          </div>
+
+          <!-- Tabung Kapsul Bertingkat (Gaya Referensi Gambar 2) -->
+          <div id="capsuleTube" class="capsule-tube" data-open="false">
+            <button id="capsuleToggleBtn" type="button" aria-label="Menu Pengaturan" aria-expanded="false" class="capsule-head focus:outline-none">
+              <i id="capsuleToggleIcon" class="fa-solid fa-sliders text-base"></i>
+            </button>
+
+            <button id="installAppBtn" type="button" title="Instal di HP" class="capsule-step capsule-step-1 focus:outline-none">
+              <i class="fa-solid fa-mobile-screen-button text-base"></i>
+            </button>
+
+            <button id="soundBtn" type="button" title="Efek Suara" class="capsule-step capsule-step-2 focus:outline-none">
+              <i id="soundIcon" class="fa-solid fa-volume-high text-base"></i>
+            </button>
+
+            <button id="offlineReadyBadge" type="button" title="Status Offline" class="capsule-step capsule-step-3 focus:outline-none">
+              <i id="offlineIcon" class="fa-solid fa-cloud-arrow-down text-base"></i>
+            </button>
+
+            <button id="openResetBtn" type="button" title="Reset Progres" class="capsule-step capsule-step-4 focus:outline-none">
+              <i class="fa-solid fa-rotate-left text-base"></i>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -1025,22 +1158,33 @@
     // ==================== SINKRONISASI OFFLINE PENUH 37 SURAH ====================
     function updateOfflineBadge() {
       const badge = document.getElementById('offlineReadyBadge');
+      const iconEl = document.getElementById('offlineIcon');
+      const labelPill = document.getElementById('offlineLabelPill');
       if (!badge) return;
+
       const cachedCount = Object.keys(surahCache).length;
       const isOnline = navigator.onLine !== false;
 
       if (cachedCount >= 37) {
-        const label = isOnline ? 'Siap Offline' : 'Mode Offline';
-        badge.title = isOnline ? 'Siap Offline (37 Surah)' : 'Mode Offline Aktif';
-        badge.className = "px-2.5 sm:px-3 py-2 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-700 text-xs font-extrabold flex items-center gap-1.5";
-        badge.innerHTML = isOnline
-          ? `<i class="fa-solid fa-circle-check text-emerald-600"></i><span class="hidden lg:inline">${label}</span>`
-          : `<i class="fa-solid fa-wifi-slash text-amber-600"></i><span class="hidden lg:inline">${label}</span>`;
+        const label = isOnline ? 'Siap Offline (37 Surah)' : 'Mode Offline Aktif';
+        badge.title = label;
+        if (iconEl) {
+          iconEl.className = isOnline
+            ? 'fa-solid fa-circle-check text-base text-white'
+            : 'fa-solid fa-wifi-slash text-base text-amber-200';
+        }
+        if (labelPill) {
+          labelPill.textContent = isOnline ? 'Siap Offline ✓' : 'Mode Offline';
+        }
       } else if (!isOnline) {
         const count = Math.max(cachedCount, Object.keys(OFFLINE_SURAH_DATA).length);
         badge.title = `Offline (${count} Surah)`;
-        badge.className = "px-2.5 sm:px-3 py-2 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-800 text-xs font-extrabold flex items-center gap-1.5";
-        badge.innerHTML = `<i class="fa-solid fa-wifi-slash"></i><span class="hidden lg:inline">Offline (${count})</span>`;
+        if (iconEl) iconEl.className = 'fa-solid fa-wifi-slash text-base text-amber-200';
+        if (labelPill) labelPill.textContent = `Offline (${count} Surah)`;
+      } else {
+        badge.title = 'Menyiapkan Offline...';
+        if (iconEl) iconEl.className = 'fa-solid fa-cloud-arrow-down text-base text-white';
+        if (labelPill) labelPill.textContent = 'Menyiapkan Offline...';
       }
     }
 
@@ -1725,7 +1869,7 @@
       ]
     }, null, 2);
 
-    const SW_JS_TEXT = `const CACHE_NAME = 'hafidz-play-v9';
+    const SW_JS_TEXT = `const CACHE_NAME = 'hafidz-play-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -1995,13 +2139,81 @@ self.addEventListener('fetch', (event) => {
       document.getElementById('modeFullBtn').addEventListener('click', () => setPlayMode('full'));
       document.getElementById('searchSurahInput').addEventListener('input', renderSurahGrid);
 
+      // Kapsul Dropdown Menu di Header
+      const headerMenuWrap = document.getElementById('headerMenuWrap');
+      const capsuleTube = document.getElementById('capsuleTube');
+      const capsuleToggleBtn = document.getElementById('capsuleToggleBtn');
+      const capsuleToggleIcon = document.getElementById('capsuleToggleIcon');
+      const soundLabelPill = document.getElementById('soundLabelPill');
+
+      function setCapsuleMenuOpen(isOpen) {
+        if (!capsuleTube || !headerMenuWrap) return;
+        capsuleTube.setAttribute('data-open', isOpen ? 'true' : 'false');
+        capsuleToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        headerMenuWrap.classList.toggle('capsule-open', isOpen);
+        if (capsuleToggleIcon) {
+          capsuleToggleIcon.className = isOpen
+            ? 'fa-solid fa-xmark text-lg'
+            : 'fa-solid fa-sliders text-base';
+        }
+      }
+
+      capsuleToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const currentlyOpen = capsuleTube.getAttribute('data-open') === 'true';
+        playSfx('pop');
+        setCapsuleMenuOpen(!currentlyOpen);
+      });
+
+      document.querySelectorAll('[data-capsule-proxy]').forEach((proxyBtn) => {
+        proxyBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const targetId = proxyBtn.getAttribute('data-capsule-proxy');
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) targetEl.click();
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (capsuleTube && capsuleTube.getAttribute('data-open') === 'true') {
+          if (!headerMenuWrap.contains(e.target)) {
+            setCapsuleMenuOpen(false);
+          }
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && capsuleTube && capsuleTube.getAttribute('data-open') === 'true') {
+          setCapsuleMenuOpen(false);
+        }
+      });
+
       // Suara Efek
-      document.getElementById('soundBtn').addEventListener('click', () => {
+      document.getElementById('soundBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
         state.sound = !state.sound;
         document.getElementById('soundIcon').className = state.sound
-          ? "fa-solid fa-volume-high"
-          : "fa-solid fa-volume-xmark text-slate-400";
+          ? "fa-solid fa-volume-high text-base"
+          : "fa-solid fa-volume-xmark text-base opacity-60";
+        if (soundLabelPill) {
+          soundLabelPill.textContent = state.sound ? 'Suara: Aktif' : 'Suara: Mati';
+        }
         if (state.sound) playSfx('pop');
+      });
+
+      // Klik Indikator Offline di Dalam Kapsul
+      document.getElementById('offlineReadyBadge').addEventListener('click', (e) => {
+        e.stopPropagation();
+        playSfx('pop');
+        syncAllJuz30Offline();
+        const pill = document.getElementById('offlineLabelPill');
+        if (pill) {
+          const cachedCount = Object.keys(surahCache).length;
+          pill.textContent = cachedCount >= 37
+            ? '37/37 Surah Tersimpan ✓'
+            : 'Menyinkronkan Surah...';
+          setTimeout(updateOfflineBadge, 1800);
+        }
       });
 
       // Audio Ayat & Gameplay
@@ -2034,6 +2246,7 @@ self.addEventListener('fetch', (event) => {
       // Modal Reset
       const resetModal = document.getElementById('resetModal');
       document.getElementById('openResetBtn').addEventListener('click', () => {
+        setCapsuleMenuOpen(false);
         resetModal.classList.remove('hidden');
       });
       document.getElementById('cancelResetBtn').addEventListener('click', () => {
@@ -2076,6 +2289,7 @@ self.addEventListener('fetch', (event) => {
       });
 
       document.getElementById('installAppBtn').addEventListener('click', async () => {
+        setCapsuleMenuOpen(false);
         if (deferredInstallPrompt) {
           deferredInstallPrompt.prompt();
           const choice = await deferredInstallPrompt.userChoice;
