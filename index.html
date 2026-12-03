@@ -149,36 +149,42 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-2 border-emerald-100 px-4 py-3">
-    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
-      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none group">
-        <div class="w-11 h-11 rounded-2xl bg-white border-2 border-emerald-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition p-1.5">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b-2 border-emerald-100 px-3 sm:px-4 py-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-1.5 sm:gap-2">
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2 text-left focus:outline-none group shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white border-2 border-emerald-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition p-1.5">
           <svg viewBox="0 0 120 90" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Hafidz Play">
-            <!-- Lembar Tengah & Sampul Luar Hijau Tua -->
             <path d="M12 55 Q38 56 60 71 M108 55 Q82 56 60 71" stroke="#065F46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M18 23 L14 23 L4 62 Q34 64 54 77 Q60 83 66 77 Q86 64 116 62 L106 23 L102 23" stroke="#065F46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Lembar Dalam Kitab Emas -->
             <path d="M60 65 L60 27 Q44 15 25 14 L15 48 Q38 50 60 65 Z" fill="#FFFFFF" stroke="#EAB308" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M60 65 L60 27 Q76 15 95 14 L105 48 Q82 50 60 65 Z" fill="#FFFFFF" stroke="#EAB308" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <span class="font-black text-base sm:text-lg tracking-tight text-emerald-950">HAFIDZ PLAY</span>
+        <span class="font-black text-sm sm:text-lg tracking-tight text-emerald-950">HAFIDZ PLAY</span>
       </button>
 
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="supportHeaderBtn" type="button" title="Support Developer" class="px-3 py-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 text-sky-700 text-xs font-extrabold flex items-center gap-1.5 transition">
+      <div class="flex items-center gap-1 sm:gap-2">
+        <button id="supportHeaderBtn" type="button" title="Support Developer" class="px-2.5 sm:px-3 py-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 text-sky-700 text-xs font-extrabold flex items-center gap-1.5 transition">
           <i class="fa-solid fa-gift text-sky-500"></i>
           <span class="hidden md:inline">Support</span>
         </button>
-        <button id="installAppBtn" type="button" title="Instal di HP" class="px-3 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
+        <button id="installAppBtn" type="button" title="Instal di HP" class="px-2.5 sm:px-3 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
           <i class="fa-solid fa-mobile-screen-button"></i>
           <span class="hidden sm:inline">Instal di HP</span>
         </button>
-        <div class="flex items-center gap-1.5 bg-amber-50 border-2 border-amber-200 px-3 py-1 rounded-2xl">
+        <div class="flex items-center gap-1.5 bg-amber-50 border-2 border-amber-200 px-2.5 sm:px-3 py-1.5 rounded-2xl" title="Total Bintang">
           <i class="fa-solid fa-star text-amber-400 text-sm"></i>
           <span id="headerStars" class="font-black text-amber-800 text-sm">0</span>
         </div>
-        <button id="soundBtn" type="button" title="Efek Suara" class="w-10 h-10 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-700 flex items-center justify-center hover:bg-emerald-100 transition">
+        <span id="offlineReadyBadge" title="Menyiapkan Offline..." class="px-2.5 sm:px-3 py-2 rounded-2xl bg-teal-50 border-2 border-teal-200 text-teal-700 text-xs font-extrabold flex items-center gap-1.5">
+          <i class="fa-solid fa-cloud-arrow-down"></i>
+          <span class="hidden lg:inline">Menyiapkan Offline...</span>
+        </span>
+        <button id="openResetBtn" type="button" title="Reset Progres" class="px-2.5 sm:px-3 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 text-rose-600 text-xs font-extrabold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span class="hidden md:inline">Reset</span>
+        </button>
+        <button id="soundBtn" type="button" title="Efek Suara" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-700 flex items-center justify-center hover:bg-emerald-100 transition">
           <i id="soundIcon" class="fa-solid fa-volume-high"></i>
         </button>
       </div>
@@ -219,15 +225,9 @@
           <input id="searchSurahInput" type="text" placeholder="Cari surah di Juz 30 (contoh: An-Naba, Al-Mulk, Al-Ikhlas)..." class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-700 focus:outline-none focus:border-emerald-500" />
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <span id="offlineReadyBadge" class="text-xs font-extrabold text-teal-700 bg-teal-50 px-3 py-2 rounded-xl border border-teal-200 flex items-center gap-1.5">
-            <i class="fa-solid fa-cloud-arrow-down"></i> Menyiapkan Offline...
-          </span>
-          <span id="completedSurahCounter" class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200">
+          <span id="completedSurahCounter" class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-3 py-2.5 rounded-2xl border border-emerald-200 shrink-0">
             0 / 37 Surah Selesai
           </span>
-          <button id="openResetBtn" type="button" class="text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-3 py-2 rounded-xl transition">
-            <i class="fa-solid fa-rotate-left"></i> Reset
-          </button>
         </div>
       </div>
 
@@ -279,7 +279,7 @@
         <div id="ayahProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-300" style="width: 10%"></div>
       </div>
 
-      <!-- Mushaf Display Area (Completed Ayahs + Active Ayah Slots) -->
+      <!-- Mushaf Display Area -->
       <div id="mushafBoard" class="bg-white rounded-3xl border-2 border-emerald-200 shadow-md overflow-hidden">
         <!-- Ornamental Surah Header -->
         <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-3 text-white flex items-center justify-between">
@@ -292,17 +292,17 @@
           </button>
         </div>
 
-        <!-- Basmalah (shown for all surahs in Juz 30) -->
+        <!-- Basmalah -->
         <div id="basmalahBanner" class="bg-emerald-50/70 border-b border-emerald-100 py-2 text-center font-arabic text-xl text-emerald-900">
           بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
         </div>
 
-        <!-- Previously Completed Verses in Current Session (Scrollable compact preview) -->
+        <!-- Previously Completed Verses in Mode 2 -->
         <div id="completedVersesBox" class="hidden max-h-36 overflow-y-auto px-5 py-3 bg-slate-50/70 border-b border-slate-100 text-right font-arabic text-xl text-slate-600 leading-loose" dir="rtl">
         </div>
 
-        <!-- Current Active Ayah Construction Zone -->
-        <div class="p-5 sm:p-6 space-y-4">
+        <!-- Active Ayah / Full Mushaf Page Construction Zone -->
+        <div class="p-4 sm:p-6 space-y-4">
           <div class="flex items-center justify-between text-xs font-bold text-slate-500">
             <span id="wordStepCounter" class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-200">
               Kata ke-1 dari 4
@@ -323,7 +323,7 @@
       </div>
 
       <!-- Word Selection Bank -->
-      <div id="wordBankCard" class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-amber-200 shadow-md space-y-3">
+      <div id="wordBankCard" class="sticky bottom-3 z-20 bg-white/95 backdrop-blur rounded-3xl p-4 sm:p-5 border-2 border-amber-200 shadow-lg space-y-3">
         <div class="flex items-center justify-between">
           <span id="bankInstruction" class="text-xs sm:text-sm font-black text-slate-700 flex items-center gap-1.5">
             <i class="fa-solid fa-hand-pointer text-amber-500"></i> Pilih urutan kata berikutnya:
@@ -334,11 +334,11 @@
         </div>
 
         <!-- Word Buttons Container -->
-        <div id="wordChoicesContainer" dir="rtl" class="flex flex-wrap items-center justify-center gap-2.5 py-2">
+        <div id="wordChoicesContainer" dir="rtl" class="flex flex-wrap items-center justify-center gap-2.5 py-1.5">
           <!-- Word tiles populated dynamically -->
         </div>
 
-        <!-- Full-Ayah Check Button (only visible in Mode 2: Susun Bebas Se-Ayat) -->
+        <!-- Full-Ayah Check Button (Mode 2) -->
         <div id="fullModeActions" class="hidden pt-2 flex justify-end">
           <button id="checkFullAyahBtn" type="button" class="w-full sm:w-auto btn-3d-green text-white font-black text-sm px-6 py-3 rounded-2xl disabled:opacity-40">
             <i class="fa-solid fa-check-double mr-1"></i> Periksa Urutan Ayat
@@ -346,7 +346,7 @@
         </div>
       </div>
 
-      <!-- Toast / Next Ayah Banner -->
+      <!-- Toast / Next Ayah Banner (Mode 2) -->
       <div id="ayahCompleteBanner" class="hidden rounded-3xl p-4 sm:p-5 bg-emerald-50 border-2 border-emerald-400 shadow-md space-y-3.5 animate-pop">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-lg shrink-0">
@@ -358,7 +358,6 @@
           </div>
         </div>
 
-        <!-- Tampilan Bacaan Ayat Utuh -->
         <div id="ayahCompleteArabicText" dir="rtl" class="bg-white/90 rounded-2xl px-4 py-3 border border-emerald-200 font-arabic text-2xl sm:text-3xl text-emerald-950 text-center leading-relaxed">
         </div>
 
@@ -466,7 +465,7 @@
         </div>
       </div>
 
-      <!-- Tombol Instal Langsung (Muncul bila syarat Chrome sudah terpenuhi) -->
+      <!-- Tombol Instal Langsung -->
       <button id="directInstallModalBtn" type="button" class="hidden w-full btn-3d-green text-white py-3 rounded-2xl text-sm font-black flex items-center justify-center gap-2">
         <i class="fa-solid fa-download"></i> Instal Aplikasi Sekarang
       </button>
@@ -495,12 +494,10 @@
       <!-- Panel Unduh & Salin File PWA untuk GitHub Pages -->
       <div id="pwaGithubHelper" class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 space-y-3">
         <div class="text-xs font-bold text-amber-950 leading-relaxed space-y-1">
-          <div><strong class="text-rose-600">Kenapa muncul "Belum Ada"?</strong> Karena ke-4 file pendamping ini baru terunduh ke HP kamu dan <strong>belum di-upload ke dalam repositori GitHub</strong> (sejajar dengan <code>index.html</code>).</div>
-          <div class="text-[11px] text-amber-800">Ikuti 2 langkah cepat di bawah ini dari HP:</div>
+          <div>Pastikan ke-4 file pendamping ini berada di repositori GitHub sejajar dengan <code>index.html</code>:</div>
         </div>
 
         <div class="space-y-1.5">
-          <div class="text-[11px] font-black text-slate-700">Langkah 1 — Unduh ke-4 file ini ke HP:</div>
           <div class="grid grid-cols-2 gap-2">
             <button id="dlManifestBtn" type="button" class="btn-3d-white py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 flex items-center justify-center gap-1.5">
               <i class="fa-solid fa-download text-emerald-600"></i> 1. manifest.json
@@ -526,18 +523,16 @@
         </div>
 
         <div id="githubUploadBox" class="hidden pt-1 border-t border-amber-200/80 space-y-1.5">
-          <div class="text-[11px] font-black text-slate-700">Langkah 2 — Upload ke-4 file tadi ke GitHub kamu:</div>
           <a id="githubUploadLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full btn-3d-green text-white py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-2">
             <i class="fa-brands fa-github text-sm"></i> Buka Halaman Upload GitHub Saya
           </a>
-          <div class="text-[10px] font-semibold text-amber-900 text-center">Pilih ke-4 file dari folder Download HP lalu tekan <strong>Commit changes</strong>.</div>
         </div>
       </div>
 
       <div class="space-y-2 text-xs font-semibold text-slate-600 bg-slate-50 rounded-2xl p-3 border border-slate-200">
         <div class="flex items-start gap-2">
           <i class="fa-brands fa-android text-emerald-600 text-sm mt-0.5"></i>
-          <span><strong class="text-slate-800">Android (Chrome):</strong> Bila ke-4 status di atas sudah <strong class="text-emerald-700">OK</strong>, tunggu 1 menit lalu muat ulang halaman dan pilih menu <strong class="text-slate-800">⋮ &rarr; Instal aplikasi</strong>.</span>
+          <span><strong class="text-slate-800">Android (Chrome):</strong> Bila ke-4 status di atas sudah <strong class="text-emerald-700">OK</strong>, pilih menu <strong class="text-slate-800">⋮ &rarr; Instal aplikasi</strong>.</span>
         </div>
         <div class="flex items-start gap-2 pt-1.5 border-t border-slate-200">
           <i class="fa-brands fa-apple text-slate-800 text-sm mt-0.5"></i>
@@ -554,12 +549,10 @@
   <!-- MODAL SUPPORT DEVELOPER (BINGKAI POP-UP & UCAPAN) -->
   <div id="supportModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="relative bg-white rounded-3xl shadow-2xl border-2 border-emerald-200 max-w-sm w-full overflow-hidden animate-pop my-auto">
-      <!-- Tombol Tutup Pojok Kanan Atas -->
       <button id="closeSupportTopBtn" type="button" aria-label="Tutup" class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-white/20 hover:bg-white/35 text-white backdrop-blur-xs flex items-center justify-center text-sm transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
-      <!-- Header Bingkai Pop-up -->
       <div class="bg-gradient-to-br from-emerald-600 via-emerald-500 to-teal-600 px-6 pt-6 pb-8 text-center text-white relative">
         <div class="w-12 h-12 mx-auto mb-2.5 rounded-2xl bg-white/20 border border-white/30 backdrop-blur-xs flex items-center justify-center shadow-sm">
           <i class="fa-solid fa-hand-holding-heart text-amber-300 text-xl"></i>
@@ -570,9 +563,7 @@
         </p>
       </div>
 
-      <!-- Isi Kartu: Bingkai QRIS & Ucapan -->
       <div class="px-5 pb-5 -mt-4 relative z-10 space-y-4">
-        <!-- Bingkai Dekoratif Khusus Kode QRIS -->
         <div class="bg-gradient-to-b from-amber-50 to-white rounded-3xl p-4 border-2 border-amber-200 shadow-md">
           <div class="flex items-center justify-center gap-1.5 mb-2.5">
             <span class="px-3 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-black tracking-wide uppercase">
@@ -580,7 +571,6 @@
             </span>
           </div>
 
-          <!-- Sudut Siku Bingkai Scanner + Kotak QR Bersih -->
           <div class="relative mx-auto w-52 h-52 sm:w-56 sm:h-56 p-3 bg-white rounded-2xl border-2 border-emerald-100 shadow-inner flex items-center justify-center">
             <span class="pointer-events-none absolute top-1.5 left-1.5 w-4 h-4 border-t-4 border-l-4 border-emerald-500 rounded-tl-md"></span>
             <span class="pointer-events-none absolute top-1.5 right-1.5 w-4 h-4 border-t-4 border-r-4 border-emerald-500 rounded-tr-md"></span>
@@ -610,7 +600,6 @@
           </p>
         </div>
 
-        <!-- Kotak Ucapan Terima Kasih & Doa -->
         <div class="bg-emerald-50/80 border border-emerald-100 rounded-2xl px-4 py-3 text-center space-y-1">
           <p class="text-xs font-bold text-emerald-950 leading-relaxed">
             Terima kasih atas dukungan terbaikmu agar <span class="text-emerald-700 font-black">Hafidz Play</span> terus berkembang dan bermanfaat bagi para penghafal Al-Qur'an.
@@ -620,7 +609,6 @@
           </p>
         </div>
 
-        <!-- Tombol Tutup Bawah -->
         <button id="closeSupportModalBtn" type="button" class="w-full btn-3d-green text-white font-black py-2.5 rounded-2xl text-xs sm:text-sm">
           Terima Kasih <i class="fa-solid fa-heart ml-1 text-rose-200"></i>
         </button>
@@ -678,50 +666,77 @@
       { no: 114, name: "An-Nas", ar: "الناس", ayahs: 6 }
     ];
 
-    // Data cadangan lokal (Public Domain Rasm Utsmani) apabila pengguna terputus dari internet
+    // Data cadangan lokal apabila perangkat belum sempat sinkronisasi internet sama sekali
     const OFFLINE_SURAH_DATA = {
+      95: [
+        { no: 1, global: 6099, ar: "وَٱلتِّينِ وَٱلزَّيْتُونِ", id: "Demi (buah) Tin dan (buah) Zaitun," },
+        { no: 2, global: 6100, ar: "وَطُورِ سِينِينَ", id: "dan demi bukit Sinai," },
+        { no: 3, global: 6101, ar: "وَهَٰذَا ٱلْبَلَدِ ٱلْأَمِينِ", id: "dan demi kota (Mekah) ini yang aman," },
+        { no: 4, global: 6102, ar: "لَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ", id: "sesungguhnya Kami telah menciptakan manusia dalam bentuk yang sebaik-baiknya." },
+        { no: 5, global: 6103, ar: "ثُمَّ رَدَدْنَٰهُ أَسْفَلَ سَٰفِلِينَ", id: "Kemudian Kami kembalikan dia ke tempat yang serendah-rendahnya," },
+        { no: 6, global: 6104, ar: "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ", id: "kecuali orang-orang yang beriman dan mengerjakan amal saleh; maka bagi mereka pahala yang tiada putus-putusnya." },
+        { no: 7, global: 6105, ar: "فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ", id: "Maka apakah yang menyebabkan kamu mendustakan (hari) pembalasan sesudah (adanya keterangan-keterangan) itu?" },
+        { no: 8, global: 6106, ar: "أَلَيْسَ ٱللَّهُ بِأَحْكَمِ ٱلْحَٰكِمِينَ", id: "Bukankah Allah Hakim yang seadil-adilnya?" }
+      ],
       103: [
-        { no: 1, global: 6177, ar: "وَٱلْعَصْرِ" },
-        { no: 2, global: 6178, ar: "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ" },
-        { no: 3, global: 6179, ar: "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ" }
+        { no: 1, global: 6177, ar: "وَٱلْعَصْرِ", id: "Demi masa." },
+        { no: 2, global: 6178, ar: "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ", id: "Sesungguhnya manusia itu benar-benar dalam kerugian," },
+        { no: 3, global: 6179, ar: "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ", id: "kecuali orang-orang yang beriman dan mengerjakan amal saleh dan nasehat menasehati supaya mentaati kebenaran dan nasehat menasehati supaya menetapi kesabaran." }
       ],
       108: [
-        { no: 1, global: 6205, ar: "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ" },
-        { no: 2, global: 6206, ar: "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ" },
-        { no: 3, global: 6207, ar: "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ" }
+        { no: 1, global: 6205, ar: "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ", id: "Sesungguhnya Kami telah memberikan kepadamu nikmat yang banyak." },
+        { no: 2, global: 6206, ar: "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ", id: "Maka dirikanlah shalat karena Tuhanmu; dan berkorbanlah." },
+        { no: 3, global: 6207, ar: "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ", id: "Sesungguhnya orang-orang yang membenci kamu dialah yang terputus." }
       ],
       110: [
-        { no: 1, global: 6214, ar: "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ" },
-        { no: 2, global: 6215, ar: "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا" },
-        { no: 3, global: 6216, ar: "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ إِنَّهُۥ كَانَ تَوَّابًۢا" }
+        { no: 1, global: 6214, ar: "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ", id: "Apabila telah datang pertolongan Allah dan kemenangan," },
+        { no: 2, global: 6215, ar: "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا", id: "dan kamu lihat manusia masuk agama Allah dengan berbondong-bondong," },
+        { no: 3, global: 6216, ar: "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ إِنَّهُۥ كَانَ تَوَّابًۢا", id: "maka bertasbihlah dengan memuji Tuhanmu dan mohonlah ampun kepada-Nya. Sesungguhnya Dia adalah Maha Penerima taubat." }
       ],
       112: [
-        { no: 1, global: 6222, ar: "قُلْ هُوَ ٱللَّهُ أَحَدٌ" },
-        { no: 2, global: 6223, ar: "ٱللَّهُ ٱلصَّمَدُ" },
-        { no: 3, global: 6224, ar: "لَمْ يَلِدْ وَلَمْ يُولَدْ" },
-        { no: 4, global: 6225, ar: "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ" }
+        { no: 1, global: 6222, ar: "قُلْ هُوَ ٱللَّهُ أَحَدٌ", id: "Katakanlah: Dia-lah Allah, Yang Maha Esa." },
+        { no: 2, global: 6223, ar: "ٱللَّهُ ٱلصَّمَدُ", id: "Allah adalah Tuhan yang bergantung kepada-Nya segala sesuatu." },
+        { no: 3, global: 6224, ar: "لَمْ يَلِدْ وَلَمْ يُولَدْ", id: "Dia tiada beranak dan tidak pula diperanakkan," },
+        { no: 4, global: 6225, ar: "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ", id: "dan tidak ada seorangpun yang setara dengan Dia." }
       ],
       113: [
-        { no: 1, global: 6226, ar: "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ" },
-        { no: 2, global: 6227, ar: "مِن شَرِّ مَا خَلَقَ" },
-        { no: 3, global: 6228, ar: "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ" },
-        { no: 4, global: 6229, ar: "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ" },
-        { no: 5, global: 6230, ar: "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ" }
+        { no: 1, global: 6226, ar: "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ", id: "Katakanlah: Aku berlindung kepada Tuhan Yang Menguasai subuh," },
+        { no: 2, global: 6227, ar: "مِن شَرِّ مَا خَلَقَ", id: "dari kejahatan makhluk-Nya," },
+        { no: 3, global: 6228, ar: "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ", id: "dan dari kejahatan malam apabila telah gelap gulita," },
+        { no: 4, global: 6229, ar: "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ", id: "dan dari kejahatan wanita-wanita tukang sihir yang menghembus pada buhul-buhul," },
+        { no: 5, global: 6230, ar: "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ", id: "dan dari kejahatan pendengki bila ia dengki." }
       ],
       114: [
-        { no: 1, global: 6231, ar: "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ" },
-        { no: 2, global: 6232, ar: "مَلِكِ ٱلنَّاسِ" },
-        { no: 3, global: 6233, ar: "إِلَٰهِ ٱلنَّاسِ" },
-        { no: 4, global: 6234, ar: "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ" },
-        { no: 5, global: 6235, ar: "ٱلَّذِى يُوَسِْوسُ فِى صُدُورِ ٱلنَّاسِ" },
-        { no: 6, global: 6236, ar: "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ" }
+        { no: 1, global: 6231, ar: "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ", id: "Katakanlah: Aku berlindung kepada Tuhan (yang memelihara dan menguasai) manusia." },
+        { no: 2, global: 6232, ar: "مَلِكِ ٱلنَّاسِ", id: "Raja manusia." },
+        { no: 3, global: 6233, ar: "إِلَٰهِ ٱلنَّاسِ", id: "Sembahan manusia." },
+        { no: 4, global: 6234, ar: "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ", id: "Dari kejahatan (bisikan) syaitan yang biasa bersembunyi," },
+        { no: 5, global: 6235, ar: "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ", id: "yang membisikkan (kejahatan) ke dalam dada manusia," },
+        { no: 6, global: 6236, ar: "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ", id: "dari (golongan) jin dan manusia." }
       ]
     };
 
     const STORAGE_KEY = "juz30_word_order_v2";
-    const OFFLINE_JUZ30_KEY = "hafidz_play_juz30_ayat_v1";
+    const OFFLINE_JUZ30_KEY = "hafidz_play_juz30_ayat_v2";
     let savedStars = {};
-    const surahCache = {};
+
+    const surahCache = new Proxy({}, {
+      set(target, prop, value) {
+        if (Array.isArray(value)) {
+          const sNo = Number(prop);
+          target[prop] = value.map((v, idx) => {
+            if (!v || typeof v.ar !== 'string') return v;
+            return {
+              ...v,
+              ar: stripBasmalah(v.ar, sNo, v.no || (idx + 1))
+            };
+          });
+        } else {
+          target[prop] = value;
+        }
+        return true;
+      }
+    });
 
     const state = {
       playMode: 'step',
@@ -799,19 +814,66 @@
       return String(num).split('').map(d => digits[Number(d)] || d).join('');
     }
 
+    function normalizeArabicBase(word) {
+      return (word || '')
+        .replace(/\uFDF2/g, 'الله')
+        .replace(/[\uFEFF\u200B-\u200F\u0640\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-\u08FF]/g, '')
+        .replace(/[ٱأإآ]/g, 'ا')
+        .trim();
+    }
+
     function stripBasmalah(text, surahNo, ayahNo) {
       if (!text) return "";
-      if (surahNo !== 1 && surahNo !== 9 && ayahNo === 1) {
-        const prefixes = [
-          "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ",
-          "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ "
-        ];
-        for (const p of prefixes) {
-          if (text.startsWith(p)) return text.slice(p.length).trim();
+      const cleaned = text.replace(/^\uFEFF/, '').trim();
+      const sNo = Number(surahNo);
+      const aNo = Number(ayahNo);
+      if (sNo !== 1 && sNo !== 9 && (aNo === 1 || Number.isNaN(aNo))) {
+        const tokens = cleaned.split(/\s+/).filter(Boolean);
+        if (tokens.length > 4) {
+          const b0 = normalizeArabicBase(tokens[0]);
+          const b1 = normalizeArabicBase(tokens[1]);
+          const b2 = normalizeArabicBase(tokens[2]);
+          const b3 = normalizeArabicBase(tokens[3]);
+          if (
+            b0 === 'بسم' &&
+            b1 === 'الله' &&
+            (b2 === 'الرحمن' || b2 === 'الرحمان') &&
+            b3 === 'الرحيم'
+          ) {
+            const rest = tokens.slice(4);
+            while (rest.length > 0 && /^[\u06D6-\u06ED]+$/.test(rest[0])) {
+              rest.shift();
+            }
+            return rest.join(' ').trim();
+          }
         }
       }
-      return text.trim();
+      return cleaned;
     }
+
+    // Migrasi cache offline lama bila sebelumnya Basmalah sempat tergabung ke Ayat 1
+    (function migrateOldOfflineCache() {
+      try {
+        const oldRaw = localStorage.getItem("hafidz_play_juz30_ayat_v1");
+        if (oldRaw && !localStorage.getItem(OFFLINE_JUZ30_KEY)) {
+          const parsed = JSON.parse(oldRaw);
+          if (parsed && typeof parsed === 'object') {
+            const cleanedObj = {};
+            Object.keys(parsed).forEach(k => {
+              const sNo = Number(k);
+              if (Array.isArray(parsed[k])) {
+                cleanedObj[k] = parsed[k].map((v, idx) => ({
+                  ...v,
+                  ar: stripBasmalah(v.ar, sNo, v.no || (idx + 1))
+                }));
+              }
+            });
+            localStorage.setItem(OFFLINE_JUZ30_KEY, JSON.stringify(cleanedObj));
+          }
+        }
+        localStorage.removeItem("hafidz_play_juz30_ayat_v1");
+      } catch (e) {}
+    })();
 
     function tokenizeArabicWords(ayahText) {
       const raw = ayahText.trim().split(/\s+/).filter(Boolean);
@@ -941,13 +1003,17 @@
       const isOnline = navigator.onLine !== false;
 
       if (cachedCount >= 37) {
-        badge.className = "text-xs font-extrabold text-emerald-700 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200 flex items-center gap-1.5";
+        const label = isOnline ? 'Siap Offline' : 'Mode Offline';
+        badge.title = isOnline ? 'Siap Offline (37 Surah)' : 'Mode Offline Aktif';
+        badge.className = "px-2.5 sm:px-3 py-2 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-700 text-xs font-extrabold flex items-center gap-1.5";
         badge.innerHTML = isOnline
-          ? `<i class="fa-solid fa-circle-check text-emerald-600"></i> Siap Offline (37 Surah)`
-          : `<i class="fa-solid fa-wifi-slash text-amber-600"></i> Mode Offline Aktif`;
+          ? `<i class="fa-solid fa-circle-check text-emerald-600"></i><span class="hidden lg:inline">${label}</span>`
+          : `<i class="fa-solid fa-wifi-slash text-amber-600"></i><span class="hidden lg:inline">${label}</span>`;
       } else if (!isOnline) {
-        badge.className = "text-xs font-extrabold text-amber-800 bg-amber-50 px-3 py-2 rounded-xl border border-amber-200 flex items-center gap-1.5";
-        badge.innerHTML = `<i class="fa-solid fa-wifi-slash"></i> Offline (${Math.max(cachedCount, Object.keys(OFFLINE_SURAH_DATA).length)} Surah)`;
+        const count = Math.max(cachedCount, Object.keys(OFFLINE_SURAH_DATA).length);
+        badge.title = `Offline (${count} Surah)`;
+        badge.className = "px-2.5 sm:px-3 py-2 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-800 text-xs font-extrabold flex items-center gap-1.5";
+        badge.innerHTML = `<i class="fa-solid fa-wifi-slash"></i><span class="hidden lg:inline">Offline (${count})</span>`;
       }
     }
 
@@ -956,9 +1022,13 @@
         const raw = localStorage.getItem(OFFLINE_JUZ30_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          Object.keys(parsed).forEach(k => {
-            surahCache[Number(k)] = parsed[k];
-          });
+          if (parsed && typeof parsed === 'object') {
+            Object.keys(parsed).forEach(no => {
+              if (Array.isArray(parsed[no]) && parsed[no].length > 0) {
+                surahCache[Number(no)] = parsed[no];
+              }
+            });
+          }
         }
       } catch (e) {}
       updateOfflineBadge();
@@ -966,13 +1036,19 @@
 
     function persistOfflineJuz30Cache() {
       try {
-        localStorage.setItem(OFFLINE_JUZ30_KEY, JSON.stringify(surahCache));
+        const plain = {};
+        Object.keys(surahCache).forEach(k => { plain[k] = surahCache[k]; });
+        localStorage.setItem(OFFLINE_JUZ30_KEY, JSON.stringify(plain));
       } catch (e) {}
       updateOfflineBadge();
     }
 
-    async function preloadAllJuz30ForOffline() {
-      if (Object.keys(surahCache).length >= 37 || navigator.onLine === false) {
+    async function syncAllJuz30Offline() {
+      if (Object.keys(surahCache).length >= 37) {
+        updateOfflineBadge();
+        return;
+      }
+      if (navigator.onLine === false) {
         updateOfflineBadge();
         return;
       }
@@ -981,30 +1057,28 @@
           fetch('https://api.alquran.cloud/v1/juz/30/quran-uthmani'),
           fetch('https://api.alquran.cloud/v1/juz/30/id.indonesian')
         ]);
-        if (!arRes.ok) return;
         const arJson = await arRes.json();
-        const idJson = idRes.ok ? await idRes.json() : null;
-        const arAyahs = arJson?.data?.ayahs || [];
-        const idAyahs = idJson?.data?.ayahs || [];
-
-        const grouped = {};
-        arAyahs.forEach((item, idx) => {
-          const sNo = item.surah?.number;
-          if (!sNo) return;
-          if (!grouped[sNo]) grouped[sNo] = [];
-          grouped[sNo].push({
-            no: item.numberInSurah,
-            global: item.number,
-            ar: stripBasmalah(item.text, sNo, item.numberInSurah),
-            tr: idAyahs[idx]?.text || ""
+        const idJson = await idRes.json();
+        if (arJson && arJson.code === 200 && arJson.data && Array.isArray(arJson.data.ayahs)) {
+          const arAyahs = arJson.data.ayahs;
+          const idAyahs = (idJson && idJson.code === 200 && idJson.data && Array.isArray(idJson.data.ayahs))
+            ? idJson.data.ayahs
+            : [];
+          const grouped = {};
+          arAyahs.forEach((ayah, idx) => {
+            const sNo = ayah.surah && ayah.surah.number ? ayah.surah.number : null;
+            if (!sNo || sNo < 78 || sNo > 114) return;
+            if (!grouped[sNo]) grouped[sNo] = [];
+            grouped[sNo].push({
+              no: ayah.numberInSurah,
+              global: ayah.number,
+              ar: stripBasmalah(ayah.text, sNo, ayah.numberInSurah),
+              id: idAyahs[idx] ? idAyahs[idx].text : ""
+            });
           });
-        });
-
-        Object.keys(grouped).forEach(sNo => {
-          surahCache[Number(sNo)] = grouped[sNo];
-        });
-
-        if (Object.keys(surahCache).length > 0) {
+          Object.keys(grouped).forEach(sNo => {
+            surahCache[Number(sNo)] = grouped[sNo];
+          });
           persistOfflineJuz30Cache();
         }
       } catch (e) {
@@ -1012,873 +1086,672 @@
       }
     }
 
-    // ==================== AMBIL DATA AYAT SURAH JUZ 30 ====================
-    async function fetchSurahData(surahNo) {
-      if (surahCache[surahNo]) return surahCache[surahNo];
-
+    async function fetchSurahVerses(surahNo) {
+      if (surahCache[surahNo] && surahCache[surahNo].length > 0) {
+        return surahCache[surahNo];
+      }
       try {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 6500);
-
-        const [arRes, idRes] = await Promise.all([
-          fetch(`https://api.alquran.cloud/v1/surah/${surahNo}/quran-uthmani`, { signal: controller.signal }),
-          fetch(`https://api.alquran.cloud/v1/surah/${surahNo}/id.indonesian`, { signal: controller.signal })
-        ]);
-        clearTimeout(timer);
-
-        if (arRes.ok) {
-          const arJson = await arRes.json();
-          const idJson = idRes.ok ? await idRes.json() : null;
-          const arAyahs = arJson?.data?.ayahs || [];
-          const idAyahs = idJson?.data?.ayahs || [];
-
-          if (arAyahs.length > 0) {
-            const formatted = arAyahs.map((item, idx) => ({
-              no: item.numberInSurah,
-              global: item.number,
-              ar: stripBasmalah(item.text, surahNo, item.numberInSurah),
-              tr: idAyahs[idx]?.text || ""
-            }));
-            surahCache[surahNo] = formatted;
-            persistOfflineJuz30Cache();
-            return formatted;
-          }
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahNo}/editions/quran-uthmani,id.indonesian`);
+        const json = await res.json();
+        if (json && json.code === 200 && Array.isArray(json.data) && json.data.length >= 1) {
+          const arEdition = json.data[0].ayahs || [];
+          const idEdition = (json.data[1] && json.data[1].ayahs) ? json.data[1].ayahs : [];
+          const mapped = arEdition.map((a, idx) => ({
+            no: a.numberInSurah,
+            global: a.number,
+            ar: stripBasmalah(a.text, surahNo, a.numberInSurah),
+            id: idEdition[idx] ? idEdition[idx].text : ""
+          }));
+          surahCache[surahNo] = mapped;
+          persistOfflineJuz30Cache();
+          return mapped;
         }
       } catch (e) {}
 
-      return OFFLINE_SURAH_DATA[surahNo] || OFFLINE_SURAH_DATA[114];
+      if (OFFLINE_SURAH_DATA[surahNo]) {
+        return OFFLINE_SURAH_DATA[surahNo];
+      }
+      return null;
     }
 
-    // ==================== LOGIKA PERMAINAN SUSUN PER KATA ====================
-    function switchView(viewId) {
+    // ==================== NAVIGASI VIEW ====================
+    function showView(viewId) {
       ['homeView', 'loadingView', 'gameView', 'resultView'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== viewId);
       });
-      document.getElementById(viewId).classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function stopActiveAudio() {
+      if (state.audioPlayer) {
+        try {
+          state.audioPlayer.pause();
+          state.audioPlayer.currentTime = 0;
+        } catch (e) {}
+        state.audioPlayer = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      const icon1 = document.getElementById('audioPlayIcon');
+      if (icon1) icon1.className = "fa-solid fa-volume-high";
+      const icon2 = document.getElementById('completeAudioIcon');
+      if (icon2) icon2.className = "fa-solid fa-volume-high";
+      const lbl2 = document.getElementById('completeAudioLabel');
+      if (lbl2) lbl2.textContent = "Putar Bacaan";
+    }
+
+    function playCurrentAyahAudio() {
+      if (!state.verses || state.verses.length === 0) return;
+      let currentVerse = state.verses[state.ayahIndex] || state.verses[0];
+      if (state.playMode === 'step' && state.pageTokens.length > 0) {
+        const tok = state.pageTokens[Math.min(state.pageCursor, state.pageTokens.length - 1)];
+        if (tok) currentVerse = state.verses[tok.ayahIdx] || currentVerse;
+      }
+      if (!currentVerse) return;
+
+      stopActiveAudio();
+      const icon1 = document.getElementById('audioPlayIcon');
+      const icon2 = document.getElementById('completeAudioIcon');
+      const lbl2 = document.getElementById('completeAudioLabel');
+      if (icon1) icon1.className = "fa-solid fa-spinner fa-spin";
+      if (icon2) icon2.className = "fa-solid fa-spinner fa-spin";
+      if (lbl2) lbl2.textContent = "Memutar...";
+
+      const resetIcons = () => {
+        if (icon1) icon1.className = "fa-solid fa-volume-high";
+        if (icon2) icon2.className = "fa-solid fa-volume-high";
+        if (lbl2) lbl2.textContent = "Putar Bacaan";
+      };
+
+      const fallbackTts = () => {
+        if ('speechSynthesis' in window) {
+          try {
+            const utter = new SpeechSynthesisUtterance(currentVerse.ar);
+            utter.lang = 'ar-SA';
+            utter.rate = 0.85;
+            utter.onstart = () => {
+              if (icon1) icon1.className = "fa-solid fa-stop";
+              if (icon2) icon2.className = "fa-solid fa-stop";
+            };
+            utter.onend = resetIcons;
+            utter.onerror = resetIcons;
+            window.speechSynthesis.speak(utter);
+            return;
+          } catch (e) {}
+        }
+        resetIcons();
+      };
+
+      if (currentVerse.global && navigator.onLine !== false) {
+        const audio = new Audio(`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${currentVerse.global}.mp3`);
+        state.audioPlayer = audio;
+        audio.onplaying = () => {
+          if (icon1) icon1.className = "fa-solid fa-volume-high animate-pulse";
+          if (icon2) icon2.className = "fa-solid fa-volume-high animate-pulse";
+        };
+        audio.onended = resetIcons;
+        audio.onerror = fallbackTts;
+        audio.play().catch(fallbackTts);
+      } else {
+        fallbackTts();
+      }
+    }
+
+    // ==================== MULAI PERMAINAN SURAH ====================
     async function startSurahGame(surahNo) {
-      stopAudio();
+      const surahMeta = JUZ_30_SURAHS.find(s => s.no === surahNo);
+      if (!surahMeta) return;
+
+      stopActiveAudio();
       playSfx('pop');
+      document.getElementById('loadingText').textContent = `Memuat QS. ${surahMeta.name}...`;
+      showView('loadingView');
 
-      const meta = JUZ_30_SURAHS.find(s => s.no === surahNo) || JUZ_30_SURAHS[36];
-      state.activeSurah = meta;
+      const verses = await fetchSurahVerses(surahNo);
+      if (!verses || verses.length === 0) {
+        showView('homeView');
+        return;
+      }
 
-      document.getElementById('loadingText').textContent = `Memuat QS. ${meta.name} (${meta.ayahs} Ayat)...`;
-      switchView('loadingView');
-
-      const rawVerses = await fetchSurahData(surahNo);
-      // Mode 1 menampilkan seluruh ayat dalam 1 halaman mushaf utuh, Mode 2 tetap per ayat
-      state.verses = state.playMode === 'step' ? rawVerses : rawVerses.slice(0, 15);
-
-      const wordBank = [];
-      state.verses.forEach(v => {
-        tokenizeArabicWords(v.ar).forEach(w => wordBank.push(w));
-      });
-      state.allSurahWords = wordBank;
-
+      state.activeSurah = surahMeta;
+      state.verses = verses;
       state.ayahIndex = 0;
       state.hearts = 5;
       state.score = 0;
       state.completedTextHtml = "";
 
-      document.getElementById('gameSurahTitle').textContent = `QS. ${meta.name}`;
-      document.getElementById('mushafArabicHeader').textContent = `سُورَةُ ${meta.ar}`;
-      document.getElementById('mushafModeBadge').textContent = state.playMode === 'step'
-        ? 'Mode 1: 1 Halaman Mushaf'
-        : 'Mode 2: Susun Per Ayat';
-
-      document.getElementById('completedVersesBox').innerHTML = '';
-      document.getElementById('completedVersesBox').classList.add('hidden');
-      document.getElementById('hintBtn').classList.remove('hidden');
-
-      const wordBankCard = document.getElementById('wordBankCard');
-      wordBankCard.classList.remove('hidden');
-
-      switchView('gameView');
-
-      if (state.playMode === 'step') {
-        wordBankCard.className = "sticky bottom-2 z-20 bg-white/95 backdrop-blur rounded-3xl p-3.5 sm:p-4 border-2 border-amber-300 shadow-lg space-y-2.5";
-        setupStepPageMode();
-      } else {
-        wordBankCard.className = "bg-white rounded-3xl p-4 sm:p-5 border-2 border-amber-200 shadow-md space-y-3";
-        setupActiveAyah();
-      }
-    }
-
-    function setupStepPageMode() {
-      stopAudio();
-      const tokens = [];
-      state.verses.forEach((v, vIdx) => {
+      const allWords = [];
+      const pageTokens = [];
+      verses.forEach((v, vIdx) => {
         const words = tokenizeArabicWords(v.ar);
         words.forEach((w, wIdx) => {
-          tokens.push({
-            globalIdx: tokens.length,
+          allWords.push(w);
+          pageTokens.push({
+            word: w,
             ayahIdx: vIdx,
             ayahNo: v.no,
             wordIdxInAyah: wIdx,
             totalInAyah: words.length,
-            isLastInAyah: wIdx === words.length - 1,
-            text: w
+            isLastInAyah: wIdx === words.length - 1
           });
         });
       });
-
-      state.pageTokens = tokens;
+      state.allSurahWords = allWords;
+      state.pageTokens = pageTokens;
       state.pageCursor = 0;
-      state.ayahIndex = 0;
 
-      document.getElementById('ayahCompleteBanner').classList.add('hidden');
+      document.getElementById('gameSurahTitle').textContent = `QS. ${surahMeta.name}`;
+      document.getElementById('mushafArabicHeader').textContent = `سُورَةُ ${surahMeta.ar}`;
+      document.getElementById('basmalahBanner').classList.toggle('hidden', surahMeta.no === 1 || surahMeta.no === 9);
       document.getElementById('mistakesLeft').textContent = state.hearts;
       document.getElementById('scoreDisplay').textContent = state.score;
 
-      buildStepWordChoices();
-      renderBoardAndChoices(false);
-    }
+      showView('gameView');
 
-    function setupActiveAyah() {
-      stopAudio();
-      const currentVerse = state.verses[state.ayahIndex];
-      state.targetWords = tokenizeArabicWords(currentVerse.ar);
-      state.pickedWords = [];
-
-      document.getElementById('ayahCompleteBanner').classList.add('hidden');
-      document.getElementById('ayahCompleteArabicText').classList.remove('hidden');
-      document.getElementById('hintBtn').classList.remove('hidden');
-      document.getElementById('wordBankCard').classList.remove('hidden');
-      document.getElementById('gameProgressLabel').textContent = `Ayat ${currentVerse.no} dari ${state.verses.length}`;
-      document.getElementById('mistakesLeft').textContent = state.hearts;
-      document.getElementById('scoreDisplay').textContent = state.score;
-      document.getElementById('ayahProgressBar').style.width = `${((state.ayahIndex) / state.verses.length) * 100}%`;
-
-      const trBox = document.getElementById('translationHintBox');
-      trBox.textContent = currentVerse.tr ? `"${currentVerse.tr}"` : "";
-
-      let scrambled = state.targetWords.map((w, idx) => ({ id: idx, text: w, used: false }));
-      scrambled = shuffle(scrambled);
-      if (scrambled.length > 1 && scrambled.every((item, idx) => item.id === idx)) {
-        [scrambled[0], scrambled[1]] = [scrambled[1], scrambled[0]];
+      if (state.playMode === 'step') {
+        setupFullPageStepMode();
+      } else {
+        loadSingleAyahFullMode(0);
       }
-      state.choicePool = scrambled;
-
-      renderBoardAndChoices(false);
     }
 
-    function buildStepWordChoices() {
-      if (state.pageCursor >= state.pageTokens.length) {
-        state.choicePool = [];
+    // ==================== MODE 1: 1 HALAMAN MUSHAF UTUH ====================
+    function setupFullPageStepMode() {
+      document.getElementById('mushafModeBadge').textContent = "Mode 1: 1 Halaman Utuh";
+      document.getElementById('completedVersesBox').classList.add('hidden');
+      document.getElementById('ayahCompleteBanner').classList.add('hidden');
+      document.getElementById('wordBankCard').classList.remove('hidden');
+      document.getElementById('undoWordBtn').classList.add('hidden');
+      document.getElementById('fullModeActions').classList.add('hidden');
+      document.getElementById('bankInstruction').innerHTML = `<i class="fa-solid fa-hand-pointer text-amber-500"></i> Pilih kata berikutnya sesuai urutan mushaf:`;
+
+      renderFullPageStepState();
+    }
+
+    function buildStepChoices(correctWord) {
+      const distractors = state.allSurahWords.filter(w => w !== correctWord);
+      const uniqueDistractors = Array.from(new Set(distractors));
+      const fallbackWords = ["ٱللَّهِ", "ٱلرَّحْمَٰنِ", "ٱلَّذِينَ", "فِى", "مِن", "عَلَىٰ", "إِنَّ", "كَانَ"];
+      while (uniqueDistractors.length < 5) {
+        const cand = fallbackWords[Math.floor(Math.random() * fallbackWords.length)];
+        if (cand !== correctWord && !uniqueDistractors.includes(cand)) {
+          uniqueDistractors.push(cand);
+        } else {
+          break;
+        }
+      }
+      const pickedDistractors = shuffle(uniqueDistractors).slice(0, 5);
+      return shuffle([correctWord, ...pickedDistractors]);
+    }
+
+    function renderFullPageStepState() {
+      const totalTokens = state.pageTokens.length;
+      if (state.pageCursor >= totalTokens) {
+        finishSurahSession();
         return;
       }
 
-      const correctWord = state.pageTokens[state.pageCursor].text;
-      const fallbackPool = ["ٱللَّهِ", "ٱلرَّحْمَٰنِ", "ٱلنَّاسِ", "رَبِّ", "عَلِيمٌ"];
-      const distractorSet = [];
+      const activeTok = state.pageTokens[state.pageCursor];
+      state.ayahIndex = activeTok.ayahIdx;
+      const activeVerse = state.verses[activeTok.ayahIdx];
 
-      shuffle([...state.allSurahWords, ...fallbackPool]).forEach(w => {
-        if (w !== correctWord && !distractorSet.includes(w) && distractorSet.length < 3) {
-          distractorSet.push(w);
+      const pct = Math.max(4, Math.round((state.pageCursor / totalTokens) * 100));
+      document.getElementById('ayahProgressBar').style.width = `${pct}%`;
+      document.getElementById('gameProgressLabel').textContent = `Ayat ${activeTok.ayahNo} dari ${state.verses.length}`;
+      document.getElementById('wordStepCounter').textContent = `Ayat ${activeTok.ayahNo} • Kata ${activeTok.wordIdxInAyah + 1}/${activeTok.totalInAyah}`;
+      document.getElementById('translationHintBox').textContent = activeVerse && activeVerse.id ? `"${activeVerse.id}"` : "";
+
+      const slotsBox = document.getElementById('activeAyahSlots');
+      slotsBox.className = "min-h-[160px] max-h-[52vh] overflow-y-auto rounded-2xl bg-emerald-50/35 border-2 border-emerald-200 p-4 sm:p-5 text-right leading-[2.6] flex flex-wrap items-center justify-start gap-x-2 gap-y-3";
+      slotsBox.innerHTML = '';
+
+      let activeCursorEl = null;
+      state.pageTokens.forEach((tok, idx) => {
+        if (idx < state.pageCursor) {
+          const wordSpan = document.createElement('span');
+          wordSpan.className = "font-arabic text-2xl sm:text-3xl text-emerald-950 px-1.5 py-0.5 rounded-lg bg-emerald-100/70";
+          wordSpan.textContent = tok.word;
+          slotsBox.appendChild(wordSpan);
+        } else if (idx === state.pageCursor) {
+          const activeSlot = document.createElement('span');
+          activeSlot.id = "activePageCursorSlot";
+          activeSlot.dir = "ltr";
+          activeSlot.className = "inline-flex items-center px-3.5 py-1.5 rounded-xl bg-amber-100 border-2 border-amber-400 text-amber-950 text-xs sm:text-sm font-black shadow-xs animate-pulse";
+          activeSlot.textContent = `Kata ${tok.wordIdxInAyah + 1}?`;
+          slotsBox.appendChild(activeSlot);
+          activeCursorEl = activeSlot;
+        } else {
+          const blankSpan = document.createElement('span');
+          blankSpan.className = "inline-block w-10 sm:w-12 h-7 rounded-lg bg-slate-100 border border-dashed border-slate-300 align-middle opacity-70";
+          slotsBox.appendChild(blankSpan);
+        }
+
+        if (tok.isLastInAyah) {
+          const marker = document.createElement('span');
+          marker.className = `font-arabic text-xl sm:text-2xl px-1 select-none ${idx < state.pageCursor ? 'text-emerald-600 font-bold' : 'text-slate-400'}`;
+          marker.textContent = `﴿${toArabicNumber(tok.ayahNo)}﴾`;
+          slotsBox.appendChild(marker);
         }
       });
 
-      state.choicePool = shuffle([correctWord, ...distractorSet]).map((w, idx) => ({
-        id: idx,
-        text: w,
-        used: false
-      }));
-    }
-
-    function renderBoardAndChoices(autoScroll = false) {
-      const slotsEl = document.getElementById('activeAyahSlots');
-      const choicesEl = document.getElementById('wordChoicesContainer');
-      const undoBtn = document.getElementById('undoWordBtn');
-      const fullActions = document.getElementById('fullModeActions');
-      const checkBtn = document.getElementById('checkFullAyahBtn');
-      const instruction = document.getElementById('bankInstruction');
-
-      // ==================== TAMPILAN MODE 1: 1 HALAMAN MUSHAF UTUH ====================
-      if (state.playMode === 'step') {
-        const totalPageWords = state.pageTokens.length;
-        const isPageFinished = state.pageCursor >= totalPageWords;
-        const currentTok = !isPageFinished ? state.pageTokens[state.pageCursor] : state.pageTokens[totalPageWords - 1];
-        const activeVerse = state.verses[currentTok ? currentTok.ayahIdx : 0];
-
-        document.getElementById('gameProgressLabel').textContent = isPageFinished
-          ? `1 Halaman Selesai (${state.verses.length} Ayat)`
-          : `1 Halaman Utuh • Ayat ${currentTok.ayahNo} dari ${state.verses.length}`;
-
-        document.getElementById('ayahProgressBar').style.width = `${(state.pageCursor / Math.max(1, totalPageWords)) * 100}%`;
-
-        document.getElementById('wordStepCounter').textContent = isPageFinished
-          ? `Lengkap ${state.verses.length} Ayat (${totalPageWords} Kata)`
-          : `Ayat ${currentTok.ayahNo} • Kata ${currentTok.wordIdxInAyah + 1}/${currentTok.totalInAyah}`;
-
-        const trBox = document.getElementById('translationHintBox');
-        trBox.textContent = (!isPageFinished && activeVerse?.tr)
-          ? `Ayat ${activeVerse.no}: "${activeVerse.tr}"`
-          : "";
-
-        slotsEl.className = "max-h-[45vh] sm:max-h-[52vh] overflow-y-auto rounded-2xl bg-amber-50/35 border-2 border-emerald-200 p-4 sm:p-5 text-right leading-[2.75] block";
-        slotsEl.innerHTML = '';
-
-        const frag = document.createDocumentFragment();
-        state.pageTokens.forEach((tok, idx) => {
-          if (idx < state.pageCursor) {
-            const wordSpan = document.createElement('span');
-            const isJustPicked = idx === state.pageCursor - 1;
-            wordSpan.className = `inline-block font-arabic text-2xl sm:text-3xl font-bold mx-1 ${isJustPicked ? 'text-emerald-700 animate-pop' : 'text-emerald-950'}`;
-            wordSpan.textContent = tok.text;
-            frag.appendChild(wordSpan);
-          } else if (idx === state.pageCursor && !isPageFinished) {
-            const activeSlot = document.createElement('span');
-            activeSlot.id = 'activePageWordSlot';
-            activeSlot.setAttribute('dir', 'ltr');
-            activeSlot.className = "inline-flex items-center px-3.5 py-1 mx-1 rounded-xl border-2 border-amber-400 bg-amber-100 text-amber-900 font-extrabold text-xs align-middle shadow-xs animate-pulse";
-            activeSlot.textContent = `Kata ${tok.wordIdxInAyah + 1}?`;
-            frag.appendChild(activeSlot);
-          } else {
-            const blankSpan = document.createElement('span');
-            blankSpan.setAttribute('dir', 'ltr');
-            blankSpan.className = "inline-block mx-1 px-2 py-0.5 rounded-lg bg-white/80 border border-slate-200 text-slate-300 font-bold text-[11px] align-middle";
-            blankSpan.textContent = "•••";
-            frag.appendChild(blankSpan);
-          }
-
-          if (tok.isLastInAyah) {
-            const verseDone = idx < state.pageCursor;
-            const badge = document.createElement('span');
-            badge.className = `inline-flex items-center justify-center mx-1.5 px-2 py-0.5 rounded-full font-arabic text-lg sm:text-xl font-bold align-middle ${
-              verseDone
-                ? 'bg-emerald-100 border border-emerald-300 text-emerald-800'
-                : 'bg-slate-100 border border-slate-200 text-slate-400'
-            }`;
-            badge.textContent = `﴿${toArabicNumber(tok.ayahNo)}﴾`;
-            frag.appendChild(badge);
-          }
-        });
-        slotsEl.appendChild(frag);
-
-        if (autoScroll && !isPageFinished) {
-          const activeEl = document.getElementById('activePageWordSlot');
-          if (activeEl) {
-            const targetTop = activeEl.offsetTop - slotsEl.offsetTop - (slotsEl.clientHeight / 2) + (activeEl.clientHeight / 2);
-            slotsEl.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
-          }
-        }
-
-        choicesEl.innerHTML = '';
-        state.choicePool.forEach((choice, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.id = `wordChoice_${idx}`;
-          btn.disabled = isPageFinished;
-          btn.className = "word-choice-btn px-4 py-2 rounded-2xl font-arabic text-2xl sm:text-3xl text-slate-800 font-bold";
-          btn.textContent = choice.text;
-          btn.addEventListener('click', () => handleWordPick(idx));
-          choicesEl.appendChild(btn);
-        });
-
-        instruction.innerHTML = `<i class="fa-solid fa-hand-pointer text-amber-500"></i> Tebak kata berikutnya (Ayat ${currentTok ? currentTok.ayahNo : 1}):`;
-        undoBtn.classList.add('hidden');
-        fullActions.classList.add('hidden');
-        return;
+      if (activeCursorEl) {
+        setTimeout(() => {
+          try {
+            activeCursorEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          } catch (e) {}
+        }, 40);
       }
 
-      // ==================== TAMPILAN MODE 2: SUSUN PER AYAT ====================
-      slotsEl.className = "min-h-[110px] rounded-2xl bg-emerald-50/40 border-2 border-dashed border-emerald-300 p-4 flex flex-wrap items-center justify-center gap-2.5";
-      const totalWords = state.targetWords.length;
-      const pickedCount = state.pickedWords.length;
-      const isAyahFinished = !document.getElementById('ayahCompleteBanner').classList.contains('hidden');
+      const choices = buildStepChoices(activeTok.word);
+      const choicesBox = document.getElementById('wordChoicesContainer');
+      choicesBox.innerHTML = '';
 
-      document.getElementById('wordStepCounter').textContent = pickedCount < totalWords
-        ? `Urutan Kata ke-${pickedCount + 1} dari ${totalWords}`
-        : `Lengkap ${totalWords} Kata`;
-
-      slotsEl.innerHTML = '';
-
-      for (let i = 0; i < totalWords; i++) {
-        const span = document.createElement('button');
-        span.type = 'button';
-
-        if (i < pickedCount) {
-          const pickedItem = state.pickedWords[i];
-          span.className = `picked-word-chip px-3.5 py-1.5 rounded-2xl font-arabic text-2xl sm:text-3xl text-emerald-950 font-bold animate-pop`;
-          span.textContent = pickedItem.text;
-          if (!isAyahFinished) {
-            span.title = "Klik untuk melepas kata ini";
-            span.addEventListener('click', () => removePickedWordAt(i));
-          } else {
-            span.style.cursor = 'default';
-          }
-        } else if (i === pickedCount && !isAyahFinished) {
-          span.disabled = true;
-          span.setAttribute('dir', 'ltr');
-          span.className = "px-5 py-2 rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-700 font-extrabold text-xs animate-pulse";
-          span.textContent = `Kata ${i + 1}?`;
-        } else {
-          span.disabled = true;
-          span.setAttribute('dir', 'ltr');
-          span.className = "px-4 py-2 rounded-2xl border border-slate-200 bg-white/70 text-slate-300 font-bold text-xs";
-          span.textContent = `${i + 1}`;
-        }
-        slotsEl.appendChild(span);
-      }
-
-      const ayahBadge = document.createElement('span');
-      ayahBadge.className = "inline-flex items-center justify-center w-9 h-9 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-arabic text-lg font-bold";
-      ayahBadge.textContent = toArabicNumber(state.verses[state.ayahIndex].no);
-      slotsEl.appendChild(ayahBadge);
-
-      choicesEl.innerHTML = '';
-      state.choicePool.forEach((choice, idx) => {
+      choices.forEach(wordText => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.id = `wordChoice_${idx}`;
-        btn.disabled = choice.used || isAyahFinished;
-        btn.className = `word-choice-btn ${choice.used ? 'used-word' : ''} px-4 py-2 rounded-2xl font-arabic text-2xl sm:text-3xl text-slate-800 font-bold`;
-        btn.textContent = choice.text;
-        btn.addEventListener('click', () => handleWordPick(idx));
-        choicesEl.appendChild(btn);
+        btn.className = "word-choice-btn px-4 py-2 sm:px-5 sm:py-2.5 rounded-2xl font-arabic text-2xl sm:text-3xl text-slate-800";
+        btn.textContent = wordText;
+        btn.addEventListener('click', () => handleStepWordPick(wordText, btn));
+        choicesBox.appendChild(btn);
       });
-
-      instruction.innerHTML = `<i class="fa-solid fa-layer-group text-emerald-600"></i> Pilih kata satu per satu sesuai urutan ayat:`;
-      undoBtn.classList.toggle('hidden', pickedCount === 0 || isAyahFinished);
-      fullActions.classList.toggle('hidden', isAyahFinished);
-      checkBtn.disabled = pickedCount !== totalWords;
     }
 
-    function handleWordPick(choiceIdx) {
-      const chosen = state.choicePool[choiceIdx];
-      if (!chosen || chosen.used) return;
+    function handleStepWordPick(pickedWord, btnEl) {
+      const activeTok = state.pageTokens[state.pageCursor];
+      if (!activeTok) return;
 
-      if (state.playMode === 'step') {
-        const currentTok = state.pageTokens[state.pageCursor];
-        if (!currentTok) return;
-
-        if (chosen.text === currentTok.text) {
-          state.pageCursor += 1;
-          state.score += 10;
-          document.getElementById('scoreDisplay').textContent = state.score;
-
-          if (state.pageCursor >= state.pageTokens.length) {
-            playSfx('ayahDone');
-            renderBoardAndChoices(true);
-            completeStepPageSession();
-          } else {
-            playSfx(currentTok.isLastInAyah ? 'ayahDone' : 'pop');
-            state.ayahIndex = state.pageTokens[state.pageCursor].ayahIdx;
-            buildStepWordChoices();
-            renderBoardAndChoices(true);
-          }
-        } else {
-          playSfx('wrong');
-          state.hearts = Math.max(0, state.hearts - 1);
-          document.getElementById('mistakesLeft').textContent = state.hearts;
-
-          const wrongBtn = document.getElementById(`wordChoice_${choiceIdx}`);
-          if (wrongBtn) {
-            wrongBtn.classList.add('animate-shake', 'bg-rose-50', 'border-rose-400');
-            setTimeout(() => {
-              wrongBtn.classList.remove('animate-shake', 'bg-rose-50', 'border-rose-400');
-            }, 380);
-          }
-
-          if (state.hearts === 0) {
-            finishSurahSession();
-          }
-        }
-      } else {
-        playSfx('pop');
-        chosen.used = true;
-        state.pickedWords.push({ text: chosen.text, poolIdx: choiceIdx });
-        renderBoardAndChoices(false);
-      }
-    }
-
-    function completeStepPageSession() {
-      document.getElementById('hintBtn').classList.add('hidden');
-      document.getElementById('wordBankCard').classList.add('hidden');
-      document.getElementById('ayahCompleteArabicText').classList.add('hidden');
-
-      document.getElementById('ayahCompleteSub').textContent = `Seluruh ${state.verses.length} ayat QS. ${state.activeSurah.name} telah tersusun utuh dalam 1 halaman!`;
-      document.getElementById('nextAyahBtn').innerHTML = `Lihat Hasil & Bintang <i class="fa-solid fa-trophy ml-1"></i>`;
-      document.getElementById('ayahCompleteBanner').classList.remove('hidden');
-    }
-
-    function removePickedWordAt(slotIdx) {
-      const removed = state.pickedWords.splice(slotIdx, 1)[0];
-      if (removed && typeof removed.poolIdx === 'number') {
-        state.choicePool[removed.poolIdx].used = false;
-      }
-      playSfx('pop');
-      renderBoardAndChoices();
-    }
-
-    function undoLastWord() {
-      if (state.pickedWords.length === 0) return;
-      removePickedWordAt(state.pickedWords.length - 1);
-    }
-
-    function checkFullModeOrder() {
-      const userSentence = state.pickedWords.map(w => w.text).join(' ');
-      const targetSentence = state.targetWords.join(' ');
-
-      if (userSentence === targetSentence) {
-        state.score += 15 * state.targetWords.length;
+      if (pickedWord === activeTok.word) {
+        state.score += 15;
+        state.pageCursor += 1;
         document.getElementById('scoreDisplay').textContent = state.score;
-        completeCurrentAyah();
+
+        if (activeTok.isLastInAyah) {
+          playSfx('ayahDone');
+        } else {
+          playSfx('pop');
+        }
+        renderFullPageStepState();
       } else {
         playSfx('wrong');
         state.hearts = Math.max(0, state.hearts - 1);
         document.getElementById('mistakesLeft').textContent = state.hearts;
-
-        const slotsEl = document.getElementById('activeAyahSlots');
-        slotsEl.classList.add('animate-shake', 'bg-rose-50');
-        setTimeout(() => slotsEl.classList.remove('animate-shake', 'bg-rose-50'), 400);
-
-        if (state.hearts === 0) {
+        if (btnEl) {
+          btnEl.classList.add('animate-shake', 'border-rose-400', 'bg-rose-50');
+          setTimeout(() => {
+            btnEl.classList.remove('animate-shake', 'border-rose-400', 'bg-rose-50');
+          }, 360);
+        }
+        if (state.hearts <= 0) {
           finishSurahSession();
         }
       }
     }
 
-    function giveWordHint() {
-      if (state.playMode === 'step') {
-        if (state.pageCursor >= state.pageTokens.length) return;
-        const expectedWord = state.pageTokens[state.pageCursor].text;
-        const correctIdx = state.choicePool.findIndex(c => c.text === expectedWord);
-        if (correctIdx !== -1) {
-          const btn = document.getElementById(`wordChoice_${correctIdx}`);
-          if (btn) {
-            btn.classList.add('ring-4', 'ring-amber-400', 'bg-amber-50');
-          }
-        }
+    // ==================== MODE 2: SUSUN SEMUA KATA PER AYAT ====================
+    function loadSingleAyahFullMode(ayahIdx) {
+      stopActiveAudio();
+      state.ayahIndex = ayahIdx;
+      const verse = state.verses[ayahIdx];
+      if (!verse) {
+        finishSurahSession();
         return;
       }
 
-      if (state.pickedWords.length >= state.targetWords.length) return;
-      for (let i = 0; i < state.pickedWords.length; i++) {
-        if (state.pickedWords[i].text !== state.targetWords[i]) {
-          while (state.pickedWords.length > i) {
-            const rem = state.pickedWords.pop();
-            state.choicePool[rem.poolIdx].used = false;
-          }
-          break;
-        }
-      }
-      const nextIdx = state.pickedWords.length;
-      if (nextIdx < state.targetWords.length) {
-        const needed = state.targetWords[nextIdx];
-        const poolIdx = state.choicePool.findIndex(c => !c.used && c.text === needed);
-        if (poolIdx !== -1) {
-          handleWordPick(poolIdx);
-        }
-      }
-    }
+      document.getElementById('mushafModeBadge').textContent = "Mode 2: Susun Per Ayat";
+      document.getElementById('ayahCompleteBanner').classList.add('hidden');
+      document.getElementById('wordBankCard').classList.remove('hidden');
+      document.getElementById('fullModeActions').classList.remove('hidden');
+      document.getElementById('bankInstruction').innerHTML = `<i class="fa-solid fa-layer-group text-emerald-600"></i> Pilih kata satu per satu sesuai urutan ayat:`;
 
-    function completeCurrentAyah() {
-      playSfx('ayahDone');
-      const currentVerse = state.verses[state.ayahIndex];
+      const pct = Math.max(6, Math.round(((ayahIdx) / state.verses.length) * 100));
+      document.getElementById('ayahProgressBar').style.width = `${pct}%`;
+      document.getElementById('gameProgressLabel').textContent = `Ayat ${verse.no} dari ${state.verses.length}`;
+      document.getElementById('translationHintBox').textContent = verse.id ? `"${verse.id}"` : "";
 
-      state.completedTextHtml += `<span class="inline">${currentVerse.ar} <span class="text-emerald-600 font-bold">﴿${toArabicNumber(currentVerse.no)}﴾</span> </span>`;
       const completedBox = document.getElementById('completedVersesBox');
-      completedBox.innerHTML = state.completedTextHtml;
-      completedBox.classList.remove('hidden');
-      completedBox.scrollTop = completedBox.scrollHeight;
-
-      document.getElementById('ayahProgressBar').style.width = `${((state.ayahIndex + 1) / state.verses.length) * 100}%`;
-
-      const fullArabicBox = document.getElementById('ayahCompleteArabicText');
-      if (fullArabicBox) {
-        fullArabicBox.innerHTML = `${currentVerse.ar} <span class="text-emerald-600 font-bold">﴿${toArabicNumber(currentVerse.no)}﴾</span>`;
-      }
-
-      const banner = document.getElementById('ayahCompleteBanner');
-      const nextBtn = document.getElementById('nextAyahBtn');
-      const isLastAyah = state.ayahIndex >= state.verses.length - 1;
-
-      document.getElementById('ayahCompleteSub').textContent = isLastAyah
-        ? `Seluruh ayat sesi QS. ${state.activeSurah.name} telah tersusun!`
-        : `Ayat ke-${currentVerse.no} selesai disusun dengan benar.`;
-
-      nextBtn.innerHTML = isLastAyah
-        ? `Lihat Hasil <i class="fa-solid fa-trophy ml-1"></i>`
-        : `Ayat Berikutnya <i class="fa-solid fa-arrow-right ml-1"></i>`;
-
-      banner.classList.remove('hidden');
-      renderBoardAndChoices();
-    }
-
-    function goNextAyah() {
-      playSfx('pop');
-      if (state.playMode === 'step') {
-        finishSurahSession();
-        return;
-      }
-      if (state.ayahIndex < state.verses.length - 1) {
-        state.ayahIndex += 1;
-        setupActiveAyah();
+      if (state.completedTextHtml) {
+        completedBox.innerHTML = state.completedTextHtml;
+        completedBox.classList.remove('hidden');
+        completedBox.scrollTop = completedBox.scrollHeight;
       } else {
-        finishSurahSession();
+        completedBox.classList.add('hidden');
+      }
+
+      state.targetWords = tokenizeArabicWords(verse.ar);
+      state.pickedWords = [];
+      state.choicePool = shuffle(
+        state.targetWords.map((w, idx) => ({ id: idx, word: w, used: false }))
+      );
+
+      renderFullModeBoard();
+    }
+
+    function renderFullModeBoard() {
+      const total = state.targetWords.length;
+      const pickedCount = state.pickedWords.length;
+
+      document.getElementById('wordStepCounter').textContent = pickedCount < total
+        ? `Kata ke-${pickedCount + 1} dari ${total}`
+        : `Lengkap ${total} Kata`;
+
+      document.getElementById('undoWordBtn').classList.toggle('hidden', pickedCount === 0);
+      document.getElementById('checkFullAyahBtn').disabled = pickedCount !== total;
+
+      const slotsBox = document.getElementById('activeAyahSlots');
+      slotsBox.className = "min-h-[110px] rounded-2xl bg-emerald-50/40 border-2 border-dashed border-emerald-300 p-4 flex flex-wrap items-center justify-center gap-2.5";
+      slotsBox.innerHTML = '';
+
+      for (let i = 0; i < total; i++) {
+        if (i < pickedCount) {
+          const item = state.pickedWords[i];
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.title = 'Ketuk untuk melepas kata ini';
+          chip.className = "picked-word-chip px-4 py-1.5 rounded-2xl font-arabic text-2xl sm:text-3xl text-emerald-950";
+          chip.textContent = item.word;
+          chip.addEventListener('click', () => removePickedWordAt(i));
+          slotsBox.appendChild(chip);
+        } else {
+          const slot = document.createElement('div');
+          slot.dir = "ltr";
+          const isNext = i === pickedCount;
+          slot.className = isNext
+            ? "px-3.5 py-2 rounded-2xl bg-amber-100/90 border-2 border-amber-400 text-amber-950 text-xs font-black shadow-xs"
+            : "px-3.5 py-2 rounded-2xl bg-white/80 border border-dashed border-slate-300 text-slate-400 text-xs font-bold";
+          slot.textContent = `Kata ${i + 1}?`;
+          slotsBox.appendChild(slot);
+        }
+      }
+
+      const endBadge = document.createElement('span');
+      endBadge.className = "w-8 h-8 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 font-arabic text-lg flex items-center justify-center";
+      endBadge.textContent = toArabicNumber(state.verses[state.ayahIndex].no);
+      slotsBox.appendChild(endBadge);
+
+      const choicesBox = document.getElementById('wordChoicesContainer');
+      choicesBox.innerHTML = '';
+      state.choicePool.forEach(tile => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = tile.used;
+        btn.className = `word-choice-btn px-4 py-2 sm:px-5 sm:py-2.5 rounded-2xl font-arabic text-2xl sm:text-3xl text-slate-800 ${tile.used ? 'used-word' : ''}`;
+        btn.textContent = tile.word;
+        btn.addEventListener('click', () => pickTileInFullMode(tile.id));
+        choicesBox.appendChild(btn);
+      });
+    }
+
+    function pickTileInFullMode(tileId) {
+      const tile = state.choicePool.find(t => t.id === tileId);
+      if (!tile || tile.used) return;
+      playSfx('pop');
+      tile.used = true;
+      state.pickedWords.push(tile);
+      renderFullModeBoard();
+    }
+
+    function removePickedWordAt(pickedIdx) {
+      const removed = state.pickedWords.splice(pickedIdx, 1)[0];
+      if (removed) {
+        const tile = state.choicePool.find(t => t.id === removed.id);
+        if (tile) tile.used = false;
+      }
+      playSfx('pop');
+      renderFullModeBoard();
+    }
+
+    function checkFullModeAnswer() {
+      if (state.pickedWords.length !== state.targetWords.length) return;
+      const isCorrect = state.pickedWords.every((item, idx) => item.word === state.targetWords[idx]);
+
+      if (isCorrect) {
+        playSfx('ayahDone');
+        const verse = state.verses[state.ayahIndex];
+        state.score += state.targetWords.length * 15;
+        document.getElementById('scoreDisplay').textContent = state.score;
+
+        state.completedTextHtml += `<span class="inline">${verse.ar} <span class="text-emerald-600 font-bold">﴿${toArabicNumber(verse.no)}﴾</span> </span>`;
+
+        document.getElementById('wordBankCard').classList.add('hidden');
+        const banner = document.getElementById('ayahCompleteBanner');
+        banner.classList.remove('hidden');
+        document.getElementById('ayahCompleteSub').textContent = `Ayat ke-${verse.no} selesai disusun dengan benar.`;
+        document.getElementById('ayahCompleteArabicText').innerHTML = `${verse.ar} <span class="text-emerald-600">﴿${toArabicNumber(verse.no)}﴾</span>`;
+
+        const nextBtn = document.getElementById('nextAyahBtn');
+        if (state.ayahIndex + 1 >= state.verses.length) {
+          nextBtn.innerHTML = `Lihat Hasil Surah <i class="fa-solid fa-trophy ml-1"></i>`;
+        } else {
+          nextBtn.innerHTML = `Ayat Berikutnya <i class="fa-solid fa-arrow-right ml-1"></i>`;
+        }
+      } else {
+        playSfx('wrong');
+        state.hearts = Math.max(0, state.hearts - 1);
+        document.getElementById('mistakesLeft').textContent = state.hearts;
+
+        const slotsBox = document.getElementById('activeAyahSlots');
+        slotsBox.classList.add('animate-shake', 'border-rose-400', 'bg-rose-50/50');
+        setTimeout(() => {
+          slotsBox.classList.remove('animate-shake', 'border-rose-400', 'bg-rose-50/50');
+        }, 380);
+
+        if (state.hearts <= 0) {
+          finishSurahSession();
+        }
       }
     }
 
+    // ==================== BANTUAN KATA (HINT) ====================
+    function triggerHintWord() {
+      if (state.playMode === 'step') {
+        const activeTok = state.pageTokens[state.pageCursor];
+        if (!activeTok) return;
+        const buttons = Array.from(document.querySelectorAll('#wordChoicesContainer button'));
+        const rightBtn = buttons.find(b => b.textContent === activeTok.word);
+        if (rightBtn) {
+          playSfx('pop');
+          rightBtn.classList.add('ring-4', 'ring-amber-400', 'bg-amber-50');
+        }
+      } else {
+        while (
+          state.pickedWords.length > 0 &&
+          state.pickedWords[state.pickedWords.length - 1].word !== state.targetWords[state.pickedWords.length - 1]
+        ) {
+          const popped = state.pickedWords.pop();
+          const t = state.choicePool.find(x => x.id === popped.id);
+          if (t) t.used = false;
+        }
+        const nextIdx = state.pickedWords.length;
+        if (nextIdx < state.targetWords.length) {
+          const neededWord = state.targetWords[nextIdx];
+          const availTile = state.choicePool.find(t => !t.used && t.word === neededWord);
+          if (availTile) {
+            pickTileInFullMode(availTile.id);
+          }
+        }
+      }
+    }
+
+    // ==================== SELESAI SURAH ====================
     function finishSurahSession() {
-      stopAudio();
-      playSfx('ayahDone');
+      stopActiveAudio();
+      document.getElementById('ayahProgressBar').style.width = '100%';
 
-      let stars = 0;
-      if (state.hearts >= 4) stars = 3;
-      else if (state.hearts >= 2) stars = 2;
-      else if (state.hearts >= 1) stars = 1;
-
-      if (stars > 0 && state.activeSurah) {
-        saveSurahStars(state.activeSurah.no, state.playMode, stars);
+      const completedAll = state.hearts > 0;
+      let earnedStars = 0;
+      if (completedAll) {
+        if (state.hearts >= 4) earnedStars = 3;
+        else if (state.hearts >= 2) earnedStars = 2;
+        else earnedStars = 1;
+        saveSurahStars(state.activeSurah.no, state.playMode, earnedStars);
+        playSfx('ayahDone');
+      } else {
+        playSfx('wrong');
       }
 
       const starsBox = document.getElementById('resultStarsBox');
       starsBox.innerHTML = '';
       for (let i = 1; i <= 3; i++) {
-        starsBox.innerHTML += `<i class="fa-solid fa-star ${i <= stars ? 'text-amber-400 drop-shadow' : 'text-slate-200'}"></i>`;
+        const starEl = document.createElement('i');
+        starEl.className = `fa-solid fa-star ${i <= earnedStars ? 'text-amber-400 drop-shadow' : 'text-slate-200'}`;
+        starsBox.appendChild(starEl);
       }
 
       document.getElementById('resultSurahBadge').textContent = `QS. ${state.activeSurah.name}`;
-      if (state.hearts === 0) {
-        document.getElementById('resultTitle').textContent = "Kesempatan Hati Habis!";
-        document.getElementById('resultDesc').textContent = "Jangan menyerah, yuk ulangi menyusun urutan katanya lagi.";
-      } else if (stars === 3) {
-        document.getElementById('resultTitle').textContent = "Mumtaz! Urutan Kata Sangat Lancar!";
-        document.getElementById('resultDesc').textContent = "Hafalan kata demi kata pada surah ini sangat kuat.";
-      } else {
-        document.getElementById('resultTitle').textContent = "Alhamdulillah, Surah Selesai!";
-        document.getElementById('resultDesc').textContent = "Terus ulangi agar meraih 3 bintang penuh tanpa salah urutan.";
-      }
+      document.getElementById('resultTitle').textContent = completedAll
+        ? "Alhamdulillah, Selesai!"
+        : "Kesempatan Hati Habis!";
+      document.getElementById('resultDesc').textContent = completedAll
+        ? `Kamu berhasil menyusun kata demi kata pada QS. ${state.activeSurah.name}.`
+        : "Jangan menyerah, yuk ulangi lagi agar hafalanmu makin kuat!";
 
-      const completedAyahs = state.hearts === 0 ? state.ayahIndex : state.verses.length;
+      const completedAyahs = state.playMode === 'step'
+        ? (completedAll ? state.verses.length : state.ayahIndex)
+        : (completedAll ? state.verses.length : state.ayahIndex);
+
       document.getElementById('finalScoreText').textContent = state.score;
       document.getElementById('finalAyahCountText').textContent = `${completedAyahs}/${state.verses.length}`;
       document.getElementById('finalHeartsText').textContent = state.hearts;
 
-      switchView('resultView');
-    }
-
-    // ==================== PEMUTAR AUDIO MUROTTAL AYAT ====================
-    function setAudioUiState(status) {
-      const icon = document.getElementById('audioPlayIcon');
-      const completeIcon = document.getElementById('completeAudioIcon');
-      const completeLabel = document.getElementById('completeAudioLabel');
-
-      if (status === 'loading') {
-        if (icon) icon.className = 'fa-solid fa-spinner fa-spin';
-        if (completeIcon) completeIcon.className = 'fa-solid fa-spinner fa-spin';
-        if (completeLabel) completeLabel.textContent = 'Memuat Bacaan...';
-      } else if (status === 'playing') {
-        if (icon) icon.className = 'fa-solid fa-stop';
-        if (completeIcon) completeIcon.className = 'fa-solid fa-stop';
-        if (completeLabel) completeLabel.textContent = 'Hentikan Bacaan';
-      } else {
-        if (icon) icon.className = 'fa-solid fa-volume-high';
-        if (completeIcon) completeIcon.className = 'fa-solid fa-volume-high';
-        if (completeLabel) completeLabel.textContent = 'Putar Bacaan';
-      }
-    }
-
-    function stopAudio() {
-      if (state.audioPlayer) {
-        state.audioPlayer.pause();
-        state.audioPlayer = null;
-      }
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-      setAudioUiState('idle');
-    }
-
-    function speakArabicFallback(text) {
-      if (!('speechSynthesis' in window)) {
-        setAudioUiState('idle');
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'ar-SA';
-      utter.rate = 0.85;
-      utter.onstart = () => setAudioUiState('playing');
-      utter.onend = () => setAudioUiState('idle');
-      utter.onerror = () => setAudioUiState('idle');
-      window.speechSynthesis.speak(utter);
-    }
-
-    function playCurrentVerseAudio() {
-      const currentVerse = state.verses[state.ayahIndex];
-      if (!currentVerse) return;
-
-      const isSpeechPlaying = ('speechSynthesis' in window) && window.speechSynthesis.speaking;
-      if ((state.audioPlayer && !state.audioPlayer.paused) || isSpeechPlaying) {
-        stopAudio();
-        return;
-      }
-
-      stopAudio();
-      setAudioUiState('loading');
-
-      if (!currentVerse.global) {
-        speakArabicFallback(currentVerse.ar);
-        return;
-      }
-
-      const audio = new Audio(`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${currentVerse.global}.mp3`);
-      state.audioPlayer = audio;
-      audio.onplaying = () => setAudioUiState('playing');
-      audio.onended = () => setAudioUiState('idle');
-      audio.onerror = () => speakArabicFallback(currentVerse.ar);
-      audio.play().catch(() => speakArabicFallback(currentVerse.ar));
-    }
-
-    // ==================== EVENT LISTENERS & INIT ====================
-    window.onload = function () {
-      loadSavedProgress();
-      loadOfflineJuz30Cache();
       renderSurahGrid();
-      preloadAllJuz30ForOffline();
+      showView('resultView');
+    }
 
-      window.addEventListener('online', () => {
-        updateOfflineBadge();
-        preloadAllJuz30ForOffline();
-      });
-      window.addEventListener('offline', updateOfflineBadge);
+    // ==================== GENERATOR LOGO IKON & PWA HELPER ====================
+    const MANIFEST_JSON_TEXT = JSON.stringify({
+      name: "Hafidz Play — Susun Urutan Kata Ayat",
+      short_name: "Hafidz Play",
+      description: "Aplikasi latihan hafalan Al-Qur'an Juz 30 dengan menyusun urutan kata demi kata.",
+      start_url: "./index.html",
+      scope: "./",
+      display: "standalone",
+      orientation: "portrait",
+      background_color: "#FFFFFF",
+      theme_color: "#059669",
+      icons: [
+        { src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+        { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" }
+      ]
+    }, null, 2);
 
-      document.getElementById('brandHomeBtn').addEventListener('click', () => {
-        stopAudio();
-        renderSurahGrid();
-        switchView('homeView');
-      });
+    const SW_JS_TEXT = `const CACHE_NAME = 'hafidz-play-v8';
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  'https://cdn.tailwindcss.com',
+  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
+  'https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Scheherazade+New:wght@500;700&display=swap'
+];
 
-      document.getElementById('backToMenuBtn').addEventListener('click', () => {
-        stopAudio();
-        renderSurahGrid();
-        switchView('homeView');
-      });
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
+  );
+});
 
-      document.getElementById('resultHomeBtn').addEventListener('click', () => {
-        renderSurahGrid();
-        switchView('homeView');
-      });
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) => Promise.all(
+      keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+    )).then(() => self.clients.claim())
+  );
+});
 
-      document.getElementById('replaySurahBtn').addEventListener('click', () => {
-        if (state.activeSurah) startSurahGame(state.activeSurah.no);
-      });
-
-      document.getElementById('soundBtn').addEventListener('click', () => {
-        state.sound = !state.sound;
-        document.getElementById('soundIcon').className = state.sound
-          ? 'fa-solid fa-volume-high'
-          : 'fa-solid fa-volume-xmark text-slate-400';
-        stopAudio();
-      });
-
-      document.getElementById('modeStepBtn').addEventListener('click', () => setPlayMode('step'));
-      document.getElementById('modeFullBtn').addEventListener('click', () => setPlayMode('full'));
-
-      document.getElementById('searchSurahInput').addEventListener('input', renderSurahGrid);
-
-      document.getElementById('listenAyahBtn').addEventListener('click', playCurrentVerseAudio);
-      document.getElementById('listenCompleteAyahBtn').addEventListener('click', playCurrentVerseAudio);
-      document.getElementById('hintBtn').addEventListener('click', giveWordHint);
-      document.getElementById('undoWordBtn').addEventListener('click', undoLastWord);
-      document.getElementById('checkFullAyahBtn').addEventListener('click', checkFullModeOrder);
-      document.getElementById('nextAyahBtn').addEventListener('click', goNextAyah);
-
-      document.getElementById('openResetBtn').addEventListener('click', () => {
-        document.getElementById('resetModal').classList.remove('hidden');
-      });
-      document.getElementById('cancelResetBtn').addEventListener('click', () => {
-        document.getElementById('resetModal').classList.add('hidden');
-      });
-      document.getElementById('confirmResetBtn').addEventListener('click', () => {
-        savedStars = {};
-        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-        document.getElementById('resetModal').classList.add('hidden');
-        refreshHeaderStats();
-        renderSurahGrid();
-      });
-
-      setupSupportModal();
-      setupPwaSupport();
-    };
-
-    // ==================== MODAL SUPPORT DEVELOPER (QRIS) ====================
-    function setupSupportModal() {
-      const supportModal = document.getElementById('supportModal');
-      const openBtns = [
-        document.getElementById('supportHeaderBtn')
-      ];
-      const closeBtns = [
-        document.getElementById('closeSupportTopBtn'),
-        document.getElementById('closeSupportModalBtn')
-      ];
-      const qrisImg = document.getElementById('qrisImage');
-      const fallbackNotice = document.getElementById('qrisFallbackNotice');
-      const downloadQrisBtn = document.getElementById('downloadQrisBtn');
-
-      // Coba beberapa nama ekstensi umum secara otomatis agar mudah saat di-upload ke GitHub
-      const candidatePaths = ['./qris.png', './qris.jpg', './qris.jpeg', './QRIS.png', './QRIS.jpg'];
-      let candidateIdx = 0;
-
-      if (qrisImg) {
-        qrisImg.addEventListener('load', () => {
-          qrisImg.classList.remove('hidden');
-          if (fallbackNotice) fallbackNotice.classList.add('hidden');
-
-          // Jika gambar masih berupa poster penuh GoPay, otomatis fokuskan hanya ke kotak QR-nya saja
-          const ratio = qrisImg.naturalHeight / (qrisImg.naturalWidth || 1);
-          if (ratio > 1.2) {
-            qrisImg.className = ' absolute max-w-none select-none';
-            qrisImg.style.width = '171.2%';
-            qrisImg.style.height = 'auto';
-            qrisImg.style.left = '-35.6%';
-            qrisImg.style.top = `-${((0.362 * ratio) / 0.584) * 100}%`;
-          } else {
-            // Jika gambar sudah dipotong kotak QR saja, rapikan sedikit tepi luarnya agar bersih
-            qrisImg.className = 'w-[103%] h-[103%] max-w-none object-contain select-none';
-            qrisImg.style.left = '';
-            qrisImg.style.top = '';
-          }
-        });
-
-        qrisImg.addEventListener('error', () => {
-          candidateIdx += 1;
-          if (candidateIdx < candidatePaths.length) {
-            qrisImg.src = candidatePaths[candidateIdx];
-          } else {
-            qrisImg.classList.add('hidden');
-            if (fallbackNotice) fallbackNotice.classList.remove('hidden');
-          }
-        });
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    fetch(event.request).then((res) => {
+      if (res && (res.status === 200 || res.type === 'opaque')) {
+        const clone = res.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(event.request, clone)).catch(() => {});
       }
+      return res;
+    }).catch(() => caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      if (event.request.mode === 'navigate') return caches.match('./index.html');
+      return new Response('', { status: 503, statusText: 'Offline' });
+    }))
+  );
+});`;
 
-      openBtns.forEach((btn) => {
-        btn?.addEventListener('click', () => {
-          playSfx('pop');
-          supportModal?.classList.remove('hidden');
-        });
-      });
+    function generateLogoDataUrl(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
 
-      closeBtns.forEach((btn) => {
-        btn?.addEventListener('click', () => {
-          supportModal?.classList.add('hidden');
-        });
-      });
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, size, size);
 
-      supportModal?.addEventListener('click', (e) => {
-        if (e.target === supportModal) {
-          supportModal.classList.add('hidden');
-        }
-      });
+      const scale = size / 160;
+      ctx.save();
+      ctx.translate(20 * scale, 22 * scale);
+      ctx.scale(scale, scale);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      ctx.strokeStyle = '#065F46';
+      ctx.lineWidth = 6.5;
+      ctx.beginPath();
+      ctx.moveTo(12, 55);
+      ctx.quadraticCurveTo(38, 56, 60, 71);
+      ctx.moveTo(108, 55);
+      ctx.quadraticCurveTo(82, 56, 60, 71);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(18, 23);
+      ctx.lineTo(14, 23);
+      ctx.lineTo(4, 62);
+      ctx.quadraticCurveTo(34, 64, 54, 77);
+      ctx.quadraticCurveTo(60, 83, 66, 77);
+      ctx.quadraticCurveTo(86, 64, 116, 62);
+      ctx.lineTo(106, 23);
+      ctx.lineTo(102, 23);
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#EAB308';
+      ctx.lineWidth = 6.5;
+
+      ctx.beginPath();
+      ctx.moveTo(60, 65);
+      ctx.lineTo(60, 27);
+      ctx.quadraticCurveTo(44, 15, 25, 14);
+      ctx.lineTo(15, 48);
+      ctx.quadraticCurveTo(38, 50, 60, 65);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(60, 65);
+      ctx.lineTo(60, 27);
+      ctx.quadraticCurveTo(76, 15, 95, 14);
+      ctx.lineTo(105, 48);
+      ctx.quadraticCurveTo(82, 50, 60, 65);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#064E3B';
+      ctx.font = `900 ${Math.round(15.5 * scale)}px Nunito, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('HAFIDZ PLAY', size / 2, 128 * scale);
+
+      return canvas.toDataURL('image/png');
     }
 
-    // ==================== DUKUNGAN PWA (WEBAPK ANDROID & IOS) ====================
-    let deferredInstallPrompt = null;
-
-    function copyTextSafe(text, btnEl, defaultHtml) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try {
-        document.execCommand('copy');
-        if (btnEl) {
-          btnEl.innerHTML = '<i class="fa-solid fa-check text-emerald-600"></i> Tersalin!';
-          setTimeout(() => { btnEl.innerHTML = defaultHtml; }, 1800);
-        }
-      } catch (e) {}
-      ta.remove();
-    }
-
-    function generateIconBlob(size) {
-      return new Promise((resolve) => {
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-
-        // Latar putih bersih sesuai desain logo
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, size, size);
-
-        // Skala koordinat vektor buku (120x90) ke tengah atas kanvas
-        const bookWidth = size * 0.68;
-        const scale = bookWidth / 120;
-        const offsetX = (size - bookWidth) / 2;
-        const offsetY = size * 0.16;
-        const sx = (x) => offsetX + x * scale;
-        const sy = (y) => offsetY + y * scale;
-
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.lineWidth = Math.max(3, 5.8 * scale);
-
-        // 1. Garis lembar tengah & sampul luar hijau tua (#065F46)
-        ctx.strokeStyle = '#065F46';
-        ctx.beginPath();
-        ctx.moveTo(sx(12), sy(55));
-        ctx.quadraticCurveTo(sx(38), sy(56), sx(60), sy(71));
-        ctx.moveTo(sx(108), sy(55));
-        ctx.quadraticCurveTo(sx(82), sy(56), sx(60), sy(71));
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(sx(18), sy(23));
-        ctx.lineTo(sx(14), sy(23));
-        ctx.lineTo(sx(4), sy(62));
-        ctx.quadraticCurveTo(sx(34), sy(64), sx(54), sy(77));
-        ctx.quadraticCurveTo(sx(60), sy(83), sx(66), sy(77));
-        ctx.quadraticCurveTo(sx(86), sy(64), sx(116), sy(62));
-        ctx.lineTo(sx(106), sy(23));
-        ctx.lineTo(sx(102), sy(23));
-        ctx.stroke();
-
-        // 2. Lembar dalam kitab emas (#EAB308)
-        ctx.fillStyle = '#FFFFFF';
-        ctx.strokeStyle = '#EAB308';
-
-        // Halaman kiri
-        ctx.beginPath();
-        ctx.moveTo(sx(60), sy(65));
-        ctx.lineTo(sx(60), sy(27));
-        ctx.quadraticCurveTo(sx(44), sy(15), sx(25), sy(14));
-        ctx.lineTo(sx(15), sy(48));
-        ctx.quadraticCurveTo(sx(38), sy(50), sx(60), sy(65));
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        // Halaman kanan
-        ctx.beginPath();
-        ctx.moveTo(sx(60), sy(65));
-        ctx.lineTo(sx(60), sy(27));
-        ctx.quadraticCurveTo(sx(76), sy(15), sx(95), sy(14));
-        ctx.lineTo(sx(105), sy(48));
-        ctx.quadraticCurveTo(sx(82), sy(50), sx(60), sy(65));
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        // 3. Tipografi HAFIDZ PLAY hijau tua di bawah ikon kitab
-        ctx.fillStyle = '#064E3B';
-        ctx.font = `900 ${Math.round(size * 0.105)}px "Nunito", sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('HAFIDZ PLAY', size / 2, size * 0.79);
-
-        canvas.toBlob((blob) => resolve(blob), 'image/png');
-      });
-    }
-
-    function triggerDownloadBlob(blob, filename) {
+    function downloadTextFile(filename, textContent, mimeType) {
+      const blob = new Blob([textContent], { type: mimeType || 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1886,291 +1759,299 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    function getManifestJsonString() {
-      const manifest = {
-        name: "Hafidz Play",
-        short_name: "Hafidz Play",
-        description: "Game edukasi melatih hafalan dengan menyusun urutan kata demi kata ayat Al-Qur'an.",
-        start_url: "./index.html",
-        scope: "./",
-        display: "standalone",
-        orientation: "portrait",
-        background_color: "#FFFDF6",
-        theme_color: "#059669",
-        icons: [
-          { src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
-          { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" }
-        ]
-      };
-      return JSON.stringify(manifest, null, 2);
+    function downloadLogoPng(size, filename) {
+      const dataUrl = generateLogoDataUrl(size);
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     }
 
-    function getServiceWorkerJsString() {
-      return [
-        "const CACHE_NAME = 'hafidz-play-v6';",
-        "const CORE_ASSETS = [",
-        "  './',",
-        "  './index.html',",
-        "  './manifest.json',",
-        "  './icon-192.png',",
-        "  './icon-512.png',",
-        "  'https://cdn.tailwindcss.com',",
-        "  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css'",
-        "];",
-        "",
-        "self.addEventListener('install', (event) => {",
-        "  self.skipWaiting();",
-        "  event.waitUntil(",
-        "    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})",
-        "  );",
-        "});",
-        "",
-        "self.addEventListener('activate', (event) => {",
-        "  event.waitUntil(",
-        "    caches.keys().then((keys) => Promise.all(",
-        "      keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))",
-        "    )).then(() => self.clients.claim())",
-        "  );",
-        "});",
-        "",
-        "self.addEventListener('fetch', (event) => {",
-        "  if (event.request.method !== 'GET') return;",
-        "  event.respondWith(",
-        "    fetch(event.request)",
-        "      .then((res) => {",
-        "        if (res && (res.status === 200 || res.type === 'opaque')) {",
-        "          const copy = res.clone();",
-        "          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});",
-        "        }",
-        "        return res;",
-        "      })",
-        "      .catch(() => caches.match(event.request))",
-        "  );",
-        "});"
-      ].join('\n');
+    function copyHelperText(text, btnEl, defaultHtml) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => {
+        btnEl.innerHTML = `<i class="fa-solid fa-check text-emerald-600"></i> Tersalin!`;
+        setTimeout(() => { btnEl.innerHTML = defaultHtml; }, 1600);
+      }).catch(() => {});
     }
 
-    function setDiagRow(rowId, ok, labelOk, labelFail) {
-      const row = document.getElementById(rowId);
-      if (!row) return;
-      const badge = row.lastElementChild;
-      if (!badge) return;
-      if (ok) {
-        badge.className = "text-emerald-600 font-extrabold";
-        badge.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>${labelOk}`;
-      } else {
-        badge.className = "text-rose-600 font-extrabold";
-        badge.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i>${labelFail}`;
-      }
+    let deferredInstallPrompt = null;
+
+    async function checkSinglePwaFile(path, elId) {
+      const row = document.getElementById(elId);
+      if (!row) return false;
+      const statusSpan = row.querySelector('span:last-child');
+      try {
+        const res = await fetch(`${path}?t=${Date.now()}`, { method: 'HEAD', cache: 'no-store' });
+        if (res.ok) {
+          statusSpan.className = "text-emerald-600 font-extrabold";
+          statusSpan.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i>OK / Aktif`;
+          return true;
+        }
+      } catch (e) {}
+      statusSpan.className = "text-rose-600 font-extrabold";
+      statusSpan.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i>Belum Ada`;
+      return false;
     }
 
     async function runPwaDiagnostics() {
-      const statusBadge = document.getElementById('pwaStatusBadge');
-      const githubHelper = document.getElementById('pwaGithubHelper');
-      const directBtn = document.getElementById('directInstallModalBtn');
+      const badge = document.getElementById('pwaStatusBadge');
+      if (badge) {
+        badge.className = "text-xs font-bold text-amber-600";
+        badge.textContent = "Memeriksa kelengkapan file di GitHub...";
+      }
 
-      let okManifest = false;
-      let okSw = false;
-      let ok192 = false;
-      let ok512 = false;
-
-      try {
-        const resM = await fetch('./manifest.json?t=' + Date.now(), { cache: 'no-store' });
-        if (resM.ok) {
-          const json = await resM.json();
-          okManifest = Boolean(json && json.name && Array.isArray(json.icons));
-        }
-      } catch (e) { okManifest = false; }
-      setDiagRow('diagManifest', okManifest, 'OK', 'Belum Ada');
-
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        try {
-          const resSw = await fetch('./sw.js?t=' + Date.now(), { cache: 'no-store' });
-          if (resSw.ok) {
-            const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
-            okSw = Boolean(reg);
+      const host = window.location.hostname || '';
+      if (host.endsWith('.github.io')) {
+        const username = host.replace('.github.io', '');
+        const parts = window.location.pathname.split('/').filter(Boolean);
+        const repo = parts[0] || '';
+        if (username && repo) {
+          const uploadBox = document.getElementById('githubUploadBox');
+          const uploadLink = document.getElementById('githubUploadLink');
+          if (uploadBox && uploadLink) {
+            uploadLink.href = `https://github.com/${username}/${repo}/upload/main`;
+            uploadBox.classList.remove('hidden');
           }
-        } catch (e) { okSw = false; }
-      }
-      setDiagRow('diagSw', okSw, 'Aktif', 'Belum Ada');
-
-      try {
-        const r192 = await fetch('./icon-192.png?t=' + Date.now(), { cache: 'no-store' });
-        ok192 = r192.ok;
-      } catch (e) { ok192 = false; }
-      setDiagRow('diagIcon192', ok192, 'OK', 'Belum Ada');
-
-      try {
-        const r512 = await fetch('./icon-512.png?t=' + Date.now(), { cache: 'no-store' });
-        ok512 = r512.ok;
-      } catch (e) { ok512 = false; }
-      setDiagRow('diagIcon512', ok512, 'OK', 'Belum Ada');
-
-      const allReady = okManifest && okSw && ok192 && ok512;
-      if (deferredInstallPrompt && directBtn) {
-        directBtn.classList.remove('hidden');
+        }
       }
 
-      if (allReady) {
-        if (statusBadge) {
-          statusBadge.textContent = "Ke-4 file lengkap! Muat ulang halaman lalu klik Instal.";
-          statusBadge.className = "text-xs font-bold text-emerald-600";
+      const results = await Promise.all([
+        checkSinglePwaFile('./manifest.json', 'diagManifest'),
+        checkSinglePwaFile('./sw.js', 'diagSw'),
+        checkSinglePwaFile('./icon-192.png', 'diagIcon192'),
+        checkSinglePwaFile('./icon-512.png', 'diagIcon512')
+      ]);
+
+      const allOk = results.every(Boolean);
+      if (badge) {
+        if (allOk) {
+          badge.className = "text-xs font-bold text-emerald-600";
+          badge.textContent = "Semua file PWA aktif! Siap diinstal di HP.";
+        } else {
+          badge.className = "text-xs font-bold text-rose-600";
+          badge.textContent = "Masih ada file pendamping yang belum terbaca.";
         }
-        if (githubHelper) githubHelper.classList.add('hidden');
-      } else {
-        if (statusBadge) {
-          statusBadge.textContent = "Masih ada file pendamping yang belum terbaca di GitHub";
-          statusBadge.className = "text-xs font-bold text-rose-600";
-        }
-        if (githubHelper) githubHelper.classList.remove('hidden');
       }
     }
 
-    async function setupPwaSupport() {
-      const installBtn = document.getElementById('installAppBtn');
-      const installModal = document.getElementById('installModal');
-      const closeInstallModalBtn = document.getElementById('closeInstallModalBtn');
-      const directBtn = document.getElementById('directInstallModalBtn');
+    // ==================== PENANGANAN GAMBAR QRIS ====================
+    function initQrisImageHandler() {
+      const qrisImg = document.getElementById('qrisImage');
+      const fallback = document.getElementById('qrisFallbackNotice');
+      if (!qrisImg) return;
 
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      if (isStandalone && installBtn) {
-        installBtn.classList.add('hidden');
-      }
-
-      // Deteksi otomatis link Upload GitHub jika dibuka dari *.github.io
-      if (location.hostname.endsWith('.github.io')) {
-        const ghOwner = location.hostname.replace('.github.io', '');
-        const pathParts = location.pathname.split('/').filter(Boolean);
-        const ghRepo = pathParts[0] || `${ghOwner}.github.io`;
-        const uploadBox = document.getElementById('githubUploadBox');
-        const uploadLink = document.getElementById('githubUploadLink');
-        if (uploadBox && uploadLink && ghOwner && ghRepo) {
-          uploadLink.href = `https://github.com/${ghOwner}/${ghRepo}/upload/main`;
-          uploadBox.classList.remove('hidden');
+      let triedJpg = false;
+      qrisImg.addEventListener('load', () => {
+        qrisImg.classList.remove('hidden');
+        if (fallback) fallback.classList.add('hidden');
+        // Jika gambar poster vertikal penuh (rasio tinggi jauh lebih besar dari lebar), fokuskan ke area QR di tengah
+        const ratio = qrisImg.naturalHeight / (qrisImg.naturalWidth || 1);
+        if (ratio > 1.22) {
+          qrisImg.className = "w-full h-full object-cover select-none scale-[1.52] translate-y-[-3%]";
+        } else {
+          qrisImg.className = "w-full h-full object-contain select-none";
         }
-      }
+      });
 
-      await runPwaDiagnostics();
+      qrisImg.addEventListener('error', () => {
+        if (!triedJpg) {
+          triedJpg = true;
+          qrisImg.src = './qris.jpg';
+        } else {
+          qrisImg.classList.add('hidden');
+          if (fallback) fallback.classList.remove('hidden');
+        }
+      });
+    }
+
+    // ==================== INISIALISASI EVENT & SERVICE WORKER ====================
+    function initApp() {
+      // Pasang favicon dinamis jika icon-192.png belum ada di preview
+      try {
+        const favUrl = generateLogoDataUrl(192);
+        const favLink = document.querySelector('link[rel="icon"]');
+        if (favLink && window.location.protocol !== 'https:') {
+          favLink.href = favUrl;
+        }
+      } catch (e) {}
+
+      loadSavedProgress();
+      loadOfflineJuz30Cache();
+      renderSurahGrid();
+      syncAllJuz30Offline();
+      initQrisImageHandler();
+
+      window.addEventListener('online', () => {
+        updateOfflineBadge();
+        syncAllJuz30Offline();
+      });
+      window.addEventListener('offline', updateOfflineBadge);
+
+      // Navigasi & Mode
+      document.getElementById('brandHomeBtn').addEventListener('click', () => {
+        stopActiveAudio();
+        showView('homeView');
+      });
+      document.getElementById('backToMenuBtn').addEventListener('click', () => {
+        stopActiveAudio();
+        showView('homeView');
+      });
+      document.getElementById('modeStepBtn').addEventListener('click', () => setPlayMode('step'));
+      document.getElementById('modeFullBtn').addEventListener('click', () => setPlayMode('full'));
+      document.getElementById('searchSurahInput').addEventListener('input', renderSurahGrid);
+
+      // Suara Efek
+      document.getElementById('soundBtn').addEventListener('click', () => {
+        state.sound = !state.sound;
+        document.getElementById('soundIcon').className = state.sound
+          ? "fa-solid fa-volume-high"
+          : "fa-solid fa-volume-xmark text-slate-400";
+        if (state.sound) playSfx('pop');
+      });
+
+      // Audio Ayat & Gameplay
+      document.getElementById('listenAyahBtn').addEventListener('click', playCurrentAyahAudio);
+      document.getElementById('listenCompleteAyahBtn').addEventListener('click', playCurrentAyahAudio);
+      document.getElementById('hintBtn').addEventListener('click', triggerHintWord);
+      document.getElementById('undoWordBtn').addEventListener('click', () => {
+        if (state.pickedWords.length > 0) {
+          removePickedWordAt(state.pickedWords.length - 1);
+        }
+      });
+      document.getElementById('checkFullAyahBtn').addEventListener('click', checkFullModeAnswer);
+      document.getElementById('nextAyahBtn').addEventListener('click', () => {
+        if (state.ayahIndex + 1 >= state.verses.length) {
+          finishSurahSession();
+        } else {
+          loadSingleAyahFullMode(state.ayahIndex + 1);
+        }
+      });
+
+      // Result Actions
+      document.getElementById('replaySurahBtn').addEventListener('click', () => {
+        if (state.activeSurah) startSurahGame(state.activeSurah.no);
+      });
+      document.getElementById('resultHomeBtn').addEventListener('click', () => {
+        stopActiveAudio();
+        showView('homeView');
+      });
+
+      // Modal Reset
+      const resetModal = document.getElementById('resetModal');
+      document.getElementById('openResetBtn').addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+      });
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+      });
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        savedStars = {};
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        refreshHeaderStats();
+        renderSurahGrid();
+        resetModal.classList.add('hidden');
+      });
+
+      // Modal Support Developer (QRIS)
+      const supportModal = document.getElementById('supportModal');
+      const closeSupport = () => supportModal.classList.add('hidden');
+      document.getElementById('supportHeaderBtn').addEventListener('click', () => {
+        playSfx('pop');
+        supportModal.classList.remove('hidden');
+      });
+      document.getElementById('closeSupportTopBtn').addEventListener('click', closeSupport);
+      document.getElementById('closeSupportModalBtn').addEventListener('click', closeSupport);
+      supportModal.addEventListener('click', (e) => {
+        if (e.target === supportModal) closeSupport();
+      });
+
+      // Modal Instal PWA
+      const installModal = document.getElementById('installModal');
+      const directInstallBtn = document.getElementById('directInstallModalBtn');
 
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
-        if (directBtn) directBtn.classList.remove('hidden');
-        const statusBadge = document.getElementById('pwaStatusBadge');
-        if (statusBadge) {
-          statusBadge.textContent = "Siap diinstal langsung ke layar utama HP!";
-          statusBadge.className = "text-xs font-bold text-emerald-600";
-        }
+        directInstallBtn.classList.remove('hidden');
       });
 
       window.addEventListener('appinstalled', () => {
         deferredInstallPrompt = null;
-        if (installBtn) installBtn.classList.add('hidden');
-        installModal.classList.add('hidden');
+        directInstallBtn.classList.add('hidden');
       });
 
-      const triggerPrompt = async () => {
-        if (!deferredInstallPrompt) return false;
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        if (directBtn) directBtn.classList.add('hidden');
-        return true;
-      };
-
-      if (installBtn) {
-        installBtn.addEventListener('click', async () => {
-          playSfx('pop');
-          const prompted = await triggerPrompt();
-          if (!prompted) {
-            installModal.classList.remove('hidden');
-            runPwaDiagnostics();
+      document.getElementById('installAppBtn').addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            deferredInstallPrompt = null;
+            return;
           }
-        });
-      }
-
-      if (directBtn) {
-        directBtn.addEventListener('click', async () => {
-          playSfx('pop');
-          await triggerPrompt();
-        });
-      }
-
-      document.getElementById('recheckPwaBtn')?.addEventListener('click', () => {
-        playSfx('pop');
+        }
+        installModal.classList.remove('hidden');
         runPwaDiagnostics();
       });
 
-      if (closeInstallModalBtn) {
-        closeInstallModalBtn.addEventListener('click', () => {
-          installModal.classList.add('hidden');
-        });
-      }
+      directInstallBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        directInstallBtn.classList.add('hidden');
+        installModal.classList.add('hidden');
+      });
 
-      document.getElementById('dlManifestBtn')?.addEventListener('click', () => {
-        playSfx('pop');
-        const blob = new Blob([getManifestJsonString()], { type: 'application/json' });
-        triggerDownloadBlob(blob, 'manifest.json');
+      document.getElementById('recheckPwaBtn').addEventListener('click', runPwaDiagnostics);
+      document.getElementById('closeInstallModalBtn').addEventListener('click', () => {
+        installModal.classList.add('hidden');
+      });
+      installModal.addEventListener('click', (e) => {
+        if (e.target === installModal) installModal.classList.add('hidden');
+      });
+
+      // Tombol Unduh & Salin File Pendamping PWA
+      document.getElementById('dlManifestBtn').addEventListener('click', () => {
+        downloadTextFile('manifest.json', MANIFEST_JSON_TEXT, 'application/json');
+      });
+      document.getElementById('dlSwBtn').addEventListener('click', () => {
+        downloadTextFile('sw.js', SW_JS_TEXT, 'application/javascript');
+      });
+      document.getElementById('dlIcon192Btn').addEventListener('click', () => {
+        downloadLogoPng(192, 'icon-192.png');
+      });
+      document.getElementById('dlIcon512Btn').addEventListener('click', () => {
+        downloadLogoPng(512, 'icon-512.png');
+      });
+      document.getElementById('dlNewIcon192Quick').addEventListener('click', () => {
+        downloadLogoPng(192, 'icon-192.png');
+      });
+      document.getElementById('dlNewIcon512Quick').addEventListener('click', () => {
+        downloadLogoPng(512, 'icon-512.png');
       });
 
       const copyManifestBtn = document.getElementById('copyManifestBtn');
-      copyManifestBtn?.addEventListener('click', () => {
-        playSfx('pop');
-        copyTextSafe(getManifestJsonString(), copyManifestBtn, '<i class="fa-solid fa-copy text-amber-600"></i> Salin Isi manifest');
+      copyManifestBtn.addEventListener('click', () => {
+        copyHelperText(MANIFEST_JSON_TEXT, copyManifestBtn, `<i class="fa-solid fa-copy"></i> Salin Teks manifest`);
       });
-
-      document.getElementById('dlSwBtn')?.addEventListener('click', () => {
-        playSfx('pop');
-        const blob = new Blob([getServiceWorkerJsString()], { type: 'text/javascript' });
-        triggerDownloadBlob(blob, 'sw.js');
-      });
-
       const copySwBtn = document.getElementById('copySwBtn');
-      copySwBtn?.addEventListener('click', () => {
-        playSfx('pop');
-        copyTextSafe(getServiceWorkerJsString(), copySwBtn, '<i class="fa-solid fa-copy text-amber-600"></i> Salin Isi sw.js');
+      copySwBtn.addEventListener('click', () => {
+        copyHelperText(SW_JS_TEXT, copySwBtn, `<i class="fa-solid fa-copy"></i> Salin Teks sw.js`);
       });
 
-      document.getElementById('dlIcon192Btn')?.addEventListener('click', async () => {
-        playSfx('pop');
-        const blob = await generateIconBlob(192);
-        if (blob) triggerDownloadBlob(blob, 'icon-192.png');
-      });
-
-      document.getElementById('dlIcon512Btn')?.addEventListener('click', async () => {
-        playSfx('pop');
-        const blob = await generateIconBlob(512);
-        if (blob) triggerDownloadBlob(blob, 'icon-512.png');
-      });
-
-      document.getElementById('dlNewIcon192Quick')?.addEventListener('click', async () => {
-        playSfx('pop');
-        const blob = await generateIconBlob(192);
-        if (blob) triggerDownloadBlob(blob, 'icon-192.png');
-      });
-
-      document.getElementById('dlNewIcon512Quick')?.addEventListener('click', async () => {
-        playSfx('pop');
-        const blob = await generateIconBlob(512);
-        if (blob) triggerDownloadBlob(blob, 'icon-512.png');
-      });
-
-      // Pasang favicon dinamis di tab browser menggunakan logo baru
-      generateIconBlob(192).then((blob) => {
-        if (!blob) return;
-        const favUrl = URL.createObjectURL(blob);
-        let fav = document.querySelector('link[rel="shortcut icon"]');
-        if (!fav) {
-          fav = document.createElement('link');
-          fav.rel = 'shortcut icon';
-          document.head.appendChild(fav);
-        }
-        fav.href = favUrl;
-      });
+      // Registrasi Service Worker (hanya pada protokol http/https yang valid)
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      }
     }
+
+    document.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
