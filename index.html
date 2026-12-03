@@ -204,7 +204,7 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <button id="modeStepBtn" type="button" class="px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-extrabold transition bg-amber-400 text-amber-950 border-2 border-amber-500 shadow-sm">
-            1. Tebak Kata Berikutnya (Bertahap)
+            1. Tebak Kata Berikutnya (1 Halaman Utuh)
           </button>
           <button id="modeFullBtn" type="button" class="px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-extrabold transition bg-slate-50 text-slate-600 border-2 border-slate-200 hover:border-emerald-400 hover:text-emerald-800">
             2. Susun Semua Kata Se-Ayat Penuh
@@ -323,7 +323,7 @@
       </div>
 
       <!-- Word Selection Bank -->
-      <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-amber-200 shadow-md space-y-3">
+      <div id="wordBankCard" class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-amber-200 shadow-md space-y-3">
         <div class="flex items-center justify-between">
           <span id="bankInstruction" class="text-xs sm:text-sm font-black text-slate-700 flex items-center gap-1.5">
             <i class="fa-solid fa-hand-pointer text-amber-500"></i> Pilih urutan kata berikutnya:
@@ -729,6 +729,8 @@
       activeSurah: null,
       verses: [],
       allSurahWords: [],
+      pageTokens: [],
+      pageCursor: 0,
       ayahIndex: 0,
       targetWords: [],
       pickedWords: [],
@@ -1067,7 +1069,8 @@
       switchView('loadingView');
 
       const rawVerses = await fetchSurahData(surahNo);
-      state.verses = rawVerses.slice(0, 15);
+      // Mode 1 menampilkan seluruh ayat dalam 1 halaman mushaf utuh, Mode 2 tetap per ayat
+      state.verses = state.playMode === 'step' ? rawVerses : rawVerses.slice(0, 15);
 
       const wordBank = [];
       state.verses.forEach(v => {
@@ -1083,14 +1086,55 @@
       document.getElementById('gameSurahTitle').textContent = `QS. ${meta.name}`;
       document.getElementById('mushafArabicHeader').textContent = `سُورَةُ ${meta.ar}`;
       document.getElementById('mushafModeBadge').textContent = state.playMode === 'step'
-        ? 'Mode 1: Pilih Kata Berikutnya'
-        : 'Mode 2: Susun Semua Kata';
+        ? 'Mode 1: 1 Halaman Mushaf'
+        : 'Mode 2: Susun Per Ayat';
 
       document.getElementById('completedVersesBox').innerHTML = '';
       document.getElementById('completedVersesBox').classList.add('hidden');
+      document.getElementById('hintBtn').classList.remove('hidden');
+
+      const wordBankCard = document.getElementById('wordBankCard');
+      wordBankCard.classList.remove('hidden');
 
       switchView('gameView');
-      setupActiveAyah();
+
+      if (state.playMode === 'step') {
+        wordBankCard.className = "sticky bottom-2 z-20 bg-white/95 backdrop-blur rounded-3xl p-3.5 sm:p-4 border-2 border-amber-300 shadow-lg space-y-2.5";
+        setupStepPageMode();
+      } else {
+        wordBankCard.className = "bg-white rounded-3xl p-4 sm:p-5 border-2 border-amber-200 shadow-md space-y-3";
+        setupActiveAyah();
+      }
+    }
+
+    function setupStepPageMode() {
+      stopAudio();
+      const tokens = [];
+      state.verses.forEach((v, vIdx) => {
+        const words = tokenizeArabicWords(v.ar);
+        words.forEach((w, wIdx) => {
+          tokens.push({
+            globalIdx: tokens.length,
+            ayahIdx: vIdx,
+            ayahNo: v.no,
+            wordIdxInAyah: wIdx,
+            totalInAyah: words.length,
+            isLastInAyah: wIdx === words.length - 1,
+            text: w
+          });
+        });
+      });
+
+      state.pageTokens = tokens;
+      state.pageCursor = 0;
+      state.ayahIndex = 0;
+
+      document.getElementById('ayahCompleteBanner').classList.add('hidden');
+      document.getElementById('mistakesLeft').textContent = state.hearts;
+      document.getElementById('scoreDisplay').textContent = state.score;
+
+      buildStepWordChoices();
+      renderBoardAndChoices(false);
     }
 
     function setupActiveAyah() {
@@ -1100,6 +1144,9 @@
       state.pickedWords = [];
 
       document.getElementById('ayahCompleteBanner').classList.add('hidden');
+      document.getElementById('ayahCompleteArabicText').classList.remove('hidden');
+      document.getElementById('hintBtn').classList.remove('hidden');
+      document.getElementById('wordBankCard').classList.remove('hidden');
       document.getElementById('gameProgressLabel').textContent = `Ayat ${currentVerse.no} dari ${state.verses.length}`;
       document.getElementById('mistakesLeft').textContent = state.hearts;
       document.getElementById('scoreDisplay').textContent = state.score;
@@ -1108,48 +1155,137 @@
       const trBox = document.getElementById('translationHintBox');
       trBox.textContent = currentVerse.tr ? `"${currentVerse.tr}"` : "";
 
-      if (state.playMode === 'step') {
-        buildStepWordChoices();
-      } else {
-        let scrambled = state.targetWords.map((w, idx) => ({ id: idx, text: w, used: false }));
-        scrambled = shuffle(scrambled);
-        if (scrambled.length > 1 && scrambled.every((item, idx) => item.id === idx)) {
-          [scrambled[0], scrambled[1]] = [scrambled[1], scrambled[0]];
-        }
-        state.choicePool = scrambled;
+      let scrambled = state.targetWords.map((w, idx) => ({ id: idx, text: w, used: false }));
+      scrambled = shuffle(scrambled);
+      if (scrambled.length > 1 && scrambled.every((item, idx) => item.id === idx)) {
+        [scrambled[0], scrambled[1]] = [scrambled[1], scrambled[0]];
       }
+      state.choicePool = scrambled;
 
-      renderBoardAndChoices();
+      renderBoardAndChoices(false);
     }
 
     function buildStepWordChoices() {
-      const nextIndex = state.pickedWords.length;
-      if (nextIndex >= state.targetWords.length) {
+      if (state.pageCursor >= state.pageTokens.length) {
         state.choicePool = [];
         return;
       }
 
-      const correctWord = state.targetWords[nextIndex];
-      const remainingInAyah = state.targetWords.slice(nextIndex + 1);
-      const otherWords = state.allSurahWords.filter(w => w !== correctWord && !remainingInAyah.includes(w));
-
+      const correctWord = state.pageTokens[state.pageCursor].text;
+      const fallbackPool = ["ٱللَّهِ", "ٱلرَّحْمَٰنِ", "ٱلنَّاسِ", "رَبِّ", "عَلِيمٌ"];
       const distractorSet = [];
-      shuffle([...remainingInAyah, ...otherWords]).forEach(w => {
-        if (w !== correctWord && !distractorSet.includes(w) && distractorSet.length < 5) {
+
+      shuffle([...state.allSurahWords, ...fallbackPool]).forEach(w => {
+        if (w !== correctWord && !distractorSet.includes(w) && distractorSet.length < 3) {
           distractorSet.push(w);
         }
       });
 
-      const combined = shuffle([correctWord, ...distractorSet]).map((w, idx) => ({
+      state.choicePool = shuffle([correctWord, ...distractorSet]).map((w, idx) => ({
         id: idx,
         text: w,
         used: false
       }));
-
-      state.choicePool = combined;
     }
 
-    function renderBoardAndChoices() {
+    function renderBoardAndChoices(autoScroll = false) {
+      const slotsEl = document.getElementById('activeAyahSlots');
+      const choicesEl = document.getElementById('wordChoicesContainer');
+      const undoBtn = document.getElementById('undoWordBtn');
+      const fullActions = document.getElementById('fullModeActions');
+      const checkBtn = document.getElementById('checkFullAyahBtn');
+      const instruction = document.getElementById('bankInstruction');
+
+      // ==================== TAMPILAN MODE 1: 1 HALAMAN MUSHAF UTUH ====================
+      if (state.playMode === 'step') {
+        const totalPageWords = state.pageTokens.length;
+        const isPageFinished = state.pageCursor >= totalPageWords;
+        const currentTok = !isPageFinished ? state.pageTokens[state.pageCursor] : state.pageTokens[totalPageWords - 1];
+        const activeVerse = state.verses[currentTok ? currentTok.ayahIdx : 0];
+
+        document.getElementById('gameProgressLabel').textContent = isPageFinished
+          ? `1 Halaman Selesai (${state.verses.length} Ayat)`
+          : `1 Halaman Utuh • Ayat ${currentTok.ayahNo} dari ${state.verses.length}`;
+
+        document.getElementById('ayahProgressBar').style.width = `${(state.pageCursor / Math.max(1, totalPageWords)) * 100}%`;
+
+        document.getElementById('wordStepCounter').textContent = isPageFinished
+          ? `Lengkap ${state.verses.length} Ayat (${totalPageWords} Kata)`
+          : `Ayat ${currentTok.ayahNo} • Kata ${currentTok.wordIdxInAyah + 1}/${currentTok.totalInAyah}`;
+
+        const trBox = document.getElementById('translationHintBox');
+        trBox.textContent = (!isPageFinished && activeVerse?.tr)
+          ? `Ayat ${activeVerse.no}: "${activeVerse.tr}"`
+          : "";
+
+        slotsEl.className = "max-h-[45vh] sm:max-h-[52vh] overflow-y-auto rounded-2xl bg-amber-50/35 border-2 border-emerald-200 p-4 sm:p-5 text-right leading-[2.75] block";
+        slotsEl.innerHTML = '';
+
+        const frag = document.createDocumentFragment();
+        state.pageTokens.forEach((tok, idx) => {
+          if (idx < state.pageCursor) {
+            const wordSpan = document.createElement('span');
+            const isJustPicked = idx === state.pageCursor - 1;
+            wordSpan.className = `inline-block font-arabic text-2xl sm:text-3xl font-bold mx-1 ${isJustPicked ? 'text-emerald-700 animate-pop' : 'text-emerald-950'}`;
+            wordSpan.textContent = tok.text;
+            frag.appendChild(wordSpan);
+          } else if (idx === state.pageCursor && !isPageFinished) {
+            const activeSlot = document.createElement('span');
+            activeSlot.id = 'activePageWordSlot';
+            activeSlot.setAttribute('dir', 'ltr');
+            activeSlot.className = "inline-flex items-center px-3.5 py-1 mx-1 rounded-xl border-2 border-amber-400 bg-amber-100 text-amber-900 font-extrabold text-xs align-middle shadow-xs animate-pulse";
+            activeSlot.textContent = `Kata ${tok.wordIdxInAyah + 1}?`;
+            frag.appendChild(activeSlot);
+          } else {
+            const blankSpan = document.createElement('span');
+            blankSpan.setAttribute('dir', 'ltr');
+            blankSpan.className = "inline-block mx-1 px-2 py-0.5 rounded-lg bg-white/80 border border-slate-200 text-slate-300 font-bold text-[11px] align-middle";
+            blankSpan.textContent = "•••";
+            frag.appendChild(blankSpan);
+          }
+
+          if (tok.isLastInAyah) {
+            const verseDone = idx < state.pageCursor;
+            const badge = document.createElement('span');
+            badge.className = `inline-flex items-center justify-center mx-1.5 px-2 py-0.5 rounded-full font-arabic text-lg sm:text-xl font-bold align-middle ${
+              verseDone
+                ? 'bg-emerald-100 border border-emerald-300 text-emerald-800'
+                : 'bg-slate-100 border border-slate-200 text-slate-400'
+            }`;
+            badge.textContent = `﴿${toArabicNumber(tok.ayahNo)}﴾`;
+            frag.appendChild(badge);
+          }
+        });
+        slotsEl.appendChild(frag);
+
+        if (autoScroll && !isPageFinished) {
+          const activeEl = document.getElementById('activePageWordSlot');
+          if (activeEl) {
+            const targetTop = activeEl.offsetTop - slotsEl.offsetTop - (slotsEl.clientHeight / 2) + (activeEl.clientHeight / 2);
+            slotsEl.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+          }
+        }
+
+        choicesEl.innerHTML = '';
+        state.choicePool.forEach((choice, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.id = `wordChoice_${idx}`;
+          btn.disabled = isPageFinished;
+          btn.className = "word-choice-btn px-4 py-2 rounded-2xl font-arabic text-2xl sm:text-3xl text-slate-800 font-bold";
+          btn.textContent = choice.text;
+          btn.addEventListener('click', () => handleWordPick(idx));
+          choicesEl.appendChild(btn);
+        });
+
+        instruction.innerHTML = `<i class="fa-solid fa-hand-pointer text-amber-500"></i> Tebak kata berikutnya (Ayat ${currentTok ? currentTok.ayahNo : 1}):`;
+        undoBtn.classList.add('hidden');
+        fullActions.classList.add('hidden');
+        return;
+      }
+
+      // ==================== TAMPILAN MODE 2: SUSUN PER AYAT ====================
+      slotsEl.className = "min-h-[110px] rounded-2xl bg-emerald-50/40 border-2 border-dashed border-emerald-300 p-4 flex flex-wrap items-center justify-center gap-2.5";
       const totalWords = state.targetWords.length;
       const pickedCount = state.pickedWords.length;
       const isAyahFinished = !document.getElementById('ayahCompleteBanner').classList.contains('hidden');
@@ -1158,7 +1294,6 @@
         ? `Urutan Kata ke-${pickedCount + 1} dari ${totalWords}`
         : `Lengkap ${totalWords} Kata`;
 
-      const slotsEl = document.getElementById('activeAyahSlots');
       slotsEl.innerHTML = '';
 
       for (let i = 0; i < totalWords; i++) {
@@ -1169,7 +1304,7 @@
           const pickedItem = state.pickedWords[i];
           span.className = `picked-word-chip px-3.5 py-1.5 rounded-2xl font-arabic text-2xl sm:text-3xl text-emerald-950 font-bold animate-pop`;
           span.textContent = pickedItem.text;
-          if (state.playMode === 'full' && !isAyahFinished) {
+          if (!isAyahFinished) {
             span.title = "Klik untuk melepas kata ini";
             span.addEventListener('click', () => removePickedWordAt(i));
           } else {
@@ -1194,9 +1329,7 @@
       ayahBadge.textContent = toArabicNumber(state.verses[state.ayahIndex].no);
       slotsEl.appendChild(ayahBadge);
 
-      const choicesEl = document.getElementById('wordChoicesContainer');
       choicesEl.innerHTML = '';
-
       state.choicePool.forEach((choice, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -1208,21 +1341,10 @@
         choicesEl.appendChild(btn);
       });
 
-      const undoBtn = document.getElementById('undoWordBtn');
-      const fullActions = document.getElementById('fullModeActions');
-      const checkBtn = document.getElementById('checkFullAyahBtn');
-      const instruction = document.getElementById('bankInstruction');
-
-      if (state.playMode === 'step') {
-        instruction.innerHTML = `<i class="fa-solid fa-hand-pointer text-amber-500"></i> Ketuk kata urutan ke-${Math.min(pickedCount + 1, totalWords)}:`;
-        undoBtn.classList.add('hidden');
-        fullActions.classList.add('hidden');
-      } else {
-        instruction.innerHTML = `<i class="fa-solid fa-layer-group text-emerald-600"></i> Pilih kata satu per satu sesuai urutan ayat:`;
-        undoBtn.classList.toggle('hidden', pickedCount === 0 || isAyahFinished);
-        fullActions.classList.toggle('hidden', isAyahFinished);
-        checkBtn.disabled = pickedCount !== totalWords;
-      }
+      instruction.innerHTML = `<i class="fa-solid fa-layer-group text-emerald-600"></i> Pilih kata satu per satu sesuai urutan ayat:`;
+      undoBtn.classList.toggle('hidden', pickedCount === 0 || isAyahFinished);
+      fullActions.classList.toggle('hidden', isAyahFinished);
+      checkBtn.disabled = pickedCount !== totalWords;
     }
 
     function handleWordPick(choiceIdx) {
@@ -1230,18 +1352,23 @@
       if (!chosen || chosen.used) return;
 
       if (state.playMode === 'step') {
-        const expectedWord = state.targetWords[state.pickedWords.length];
-        if (chosen.text === expectedWord) {
-          playSfx('pop');
-          state.pickedWords.push({ text: chosen.text });
+        const currentTok = state.pageTokens[state.pageCursor];
+        if (!currentTok) return;
+
+        if (chosen.text === currentTok.text) {
+          state.pageCursor += 1;
           state.score += 10;
           document.getElementById('scoreDisplay').textContent = state.score;
 
-          if (state.pickedWords.length >= state.targetWords.length) {
-            completeCurrentAyah();
+          if (state.pageCursor >= state.pageTokens.length) {
+            playSfx('ayahDone');
+            renderBoardAndChoices(true);
+            completeStepPageSession();
           } else {
+            playSfx(currentTok.isLastInAyah ? 'ayahDone' : 'pop');
+            state.ayahIndex = state.pageTokens[state.pageCursor].ayahIdx;
             buildStepWordChoices();
-            renderBoardAndChoices();
+            renderBoardAndChoices(true);
           }
         } else {
           playSfx('wrong');
@@ -1264,8 +1391,18 @@
         playSfx('pop');
         chosen.used = true;
         state.pickedWords.push({ text: chosen.text, poolIdx: choiceIdx });
-        renderBoardAndChoices();
+        renderBoardAndChoices(false);
       }
+    }
+
+    function completeStepPageSession() {
+      document.getElementById('hintBtn').classList.add('hidden');
+      document.getElementById('wordBankCard').classList.add('hidden');
+      document.getElementById('ayahCompleteArabicText').classList.add('hidden');
+
+      document.getElementById('ayahCompleteSub').textContent = `Seluruh ${state.verses.length} ayat QS. ${state.activeSurah.name} telah tersusun utuh dalam 1 halaman!`;
+      document.getElementById('nextAyahBtn').innerHTML = `Lihat Hasil & Bintang <i class="fa-solid fa-trophy ml-1"></i>`;
+      document.getElementById('ayahCompleteBanner').classList.remove('hidden');
     }
 
     function removePickedWordAt(slotIdx) {
@@ -1306,10 +1443,9 @@
     }
 
     function giveWordHint() {
-      if (state.pickedWords.length >= state.targetWords.length) return;
-
       if (state.playMode === 'step') {
-        const expectedWord = state.targetWords[state.pickedWords.length];
+        if (state.pageCursor >= state.pageTokens.length) return;
+        const expectedWord = state.pageTokens[state.pageCursor].text;
         const correctIdx = state.choicePool.findIndex(c => c.text === expectedWord);
         if (correctIdx !== -1) {
           const btn = document.getElementById(`wordChoice_${correctIdx}`);
@@ -1317,23 +1453,25 @@
             btn.classList.add('ring-4', 'ring-amber-400', 'bg-amber-50');
           }
         }
-      } else {
-        for (let i = 0; i < state.pickedWords.length; i++) {
-          if (state.pickedWords[i].text !== state.targetWords[i]) {
-            while (state.pickedWords.length > i) {
-              const rem = state.pickedWords.pop();
-              state.choicePool[rem.poolIdx].used = false;
-            }
-            break;
+        return;
+      }
+
+      if (state.pickedWords.length >= state.targetWords.length) return;
+      for (let i = 0; i < state.pickedWords.length; i++) {
+        if (state.pickedWords[i].text !== state.targetWords[i]) {
+          while (state.pickedWords.length > i) {
+            const rem = state.pickedWords.pop();
+            state.choicePool[rem.poolIdx].used = false;
           }
+          break;
         }
-        const nextIdx = state.pickedWords.length;
-        if (nextIdx < state.targetWords.length) {
-          const needed = state.targetWords[nextIdx];
-          const poolIdx = state.choicePool.findIndex(c => !c.used && c.text === needed);
-          if (poolIdx !== -1) {
-            handleWordPick(poolIdx);
-          }
+      }
+      const nextIdx = state.pickedWords.length;
+      if (nextIdx < state.targetWords.length) {
+        const needed = state.targetWords[nextIdx];
+        const poolIdx = state.choicePool.findIndex(c => !c.used && c.text === needed);
+        if (poolIdx !== -1) {
+          handleWordPick(poolIdx);
         }
       }
     }
@@ -1373,6 +1511,10 @@
 
     function goNextAyah() {
       playSfx('pop');
+      if (state.playMode === 'step') {
+        finishSurahSession();
+        return;
+      }
       if (state.ayahIndex < state.verses.length - 1) {
         state.ayahIndex += 1;
         setupActiveAyah();
